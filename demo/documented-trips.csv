@@ -1,0 +1,7 @@
+"trip_start","trip_end","destination_city","destination_country","purpose","nights_away","lodging","flights","evidence","confidence","notes"
+"2023-03-14","2023-03-17","Sydney","Australia","Example Co. client workshop","3","Harbourside Hotel, Sydney","EX 101 2023-03-14 MEL-SYD | EX 108 2023-03-17 SYD-MEL","Booking confirmation","high",""
+"2023-07-01","2023-07-09","Tokyo","Japan","Holiday","8","Hotel near Shinjuku, Tokyo","EX 501 2023-07-01 MEL-HND | EX 502 2023-07-09 HND-MEL","Booking confirmation","high",""
+"2024-02-05","2024-02-08","Auckland","New Zealand","Example Co. client visit","3","Waterfront Hotel, Auckland","EX 301 2024-02-05 MEL-AKL | EX 302 2024-02-08 AKL-MEL","Expense report","high",""
+"2024-09-10","2024-09-13","Auckland","New Zealand","Example Co. client visit","3","Waterfront Hotel, Auckland","EX 711 2024-09-10 WLG-AKL | EX 716 2024-09-13 AKL-WLG","Expense report","high",""
+"2024-12-20","2025-01-02","Melbourne","Australia","Holiday with family and friends","13","Friends' home, Melbourne","EX 401 2024-12-20 WLG-MEL | EX 404 2025-01-02 MEL-WLG","Calendar","medium",""
+"2025-03-05","2025-03-10","Singapore","Singapore","Example Co. conference","5","Marina Hotel, Singapore","EX 901 2025-03-05 WLG-SIN | EX 902 2025-03-09 SIN-WLG","Conference registration","high","Night flight back on the 9th"

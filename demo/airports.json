@@ -1,0 +1,9 @@
+{
+  "_note": "Airports for the demo person's flights, for nearest-airport matching only (within 60 km). Coordinates are approximate. Fields: [lat, lon, city shown, country code]. Add a row for each airport your own flights use.",
+  "MEL": [-37.669, 144.841, "Melbourne", "AU"],
+  "SYD": [-33.940, 151.175, "Sydney", "AU"],
+  "HND": [35.549, 139.780, "Tokyo", "JP"],
+  "AKL": [-37.008, 174.785, "Auckland", "NZ"],
+  "WLG": [-41.327, 174.805, "Wellington", "NZ"],
+  "SIN": [1.364, 103.992, "Singapore", "SG"]
+}

@@ -1,0 +1,58 @@
+{
+  "owner": "Riley",
+  "site": {
+    "title": "Trips · Riley Morgan",
+    "brand": "riley",
+    "recordsText": "documented trips, expense reports",
+    "recordsTextLong": "documented trips, expense reports, calendar",
+    "refreshHtml": "To refresh: export Timeline from Google Maps on the phone, copy it to the computer and run <code>pipeline/refresh.sh</code>.",
+    "searchExamples": ["restaurants last month", "hotels in Tokyo", "Example Co. meetings 2024", "cafés el año pasado", "Auckland last trip"]
+  },
+  "homes": [
+    { "name": "Melbourne", "country": "AU", "lat": -37.8, "lon": 144.98, "from": null, "to": "2024-06-30" },
+    { "name": "Wellington", "country": "NZ", "lat": -41.29, "lon": 174.77, "from": "2024-07-01", "to": null }
+  ],
+  "homeRadiusKm": 25,
+  "dataGaps": [],
+  "orgs": [
+    { "name": "Example Co.", "words": ["example", "work"] },
+    { "name": "Personal", "words": ["personal"] }
+  ],
+  "documentedTrips": {
+    "dir": "demo",
+    "sourceLabel": "demo/",
+    "sources": [
+      { "file": "documented-trips.csv", "format": "csv", "tier": 1, "kind": "documented trips CSV" }
+    ],
+    "noteDates": [],
+    "orgRules": [
+      { "org": "Example Co.", "any": ["example co"] },
+      { "org": "Personal", "any": ["holiday", "family"] }
+    ]
+  },
+  "metroMerges": [],
+  "placeAliases": {
+    "mel": ["metro", "Melbourne"],
+    "welly": ["metro", "Wellington"]
+  },
+  "map": { "center": [-30, 150], "zoom": 3 },
+  "airports": "demo/airports.json",
+  "review": {
+    "labels": { "base": "Casa", "domestic": "En el país, fuera de la ciudad", "returnEs": "volviste a casa", "returnEn": "came back home" },
+    "possibleTrips": {}
+  },
+  "formats": { "prefix": "timeline-trips", "correctionKey": "tripsCorrection", "reviewedLabel": "reviewed by Riley" },
+  "places": { "extraStopWords": ["example"] },
+  "paths": {
+    "geonames": "demo/geonames",
+    "downloads": "out/demo-home/downloads",
+    "out": "out/demo-home/public"
+  },
+  "preview": { "port": 8767 },
+  "deploy": {
+    "siteUrl": "",
+    "accessTeamDomain": "",
+    "wranglerConfig": "out/demo-home/wrangler.jsonc"
+  },
+  "keychain": {}
+}

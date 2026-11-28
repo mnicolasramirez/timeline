@@ -1,0 +1,126 @@
+AU.08	Western Australia	Western Australia	2058645
+AU.05	South Australia	South Australia	2061327
+AU.03	Northern Territory	Northern Territory	2064513
+AU.07	Victoria	Victoria	2145234
+AU.06	Tasmania	Tasmania	2147291
+AU.04	Queensland	Queensland	2152274
+AU.02	New South Wales	New South Wales	2155400
+AU.01	Australian Capital Territory	Australian Capital Territory	2177478
+ID.26	North Sumatra	North Sumatra	1213642
+ID.01	Aceh	Aceh	1215638
+ID.10	Yogyakarta	Yogyakarta	1621176
+ID.32	South Sumatra	South Sumatra	1626196
+ID.24	West Sumatra	West Sumatra	1626197
+ID.31	North Sulawesi	North Sulawesi	1626229
+ID.22	Southeast Sulawesi	Southeast Sulawesi	1626230
+ID.21	Central Sulawesi	Central Sulawesi	1626231
+ID.38	South Sulawesi	South Sulawesi	1626232
+ID.37	Riau	Riau	1629652
+ID.18	East Nusa Tenggara	East Nusa Tenggara	1633791
+ID.17	West Nusa Tenggara	West Nusa Tenggara	1633792
+ID.28	Maluku	Maluku	1636627
+ID.15	Lampung	Lampung	1638535
+ID.14	East Kalimantan	East Kalimantan	1641897
+ID.13	Central Kalimantan	Central Kalimantan	1641898
+ID.12	South Kalimantan	South Kalimantan	1641899
+ID.11	West Kalimantan	West Kalimantan	1641900
+ID.08	East Java	East Java	1642668
+ID.07	Central Java	Central Java	1642669
+ID.30	West Java	West Java	1642672
+ID.05	Jambi	Jambi	1642856
+ID.04	Jakarta	Jakarta	1642907
+ID.36	Papua	Papua	1643012
+ID.03	Bengkulu	Bengkulu	1649147
+ID.02	Bali	Bali	1650535
+ID.33	Banten	Banten	1923045
+ID.34	Gorontalo	Gorontalo	1923046
+ID.35	Bangka–Belitung Islands	Bangka-Belitung Islands	1923047
+ID.29	North Maluku	North Maluku	1958070
+ID.39	West Papua	West Papua	1996549
+ID.41	West Sulawesi	West Sulawesi	1996550
+ID.40	Riau Islands	Riau Islands	1996551
+ID.42	North Kalimantan	North Kalimantan	8604684
+ID.PD	Southwest Papua	Southwest Papua	12503510
+ID.PT	Central Papua	Central Papua	12503511
+ID.PE	Highland Papua	Highland Papua	12503512
+ID.PS	South Papua	South Papua	12503513
+JP.46	Yamanashi	Yamanashi	1848649
+JP.45	Yamaguchi	Yamaguchi	1848681
+JP.43	Wakayama	Wakayama	1848938
+JP.42	Toyama	Toyama	1849872
+JP.41	Tottori	Tottori	1849890
+JP.40	Tokyo	Tokyo	1850144
+JP.39	Tokushima	Tokushima	1850157
+JP.38	Tochigi	Tochigi	1850310
+JP.37	Shizuoka	Shizuoka	1851715
+JP.36	Shimane	Shimane	1852442
+JP.35	Shiga	Shiga	1852553
+JP.34	Saitama	Saitama	1853226
+JP.33	Saga	Saga	1853299
+JP.32	Osaka	Osaka	1853904
+JP.47	Okinawa	Okinawa	1854345
+JP.31	Okayama	Okayama	1854381
+JP.30	Oita	Oita	1854484
+JP.29	Niigata	Niigata	1855429
+JP.28	Nara	Nara	1855608
+JP.27	Nagasaki	Nagasaki	1856156
+JP.26	Nagano	Nagano	1856210
+JP.25	Miyazaki	Miyazaki	1856710
+JP.23	Mie	Mie	1857352
+JP.22	Kyoto	Kyoto	1857907
+JP.21	Kumamoto	Kumamoto	1858419
+JP.20	Kochi	Kochi	1859133
+JP.19	Kanagawa	Kanagawa	1860291
+JP.18	Kagoshima	Kagoshima	1860825
+JP.17	Kagawa	Kagawa	1860834
+JP.15	Ishikawa	Ishikawa	1861387
+JP.13	Hyōgo	Hyogo	1862047
+JP.11	Hiroshima	Hiroshima	1862413
+JP.10	Gunma	Gunma	1863501
+JP.09	Gifu	Gifu	1863640
+JP.07	Fukuoka	Fukuoka	1863958
+JP.06	Fukui	Fukui	1863983
+JP.05	Ehime	Ehime	1864226
+JP.01	Aichi	Aichi	1865694
+JP.44	Yamagata	Yamagata	2110554
+JP.24	Miyagi	Miyagi	2111888
+JP.16	Iwate	Iwate	2112518
+JP.14	Ibaraki	Ibaraki	2112669
+JP.08	Fukushima	Fukushima	2112922
+JP.04	Chiba	Chiba	2113014
+JP.02	Akita	Akita	2113124
+JP.12	Hokkaido	Hokkaido	2130037
+JP.03	Aomori	Aomori	2130656
+MY.04	Melaka	Melaka	1733035
+MY.13	Terengganu	Terengganu	1733036
+MY.12	Selangor	Selangor	1733037
+MY.11	Sarawak	Sarawak	1733038
+MY.16	Sabah	Sabah	1733039
+MY.08	Perlis	Perlis	1733040
+MY.07	Perak	Perak	1733041
+MY.06	Pahang	Pahang	1733042
+MY.05	Negeri Sembilan	Negeri Sembilan	1733043
+MY.03	Kelantan	Kelantan	1733044
+MY.14	Kuala Lumpur	Kuala Lumpur	1733046
+MY.09	Penang	Penang	1733047
+MY.02	Kedah	Kedah	1733048
+MY.01	Johor	Johor	1733049
+MY.15	Labuan	Labuan	1734240
+MY.17	Putrajaya	Putrajaya	1996552
+NZ.G2	Wellington Region	Wellington Region	2179538
+NZ.F3	Manawatu-Wanganui	Manawatu-Wanganui	2179671
+NZ.G1	Waikato Region	Waikato Region	2180293
+NZ.TAS	Tasman District	Tasman District	2181818
+NZ.F9	Taranaki Region	Taranaki Region	2181872
+NZ.F8	Southland	Southland	2182501
+NZ.E8	Bay of Plenty	Bay of Plenty	2182560
+NZ.F6	Northland	Northland	2185978
+NZ.F4	Marlborough	Marlborough	2187304
+NZ.F2	Hawke's Bay Region	Hawke's Bay Region	2190146
+NZ.F1	Gisborne	Gisborne	2190767
+NZ.E9	Canterbury	Canterbury	2192628
+NZ.E7	Auckland	Auckland	2193734
+NZ.10	Chatham Islands	Chatham Islands	4033013
+NZ.F5	Nelson Region	Nelson Region	6612108
+NZ.F7	Otago	Otago	6612109
+NZ.G3	West Coast	West Coast	6612113

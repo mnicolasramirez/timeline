@@ -1,0 +1,737 @@
+2142457	Yarraville	Yarraville		-37.81667	144.9	P	PPLX	AU		07	24330			15636		15	Australia/Melbourne	2024-11-04
+2143255	Wollert	Wollert	Wollert,Woolert	-37.58333	145.03333	P	PPLX	AU		07	27070			24407		199	Australia/Melbourne	2022-08-22
+2143887	Wheelers Hill	Wheelers Hill		-37.9	145.18333	P	PPLX	AU		07	24970			20652		120	Australia/Melbourne	2022-08-01
+2143973	Westmead	Westmead		-33.80383	150.98768	P	PPLX	AU		02	16260			17835		36	Australia/Sydney	2019-07-18
+2144095	Werribee	Werribee	Werribee,wei lei bi,威勒比	-37.9	144.66667	P	PPLX	AU		07	27260			50027		27	Australia/Melbourne	2022-07-31
+2144604	Warragul	Warragul	Uorragul,Warragul,fa la gu lei,waragl,Уоррагул,واراگل,伐拉古嘞	-38.15912	145.93118	P	PPL	AU		07	20830			19856		135	Australia/Melbourne	2025-11-11
+2144728	Wantirna South	Wantirna South		-37.88333	145.21667	P	PPLX	AU		07	23670			20754		71	Australia/Melbourne	2022-08-01
+2144949	Wallan	Wallan	Wallan,fa lang,walan  wyktwrya,wo lan,والان، ویکتوریا,伐朗,沃兰	-37.41625	144.97859	P	PPL	AU		07	24850			15004		321	Australia/Melbourne	2025-11-11
+2145092	Wahroonga	Wahroonga		-33.71816	151.11561	P	PPLX	AU		02	17200			17652		206	Australia/Sydney	2019-07-18
+2145990	Truganina	Truganina	Truganina	-37.81667	144.75	P	PPLX	AU		07	27260			36305		41	Australia/Melbourne	2022-08-01
+2146218	Torquay	Torquay	Torki,Torquay,twrqy,Торки,טורקי	-38.33085	144.32638	P	PPL	AU		07	26490			18534		20	Australia/Melbourne	2025-11-11
+2146793	Thornbury	Thornbury		-37.75819	145.00583	P	PPLX	AU		07	21890			19005		68	Australia/Melbourne	2022-08-01
+2146827	Thomastown	Thomastown	Germantown,Neu Mecklenburg,Westgarthtown	-37.68333	145.01667	P	PPLX	AU		07	27070			20234		113	Australia/Melbourne	2025-09-05
+2147140	Templestowe	Templestowe	Templestowe	-37.75405	145.14864	P	PPLX	AU		07	24210			16966		74	Australia/Melbourne	2026-02-22
+2147357	Tarneit	Tarneit		-37.83634	144.65952	P	PPLX	AU		07	27260			56370		50	Australia/Melbourne	2023-02-16
+2147714	Sydney	Sydney	SYD,Sanctus Dionysius,Sedniejos,Sek-na,Sidnef,Sidnei,Sidnej,Sidneja,Sidnejo,Sidnejus,Sidney,Sidneý,Sidni,Sidnéy,Sidnėjus,Sit-ni,Sit-nì,Syd,Sydneium,Sydney,Sydney City,Sék-nà̤,Sídney,Sîdney,Sėdniejos,citni,shidoni,sidani,sideuni,sidnei,sidni,sidniy,sydny,sډny,xi ni,xue li,Σίδνεϋ,Сиднеи,Сидней,Сиднеј,Сидни,Сідней,Сідні,Սիդնեյ,סידני,سيدنى,سيدني,سڈنی,سډني,سیدنی,ܣܝܕܢܝ,सिडनी,सिड्नी,सिद्नी,সিডনি,ਸਿਡਨੀ,સીડની,சிட்னி,సిడ్నీ,ಸಿಡ್ನಿ,സിഡ്നി,සිඩ්නි,ซิดนีย์,སིད་ནེ།,ဆစ်ဒနီမြို့,სიდნეი,ሲድኒ,ស៊ីដនីយ៏,シドニー,悉尼,雪梨,시드니	-33.86785	151.20732	P	PPLA	AU		02				5638830		58	Australia/Sydney	2026-06-24
+2147821	Surry Hills	Surry Hills		-33.88374	151.21282	P	PPLX	AU		02	17200			15828		41	Australia/Sydney	2024-05-21
+2147914	Sunbury	Sunbury	Sanberi,Sunbury,sunburi,Санбери,სუნბური	-37.57742	144.72607	P	PPLX	AU		07	23270			38851		220	Australia/Melbourne	2022-07-31
+2148088	Strathfield	Strathfield		-33.88096	151.07986	P	PPLX	AU		02	17100			25769		39	Australia/Sydney	2019-07-18
+2148591	Springvale	Springvale	Springvale	-37.94853	145.15274	P	PPLX	AU		07	22670			22174		55	Australia/Melbourne	2022-08-01
+2148876	South Yarra	South Yarra	South Yarra	-37.83834	144.99149	P	PPLX	AU		07	26350			25237		18	Australia/Melbourne	2026-02-22
+2149847	Seven Hills	Seven Hills	Seven Hills	-33.78333	150.93333	P	PPLX	AU		02	10750			19196		47	Australia/Sydney	2019-07-18
+2149975	Seaford	Seaford	Seaford	-38.1	145.13333	P	PPLX	AU		07	22170			17215		7	Australia/Melbourne	2022-08-01
+2150660	Saint Kilda	Saint Kilda	Saint Kilda,St Kilda	-37.8676	144.98099	P	PPLX	AU		07	25900			19490		11	Australia/Melbourne	2022-08-01
+2150669	Saint Ives	Saint Ives	Saint Ives	-33.72976	151.15977	P	PPLX	AU		02	17200			18384		168	Australia/Sydney	2022-08-03
+2150717	Saint Albans	Saint Albans	Saint Albans	-37.73333	144.8	P	PPLX	AU		07	21180			35091		81	Australia/Melbourne	2015-01-20
+2150767	Ryde	Ryde	Ryde,Top Ryde	-33.8188	151.1062	P	PPLX	AU		02	16700			26385		39	Australia/Sydney	2019-07-18
+2150894	Rowville	Rowville		-37.93333	145.23333	P	PPLX	AU		07	23670			33571		73	Australia/Melbourne	2022-07-31
+2151443	Rockdale	Rockdale	Rockdale,Rokdejl,Рокдејл	-33.95	151.13333	P	PPLX	AU		02	10500			15436		42	Australia/Sydney	2026-02-23
+2151576	Ringwood	Ringwood	Ringwood	-37.81667	145.23333	P	PPLX	AU		07	24410			19144		137	Australia/Melbourne	2023-12-11
+2151649	Richmond	Richmond	Richmond	-37.81819	145.00176	P	PPLX	AU		07	27350			28587		20	Australia/Melbourne	2022-07-31
+2151716	Reservoir	Reservoir	Reservoir	-37.71667	145	P	PPLX	AU		07	21890			51096		89	Australia/Melbourne	2022-07-31
+2152329	Quakers Hill	Quakers Hill		-33.73333	150.88333	P	PPLX	AU		02	10750			26904		39	Australia/Sydney	2019-07-18
+2152558	Preston	Preston	Preston	-37.75	145.01667	P	PPLX	AU		07	21890			33790		61	Australia/Melbourne	2022-07-31
+2152658	Port Melbourne	Port Melbourne	Sandridge	-37.83961	144.94228	P	PPLX	AU		07	25900			17633		7	Australia/Melbourne	2022-08-01
+2152819	Point Cook	Point Cook		-37.91482	144.75088	P	PPLX	AU		07	27260			66781		10	Australia/Melbourne	2022-07-31
+2153720	Pascoe Vale	Pascoe Vale		-37.73333	144.93333	P	PPLX	AU		07	25250			18171		74	Australia/Melbourne	2022-08-02
+2153953	Pakenham	Pakenham	Pakenham	-38.07018	145.47411	P	PPLX	AU		07	21450			54118		44	Australia/Melbourne	2022-07-31
+2154481	Officer	Officer	Officer	-38.05916	145.40947	P	PPLX	AU		07	21450			18503		45	Australia/Melbourne	2022-08-23
+2154912	North Melbourne	North Melbourne	Hotham,North Melbourne,Parkside	-37.79798	144.94512	P	PPLX	AU		07	24600			15395		18	Australia/Melbourne	2022-08-02
+2155001	Northcote	Northcote	Northcote	-37.76667	145	P	PPLX	AU		07	21890			25276		52	Australia/Melbourne	2022-08-01
+2155204	Noble Park	Noble Park	Noble Park	-37.96667	145.16667	P	PPLX	AU		07	22670			30921		46	Australia/Melbourne	2019-07-18
+2155472	Newcastle	Newcastle	Avstralyn N'jukasl,N'jukasl,NTL,Newcastle,Niukasel,Niukaslas,Njukasl,Njukasul,Novkastelo,Nyukasl,n'yukaisala,n'yukesala,ni'ukaisala,ni'ukyasala,niu ka si er,niyukacil,niውkasiል,nyukaeseul,nyukassuru,nyw kasl,nywkasl,nywkasl  nyw sawt wlz,nywkasl  yyny gwnyy wlz,Њукасл,Австралын Ньюкасл,Ньюкасл,Нюкасъл,ניוקאסל,نيوكاسل,نيوکاسل,نیو کاسل,نیو کیسل، نیو ساؤتھ ویلز,نیوکاسل، نیو ساوت ولز,نیوکاسل، یئنی گونئی ولز,نیوکاسڵ,न्यूकॅसल,न्यूकैसल,নিউক্যাসল,ਨਿਊਕੈਸਲ,நியூகாசில்,ნიუკასლი,ኒውካስል,ニューカッスル,纽卡斯尔,뉴캐슬	-32.92953	151.7801	P	PPLA2	AU		02	15900			508437		48	Australia/Sydney	2026-04-16
+2155718	Narre Warren	Narre Warren		-38.03333	145.3	P	PPLX	AU		07	21610			27689		19	Australia/Melbourne	2022-07-31
+2156340	Mulgrave	Mulgrave	Mulgrave	-37.92845	145.17708	P	PPLX	AU		07	24970			19889		81	Australia/Melbourne	2022-08-01
+2156492	Mount Waverley	Mount Waverley	Mount Waverley,Mt. Waverley	-37.87709	145.12939	P	PPLX	AU		07	24970			35340		121	Australia/Melbourne	2022-07-31
+2156578	Mount Martha	Mount Martha	Mount Martha	-38.26667	145.01667	P	PPLX	AU		07	25340			19846		11	Australia/Melbourne	2022-08-03
+2156663	Mount Eliza	Mount Eliza		-38.18333	145.08333	P	PPLX	AU		07	25340			18734		55	Australia/Melbourne	2022-08-03
+2156671	Mount Druitt	Mount Druitt	Mount Druitt,Mt Druitt,Mt. Druitt	-33.76667	150.81667	P	PPLX	AU		02	10750			16682		47	Australia/Sydney	2019-07-18
+2156813	Mosman	Mosman	Mosman,mosamana,Мосман,मोसमान,ミュニシパリティ・オブ・モスマン	-33.83902	151.23956	P	PPLX	AU		02	15350			27844		24	Australia/Sydney	2019-07-18
+2156878	Mornington	Mornington	Mornington,Морнингтон	-38.21792	145.03876	P	PPLX	AU		07	25340			25759		25	Australia/Melbourne	2022-08-03
+2156942	South Morang	South Morang	Morang,Morang South,South Morang	-37.65	145.1	P	PPLX	AU		07	27070			24989		145	Australia/Melbourne	2022-08-02
+2156977	Mooroolbark	Mooroolbark		-37.78247	145.31682	P	PPLX	AU		07	27450			23059		125	Australia/Melbourne	2026-02-22
+2157056	Moonee Ponds	Moonee Ponds	Moni Pontz,Moonee Ponds,Μόνι Ποντζ	-37.76667	144.91667	P	PPLX	AU		07	25060			16224		47	Australia/Melbourne	2022-08-02
+2157410	Mitcham	Mitcham		-37.81667	145.2	P	PPLX	AU		07	26980			16795		142	Australia/Melbourne	2022-08-01
+2157495	Miranda	Miranda	Miranda	-34.03857	151.10005	P	PPLX	AU		02	17150			15111		30	Australia/Sydney	2019-07-18
+2157635	Mill Park	Mill Park		-37.66667	145.06667	P	PPLX	AU		07	27070			28712		133	Australia/Melbourne	2022-07-31
+2157995	Merrylands	Merrylands	Merrylands	-33.83333	150.98333	P	PPLX	AU		02	12380			29508		25	Australia/Sydney	2019-07-18
+2158051	Mernda	Mernda	Mernda	-37.60075	145.09555	P	PPLX	AU		07	27070			23369		167	Australia/Melbourne	2022-08-01
+2158177	Melbourne	Melbourne	Greater Melbourne,MEL,Mel'burn,Melben,Melborns,Melbourne,Melbourne City,Melbournum,Melburn,Melburna,Melburnas,Melburno,Melpurn,Melvourni,mailabarana,mel beirn,melaborna,melbeoleun,melbeon,melporn,meruborun,meልberini,mlbwrn,mo er ben,mylbrn,xin jin shan,Μελβούρνη,Мелбурн,Мелбърн,Мельбурн,Մելբուռն,Մելպուռն,מלבורן,ملبورن,میلبرن,مېلبۇرن,मेलबोर्न,মেলবোর্ন,ਮੈਲਬਰਨ,மெல்போர்ன்,เมลเบิร์น,མེར་བུན,መልበርን,メルボルン,墨尔本,墨爾本,新金山,멜버른,멜번	-37.814	144.96332	P	PPLA	AU		07	24600			5435590		25	Australia/Melbourne	2026-06-24
+2158538	Mascot	Mascot	Mascot,msqwt,מסקוט	-33.92598	151.19347	P	PPLX	AU		02	10500			15985		11	Australia/Sydney	2026-02-23
+2158626	Marrickville	Marrickville	Marrickville,marikkubiru,マリックビル	-33.90741	151.15546	P	PPLX	AU		02	14170			26140		12	Australia/Sydney	2019-07-18
+2158651	Maroubra	Maroubra	Maroubra,Maroubra Beach,marubura,מארוברה,マルブラ	-33.95	151.23333	P	PPLX	AU		02	16550			30224		24	Australia/Sydney	2019-07-18
+2158867	Manly	Manly	Manli,Манли	-33.79798	151.28826	P	PPLX	AU		02	15990			16170		10	Australia/Sydney	2019-07-18
+2159851	Liverpool	Liverpool	Liverpool,Liverpul,Liverpul',libharapula,livarapula,lyfrbwl,lywrpwl,lywrpwl  astralya,rivuapuru,Ливерпуль,ليفربول,ليورپول,لیورپول، استرالیا,لیورپول، نیو ساؤتھ ویلز,लिवरपूल,লিভারপুল,ਲਿਵਰਪੂਲ,ლივერპული,ሊቨርፑል፣ አውስትራልያ,リヴァプール	-33.91938	150.92588	P	PPLA2	AU		02	12850			31078		22	Australia/Sydney	2026-06-25
+2160188	Lilydale	Lilydale	Lilydale	-37.75	145.35	P	PPLX	AU		07	27450			17348		99	Australia/Melbourne	2022-08-02
+2160258	Lidcombe	Lidcombe	Lidcomb,Lidkomb,Лидкомб,Лідкомб	-33.86436	151.0397	P	PPLX	AU		02	12380			19791		18	Australia/Sydney	2019-07-18
+2160560	Lara	Lara	Lara	-38.02388	144.40617	P	PPLX	AU		07	22750			15919		13	Australia/Melbourne	2019-07-18
+2160582	Langwarrin	Langwarrin	Langwarrin	-38.16667	145.16667	P	PPLX	AU		07	22170			22146		109	Australia/Melbourne	2019-07-18
+2160706	Lalor	Lalor		-37.66667	145.01667	P	PPLX	AU		07	27070			23219		123	Australia/Melbourne	2022-08-01
+2160744	Lakemba	Lakemba	Lakemba	-33.91972	151.07592	P	PPLX	AU		02	11570			16921		37	Australia/Sydney	2019-07-18
+2161185	Kogarah	Kogarah	Kogarah	-33.9681	151.13564	P	PPLX	AU		02	12930			16416		24	Australia/Sydney	2022-08-03
+2161532	Keysborough	Keysborough	ji si bao,khiy s bx ro,kizuboro,คีย์ส์บอโร,キーズボロ,基斯堡	-37.99116	145.17385	P	PPLX	AU		07	22670			30018		25	Australia/Melbourne	2024-01-02
+2161540	Kew	Kew	Kju,Кю	-37.80639	145.03086	P	PPLX	AU		07	21110			24499		64	Australia/Melbourne	2022-08-01
+2161608	Kensington	Kensington	Kensington,Кенсингтон	-33.92019	151.22241	P	PPLX	AU		02	16550			15021		29	Australia/Sydney	2019-08-20
+2163137	Hornsby	Hornsby	Chorsmpi,Hornsby,Khornsbi,honzubi,huo en si bi,hwrnsby,hwrnzby  nyw sawt wlz,Χόρσμπι,Хорнсби,הורנסבי,هورنزبی، نیو ساوت ولز,ہارنزبی، نیو ساؤتھ ویلز,ホーンズビー,霍恩斯比	-33.70244	151.09931	P	PPL	AU		02	14000			22462		186	Australia/Sydney	2025-11-12
+2163776	Hawthorn South	Hawthorn South	Hawthorn South,Hawthorne South	-37.8329	145.0367	P	PPLX	AU		07	21110			21177		48	Australia/Melbourne	2017-01-31
+2163782	Hawthorn	Hawthorn		-37.81992	145.0358	P	PPLX	AU		07	21110			22322		30	Australia/Melbourne	2022-08-01
+2163990	Hampton Park	Hampton Park		-38.03333	145.25	P	PPLX	AU		07	21610			26082		27	Australia/Melbourne	2022-07-31
+2164495	Greenvale	Greenvale	Greenvale	-37.63333	144.86667	P	PPLX	AU		07	23270			21274		155	Australia/Melbourne	2022-08-01
+2164515	Greensborough	Greensborough		-37.70462	145.10302	P	PPLX	AU		07	20660			21070		75	Australia/Melbourne	2022-08-01
+2164691	Granville	Granville	Granville,Granville Junction	-33.8406	151.00748	P	PPLX	AU		02	12380			16716		9	Australia/Sydney	2022-08-03
+2165171	Glen Waverley	Glen Waverley	Glen Waverley,ge lian wei hua li,搿连威华利	-37.87811	145.16476	P	PPLX	AU		07	24970			42642		121	Australia/Melbourne	2022-07-31
+2165200	Glenroy	Glenroy		-37.7	144.93333	P	PPLX	AU		07	25250			23792		102	Australia/Melbourne	2022-08-01
+2165290	Glen Iris	Glen Iris	Glen Iris	-37.86667	145.06667	P	PPLX	AU		07	21110			26131		30	Australia/Melbourne	2022-08-01
+2165329	Glenferrie	Glenferrie		-37.83333	145.05	P	PPLX	AU		07	21110			21177		53	Australia/Melbourne	2022-08-01
+2165798	Geelong	Geelong	Dzhelong,Dzhilong,Dzilong,Dzilongas,Džilongas,GEX,Geelong,Jelongo,Zhelon,ghylwngh,gilonga,gylang,gylwng,jeollong,ji lang,jilongi,jirongu,jylang,jylanq,Ĵelongo,Џилонг,Джелонг,Джилонг,Желон,גילונג,جیلانق,جیلانگ,جیڵانگ,غيلونغ,گیلانگ,गीलोंग,गीलोङ्ग,ჯილონგი,ジーロング,吉朗,절롱	-38.14711	144.36069	P	PPL	AU		07	22750			282809		23	Australia/Melbourne	2025-11-10
+2166143	Frankston East	Frankston East	Frankston East,Frenkston,Френкстон	-38.13333	145.13333	P	PPL	AU		07	22170			34457		10	Australia/Melbourne	2012-01-18
+2166144	Frankston	Frankston	Frankston,fu lan ke si dun,furankusuton,peulaengkeuseuteon,فرینکسٹان,فرینکسٹن، وکٹوریہ,ფრანკსტონი,フランクストン,弗兰克斯顿,프랭크스턴	-38.14458	145.12291	P	PPLX	AU		07	22170			37331		15	Australia/Melbourne	2022-07-31
+2166370	Footscray	Footscray	Footscray	-37.8	144.9	P	PPLX	AU		07	24330			17131		27	Australia/Melbourne	2022-08-01
+2166952	Fairfield	Fairfield	Fairfield,فیئرفیلڈ، نیو ساؤتھ ویلز	-33.86667	150.95	P	PPLX	AU		02	12850			17932		26	Australia/Sydney	2019-07-18
+2167208	Essendon	Essendon	Essendon	-37.74981	144.9109	P	PPLX	AU		07	25060			21240		49	Australia/Melbourne	2022-08-02
+2167279	Epping	Epping		-37.65	145.03333	P	PPLX	AU		07	27070			33489		131	Australia/Melbourne	2022-07-31
+2167280	Epping	Epping	ai ping,艾坪	-33.77271	151.08184	P	PPLX	AU		02	16260			23435		97	Australia/Sydney	2019-07-18
+2167312	Engadine	Engadine	Ehngadin,Engadine,Энгадин	-34.06564	151.01266	P	PPLX	AU		02	17150			17141		191	Australia/Sydney	2019-07-18
+2167445	Eltham	Eltham	Eltham	-37.73333	145.15	P	PPLX	AU		07	25710			18847		66	Australia/Melbourne	2022-08-02
+2167840	Eastwood	Eastwood	Eastwood	-33.79176	151.08057	P	PPLX	AU		02	16700			17792		74	Australia/Sydney	2019-07-18
+2167949	Earlwood	Earlwood	Earlwood	-33.9209	151.12506	P	PPLX	AU		02	11570			17592		48	Australia/Sydney	2019-07-18
+2168537	Doreen	Doreen		-37.6	145.15	P	PPLX	AU		07	25710			27122		159	Australia/Melbourne	2022-08-02
+2168605	Doncaster East	Doncaster East		-37.78761	145.14888	P	PPLX	AU		07	24210			30926		117	Australia/Melbourne	2022-07-31
+2168607	Doncaster	Doncaster	Doncaster	-37.78828	145.12373	P	PPLX	AU		07	24210			25020		108	Australia/Melbourne	2022-08-01
+2169145	Deer Park	Deer Park		-37.76722	144.76657	P	PPLX	AU		07	21180			18145		62	Australia/Melbourne	2022-08-02
+2169460	Dandenong	Dandenong	Dandenong,Dandenong South,dandenongi,dandenongu,Данденонг,ڈینڈینانگ,ڈینڈینونگ، وکٹوریہ,დანდენონგი,ダンデノング	-37.98333	145.2	P	PPLX	AU		07	22670			30127		34	Australia/Melbourne	2026-08-30
+2169867	Croydon	Croydon	Croydon	-37.8	145.28333	P	PPLX	AU		07	24410			26502		109	Australia/Melbourne	2024-01-11
+2169956	Cronulla	Cronulla	Cronulla,Cronulla Beach,Gunnamatta,krona'ulla,क्रॉनउल्ला	-34.06251	151.14961	P	PPLX	AU		02	17150			17703		29	Australia/Sydney	2019-07-18
+2170079	Cranbourne	Cranbourne	Cranbourne	-38.11342	145.28326	P	PPLX	AU		07	21610			21281		67	Australia/Melbourne	2022-08-01
+2170089	Craigieburn	Craigieburn	Craigieburn	-37.6	144.95	P	PPLX	AU		07	23270			65178		186	Australia/Melbourne	2022-07-31
+2170307	Corio	Corio		-38.08333	144.38333	P	PPLX	AU		07	22750			15215		9	Australia/Melbourne	2019-07-18
+2170697	Coogee	Coogee	ku ji zhen,qwgy,קוגי,库吉镇	-33.9205	151.25522	P	PPLX	AU		02	16550			15333		18	Australia/Sydney	2019-07-18
+2171168	Coburg	Coburg	Coburg	-37.75	144.96667	P	PPLX	AU		07	25250			26574		61	Australia/Melbourne	2022-07-31
+2171400	Clayton	Clayton		-37.91667	145.11667	P	PPLX	AU		07	24970			18988		70	Australia/Melbourne	2022-08-01
+2171507	Wollongong	Wollongong	City of Greater Wollongong,Uulongong,Vollonggong,Vulangang,Vullongon,Vullongong,Vulongong,Vulongongas,Vulongongo,WOL,Wollongong,ulangam,ulleongong,urongon,volon'gon'ga,volongonga,vulamgamga,vulongongi,weloloniganiግ,wlwnghwngh,wlwngwng,wlwnګwnګ,wo long gang,wo long gang shi,wwlwngwng,wwlwnqwnq,Вуланганг,Вуллонгон,Вуллонгонг,Вулонгонг,Уулонгонг,וולונגונג,ولونغونغ,ولونګونګ,ولونگونگ,وولونقونق,وولونگونگ,وۆڵۆنگانگ,वूलाँगाँग,वोलॉन्गॉन्ग,উলংগং,ਵੋਲੋਂਗੋਂਗ,ვულონგონგი,ወሎሎንጋንግ,ウロンゴン,卧龙岗,卧龙岗市,울런공	-34.424	150.89345	P	PPLA2	AU		02	18450			280153		29	Australia/Sydney	2026-06-24
+2171707	Chatswood	Chatswood	Chatswood,che shi huo,车士活	-33.8	151.18333	P	PPLX	AU		02	18250			25140		108	Australia/Sydney	2019-07-18
+2171845	Cessnock	Cessnock	CES,Cessnock,Kesnok,Sesnok,Sesnoka,Sesnokas,cesnak,chess nxkh,ksnak,kysnwk,sai si nuo ke,secanaka,ses nak,seseunog,sesnak,sesnaka,sesnoka,sesunokku,ssnwk,ssnwk  yyny gwnyy wlz,sysnwk,Κέσνοκ,Сеснок,سسنوک,سسنوک، یئنی گونئی ولز,سيسنوك,سێسناک، نیو ساو وێلز,کسناک,کیسنوک,सेस्नाक,सेस्नॉक,সেচনক,સેસ્નૉક,செஸ்நாக்,సేస్ నాక్,ಸೆಸ್ನಾಕ್,සෙස්නොක්,เชสส์น็อค,სესნოკი,ሴስኖክ,セスノック,塞斯诺克,세스녹	-32.83211	151.35623	P	PPL	AU		02	11720			23211		71	Australia/Sydney	2025-11-10
+2171945	Caulfield North	Caulfield North		-37.8739	145.02485	P	PPLX	AU		07	22310			16903		47	Australia/Melbourne	2022-08-02
+2172111	Castle Hill	Castle Hill	Castle Hill	-33.73333	151	P	PPLX	AU		02	17420			39284		126	Australia/Sydney	2019-07-18
+2172191	Carrum Downs	Carrum Downs	Carrum Downs	-38.09968	145.17248	P	PPLX	AU		07	22170			21976		31	Australia/Melbourne	2022-08-02
+2172264	Carnegie	Carnegie		-37.89359	145.05534	P	PPLX	AU		07	22310			17909		45	Australia/Melbourne	2026-02-22
+2172293	Carlton	Carlton	Carlton,Karlton,Κάρλτον	-37.8	144.96667	P	PPLX	AU		07	24600			16055		53	Australia/Melbourne	2022-08-02
+2172303	Carlingford	Carlingford		-33.78269	151.04888	P	PPLX	AU		02	16260			24131		105	Australia/Sydney	2019-07-18
+2172686	Camberwell	Camberwell	Camberwell	-37.84205	145.0694	P	PPLX	AU		07	21110			21965		47	Australia/Melbourne	2022-08-01
+2172995	Burwood	Burwood	bao huo,宝活	-33.88333	151.1	P	PPLX	AU		02	11300			18224		31	Australia/Sydney	2022-08-03
+2173741	Brunswick	Brunswick	Brunswick,برنزوک، وکٹوریہ	-37.76667	144.96667	P	PPLX	AU		07	25250			24896		51	Australia/Melbourne	2022-08-02
+2174039	Brighton	Brighton	Brighton,برائٹن، وکٹوریہ	-37.90561	145.00279	P	PPLX	AU		07	20910			23252		20	Australia/Melbourne	2022-08-01
+2174580	Boronia	Boronia	Boronia	-37.86667	145.28333	P	PPLX	AU		07	23670			23607		109	Australia/Melbourne	2023-10-04
+2175411	Blacktown	Blacktown	Blacktown	-33.76667	150.91667	P	PPLX	AU		02	10750			46942		67	Australia/Sydney	2019-07-18
+2175974	Bexley	Bexley	Bexley	-33.95	151.11667	P	PPLX	AU		02	10500			19664		45	Australia/Sydney	2026-02-23
+2176031	Berwick	Berwick	Berwick	-38.03333	145.35	P	PPLX	AU		07	21610			50298		90	Australia/Melbourne	2022-07-31
+2176122	Bentleigh East	Bentleigh East		-37.91928	145.05301	P	PPLX	AU		07	22310			30159		47	Australia/Melbourne	2022-07-31
+2176123	Bentleigh	Bentleigh		-37.91806	145.03544	P	PPLX	AU		07	22310			17921		31	Australia/Melbourne	2022-08-02
+2176187	Bendigo	Bendigo	BXG,Bendigo,Bentinko,ban de ge,ben di ge,bendigo,benidigo,bndygw,bndyګw,byndyghw,Μπέντιγκο,Бендиго,Бендіго,בנדיגו,بنديګو,بندیگو,بينديغو,بینڈگو,بینڈیگو,بێندیگۆ,बेंडिगो,बेन्डिगो,বেন্ডিগো,ਬੇਂਡਿਗੋ,ბენდიგო,ቤንዲጎ,ベンディゴ,本迪戈,班地戈,벤디고	-36.75818	144.28024	P	PPLA2	AU		07	22620			103034		221	Australia/Melbourne	2026-04-16
+2176592	Baulkham Hills	Baulkham Hills		-33.75881	150.99292	P	PPLX	AU		02	17420			36792		103	Australia/Sydney	2019-07-18
+2176947	Bankstown	Bankstown	BWU,Bankstown,bankusutaun,バンクスタウン	-33.91667	151.03333	P	PPLX	AU		02	11570			34933		32	Australia/Sydney	2022-08-01
+2177091	Ballarat	Ballarat	Balarat,Balarata,Balaratas,Ballaarat,Ballarat,ba la la te,ba la rui te,ba xia la,baelleolaes,balarat,balart,ballarat,ballarata,bararatto,belarata,bellarata,blrt,byalareta,pallarat,Μπαλαράτ,Баларат,Балларат,Бәлерәт,Բալլարատ,באַלאַראַט,בלאראט,بالارات,بالاراٹ,بالارت,بلرت,بەلێرات,बल्लारत,बेल्लारत,ব্যালারেট,બેલારાત,பல்லரட்,బల్లరాట్,ಬಲ್ಲಾರಟ್,බැලරට්,บาลเลแรท,ბალარატი,バララット,巴拉瑞特,巴拉腊特,巴罅辣,밸러랫	-37.56622	143.84957	P	PPL	AU		07	20570			111973		445	Australia/Melbourne	2025-11-10
+2177394	Bacchus Marsh	Bacchus Marsh	Bacchus Marsh,Bakkus-Marsh,baks marsh,bikutoria zhou,Баккус-Марш,باکس مارش,ビクトリア州	-37.67268	144.43829	P	PPL	AU		07	25150			24717		111	Australia/Melbourne	2025-11-11
+2177513	Auburn	Auburn	Auburn,ao ben,奧本	-33.85	151.03333	P	PPLX	AU		02	12380			37245		26	Australia/Sydney	2019-07-18
+2177565	Ashfield	Ashfield		-33.88834	151.12274	P	PPLX	AU		02	14170			23749		27	Australia/Sydney	2019-07-18
+2177576	Ascot Vale	Ascot Vale	Ascot Vale	-37.77988	144.92276	P	PPLX	AU		07	25060			15197		29	Australia/Melbourne	2026-02-22
+2207618	Cheltenham	Cheltenham	Cheltenham	-37.96944	145.04806	P	PPLX	AU		07	20910			23992		41	Australia/Melbourne	2022-08-01
+2208285	Randwick	Randwick	Randwick,rndwwyq,רנדוויק,র‌্যান্ডউইক	-33.91439	151.24895	P	PPLX	AU		02	16550			28943		40	Australia/Sydney	2022-08-01
+2208305	Dee Why	Dee Why	Dee why,dy way,دی وای	-33.7511	151.28886	P	PPLX	AU		02	15990			21145		18	Australia/Sydney	2026-06-09
+2208313	Umina Beach	Umina Beach	Umina Beach	-33.52314	151.31325	P	PPLX	AU		02	11650			16413		10	Australia/Sydney	2019-07-18
+6615604	Blue Mountains	Blue Mountains		-33.71331	150.33065	P	PPLX	AU		02	10900			78121		978	Australia/Sydney	2026-04-03
+6619280	Sydney Central Business District	Sydney Central Business District	Inner West,Sydney CBD,Sydney Central Business District	-33.86482	151.20773	P	PPLX	AU		02	17200			25654		76	Australia/Sydney	2019-07-20
+6621337	Kingsford	Kingsford		-33.92399	151.22749	P	PPLX	AU		02	16550			15338		29	Australia/Sydney	2019-07-18
+6949382	Pittwater	Pittwater		-33.66623	151.30171	P	PPLH	AU		02	15990			63482		-9999	Australia/Sydney	2026-04-03
+7281805	Caroline Springs	Caroline Springs		-37.74124	144.73631	P	PPLX	AU		07	24650			24488		82	Australia/Melbourne	2022-08-02
+7281807	Hoppers Crossing	Hoppers Crossing		-37.88264	144.7003	P	PPLX	AU		07	27260			37216		30	Australia/Melbourne	2022-07-31
+7281840	Parramatta	Parramatta	City of Parramatta,Parramatta,baramata,pairamatta,paramata,paramatta,pyramaٹa,Парраматта,باراماتا,پاراماتا,پیراماٹا,पैरामट्टा,পারামাট্টা,ਪਰਾਮੱਟਾ,ፓramata,ፓራማታ,パラマッタ	-33.8178	151.00348	P	PPLA2	AU		02	16260			30211		26	Australia/Sydney	2026-06-25
+7281850	Ferntree Gully	Ferntree Gully	Ferntree Gully,prntry gly,פרנטרי גלי	-37.88461	145.29539	P	PPLX	AU		07	23670			27398		125	Australia/Melbourne	2024-01-07
+7302642	Glenmore Park	Glenmore Park		-33.79068	150.6693	P	PPLX	AU		02	16350			22863		48	Australia/Sydney	2019-07-18
+7302683	Southbank	Southbank	Sautbenk,Southbank,nan an,Саутбенк,南岸	-37.8228	144.96434	P	PPLX	AU		07	24600			22631		15	Australia/Melbourne	2026-08-30
+7521471	Docklands	Docklands	Doklends,mo er ben bin hai gang qu,Доклендс,墨爾本濱海港區	-37.8149	144.95052	P	PPLX	AU		07	24600			15495		12	Australia/Melbourne	2026-08-30
+7932620	Elwood	Elwood		-37.88214	144.98215	P	PPLX	AU		07	25900			15153		9	Australia/Melbourne	2022-08-02
+7932622	Burwood	Burwood		-37.84978	145.11901	P	PPL	AU		07	26980			15147		80	Australia/Melbourne	2025-11-11
+7932629	Balwyn North	Balwyn North	Balwyn North,balwyn shmaly,bo wen bei,بالوین شمالی,バルウィン・ノース,博文北	-37.79086	145.09386	P	PPL	AU		07	21110			21302		59	Australia/Melbourne	2025-11-11
+7932638	Malvern East	Malvern East	East Malvern	-37.87397	145.04253	P	PPLX	AU		07	26350			22296		60	Australia/Melbourne	2022-08-02
+7932646	Brighton East	Brighton East		-37.90232	145.01734	P	PPLX	AU		07	20910			16757		23	Australia/Melbourne	2022-08-02
+8015209	St Albans	St Albans	Saint Albans,St. Albans	-37.74496	144.80049	P	PPL	AU		07	21180			37629		70	Australia/Melbourne	2021-02-20
+8310663	Central Coast	Central Coast	Central Coast,Costa Central,Sentral Koast,Сентрал Коаст	-33.42979	151.37144	P	PPL	AU		02	11650			346596		15	Australia/Sydney	2026-09-14
+8347325	Endeavour Hills	Endeavour Hills		-37.97695	145.25866	P	PPLX	AU		07	21610			24455		92	Australia/Melbourne	2022-08-01
+8347736	Kellyville	Kellyville		-33.71028	150.95095	P	PPLX	AU		02	17420			27676		67	Australia/Sydney	2019-07-18
+8347847	Taylors Lakes	Taylors Lakes		-37.69863	144.78631	P	PPLX	AU		07	21180			15174		99	Australia/Melbourne	2022-08-02
+8347871	Cherrybrook	Cherrybrook		-33.72197	151.04607	P	PPLX	AU		02	14000			18588		157	Australia/Sydney	2019-07-18
+8347896	Roxburgh Park	Roxburgh Park		-37.62581	144.92555	P	PPLX	AU		07	23270			24129		188	Australia/Melbourne	2022-08-02
+8347914	Prestons	Prestons		-33.94185	150.8717	P	PPLX	AU		02	14900			15312		32	Australia/Sydney	2019-07-18
+8348078	Wyndham Vale	Wyndham Vale		-37.89138	144.62368	P	PPLX	AU		07	27260			20518		32	Australia/Melbourne	2022-08-01
+8348142	Glenwood	Glenwood		-33.73333	150.93284	P	PPLX	AU		02	10750			16040		69	Australia/Sydney	2019-07-18
+8348460	Cabramatta	Cabramatta		-33.89743	150.93446	P	PPLX	AU		02	12850			21634		18	Australia/Sydney	2019-07-18
+8348466	Campsie	Campsie		-33.9125	151.10279	P	PPLX	AU		02	11570			24487		34	Australia/Sydney	2019-07-18
+8348477	Casula	Casula		-33.95222	150.89949	P	PPLX	AU		02	14900			15695		49	Australia/Sydney	2019-07-18
+8348511	Cranebrook	Cranebrook		-33.7061	150.7094	P	PPLX	AU		02	16350			15649		51	Australia/Sydney	2019-07-18
+8348574	Greenacre	Greenacre		-33.90034	151.05563	P	PPLX	AU		02	11570			24361		34	Australia/Sydney	2019-07-18
+8348582	Greystanes	Greystanes		-33.82346	150.94607	P	PPLX	AU		02	12380			23511		73	Australia/Sydney	2022-08-04
+8348768	Yagoona	Yagoona		-33.9049	151.01996	P	PPLX	AU		02	11570			17908		49	Australia/Sydney	2019-07-18
+8348824	Highton	Highton		-38.17058	144.3114	P	PPLX	AU		07	22750			18388		60	Australia/Melbourne	2019-07-18
+8349222	Punchbowl	Punchbowl		-33.92893	151.05111	P	PPLX	AU		02	11570			20174		19	Australia/Sydney	2019-07-18
+8349243	Hillside	Hillside		-37.69047	144.74172	P	PPLX	AU		07	24650			17331		136	Australia/Melbourne	2022-08-02
+8349321	St Clair	St Clair		-33.79728	150.7847	P	PPLX	AU		02	16350			19856		49	Australia/Sydney	2019-07-18
+8349381	Bundoora	Bundoora		-37.69825	145.05967	P	PPLX	AU		07	20660			28068		101	Australia/Melbourne	2022-08-01
+9972422	Keilor East	Keilor East		-37.73261	144.86504	P	PPLX	AU		07	25060			15078		68	Australia/Melbourne	2022-08-03
+9972515	Cranbourne East	Cranbourne East		-38.11531	145.29814	P	PPLX	AU		07	21610			24679		50	Australia/Melbourne	2022-08-02
+9972516	Cranbourne North	Cranbourne North		-38.07758	145.29871	P	PPLX	AU		07	21610			24683		53	Australia/Melbourne	2022-08-02
+9972517	Cranbourne West	Cranbourne West		-38.0965	145.26707	P	PPLX	AU		07	21610			19969		40	Australia/Melbourne	2022-08-02
+9972518	Narre Warren South	Narre Warren South		-38.04369	145.2923	P	PPLX	AU		07	21610			30909		48	Australia/Melbourne	2022-08-01
+9972522	Dandenong North	Dandenong North		-37.96649	145.2081	P	PPLX	AU		07	22670			22550		53	Australia/Melbourne	2022-08-03
+9972527	Frankston South	Frankston South		-38.16604	145.13643	P	PPLX	AU		07	22170			18801		88	Australia/Melbourne	2022-08-02
+9972578	Sunshine West	Sunshine West		-37.79117	144.81637	P	PPLX	AU		07	21180			18552		40	Australia/Melbourne	2022-08-03
+9972579	Altona Meadows	Altona Meadows		-37.88413	144.78367	P	PPLX	AU		07	23110			18479		9	Australia/Melbourne	2022-08-03
+9972586	Taylors Hill	Taylors Hill		-37.70988	144.75483	P	PPLX	AU		07	24650			15419		117	Australia/Melbourne	2022-08-02
+9972762	Hurstville	Hurstville		-33.9677	151.10149	P	PPLX	AU		02	12930			29744		80	Australia/Sydney	2019-07-18
+9972964	West Pennant Hills	West Pennant Hills		-33.7457	151.04764	P	PPLX	AU		02	17420			16162		167	Australia/Sydney	2019-07-18
+10300648	City of Port Phillip	City of Port Phillip	Port Fillip,Порт Филлип	-37.83382	144.93834	P	PPLX	AU		07	25900			112669		6	Australia/Melbourne	2026-09-14
+11523810	Melbourne City Centre	Melbourne City Centre	Melbourne CBD,Melbourne central business district	-37.81501	144.96657	P	PPLX	AU		07	24600			60057		32	Australia/Melbourne	2023-11-24
+11523847	Wollongong city centre	Wollongong city centre		-34.4279	150.89268	P	PPLX	AU		02	18450			19108		10	Australia/Sydney	2019-07-20
+1624863	Tanjung Pinang	Tanjung Pinang	Kota Tanjung Pinang,Kota Tanjungpinang,Kutha Tanjungpinang,TNJ,Tandjoengpinang,Tandjungpinang,Tandzhungpinang,Tanjung Pinang,Tanjungpinang,dan rong bin lang,liao dou,tanjungpinang,tanjun・pinan,tanjwng pynang,tanjwngh,Танджунгпинанг,تانجونغ,تانجونگ پینانگ,タンジュン・ピナン,丹戎檳榔,廖都,탄중피낭	0.91667	104.45833	P	PPLA2	ID		40	2172			227663		39	Asia/Jakarta	2024-10-11
+1624974	Tanjung Balai	Tanjung Balai	TJB,Tandjoengbalai,Tandjung,Tandjungbalai,Tanjung Balai,Tanjung Balai Karimun,Tanjungbalai	1.00005	103.42186	P	PPL	ID		40	2101			48953		9	Asia/Jakarta	2026-06-13
+6295587	Batam	Batam	BTH,Batam,Kota Batam,Kutha Batam,ba dan dao,bata m,batam,batam seom,batama,batamu dao,batm,Батам,باتام,باتم,बाटम,บาตัม,バタム島,巴淡島,바탐 섬	1.14937	104.02491	P	PPL	ID		37				1296960		38	Asia/Jakarta	2026-06-11
+1847963	Atsugi	Atsugi	Acugi,Atsugi,Atsugicho,Atsugichō,Atsuki,Atugi,Atugi-chhi,Atugi-chhī,NJA,asseugi si,atswghy,atswgy  kanagawa,hou mu,hou mu ding,hou mu shi,xa sungi,Атсуги,Ацуги,Ацуґі,آتسوگی، کاناگاوا,أتسوغي,اتسوگی، کاناگاوا,อะสึงิ,厚木,厚木市,厚木町,아쓰기 시	35.44272	139.36931	P	PPLA2	JP		19	1864928			223960		26	Asia/Tokyo	2021-09-30
+1847968	Zushi	Zushi	Zushi,dou zi,zushi,ずし,ズシ,逗子	35.29483	139.57812	P	PPLA2	JP		19	7470888			60055		9	Asia/Tokyo	2017-07-22
+1848004	Zama	Zama	Dzama,Sama,Zama,Zama-chhi,Zama-chhī,jama si,sa ma,zama,zama  kanagawa,zuo jian,zuo jian shi,Дзама,Зама,زاما,زاما، کاناگاوا,ซะมะ,座間,座間市,자마 시	35.4879	139.39101	P	PPLA2	JP		19	1847999			132325		32	Asia/Tokyo	2024-12-29
+1848096	Yūki	Yuki	Juki,Yuki,Yuki-chhi,Yuki-chhī,Yūki,jie cheng,jie cheng shi,yky  abaraky,yuki,yuki si,ywky,ywky  aybaraky,Юки,Юкі,يوكي,یوکی، ایباراکی,یکی، اباراکی,ยูกิ,結城,結城市,유키 시	36.3	139.88333	P	PPLA2	JP		14	1848088			50645		40	Asia/Tokyo	2024-12-04
+1848113	Yugawara	Yugawara	Yugawara,tang he yuan ding,湯河原町	35.15	139.06667	P	PPL	JP		19	1865009	14384		23426		204	Asia/Tokyo	2024-12-29
+1848188	Yoshikawa	Yoshikawa	Esikava,Yoshikawa,ji chuan,Есикава,吉川	35.89232	139.84184	P	PPLA2	JP		34	7464127			73262		4	Asia/Tokyo	2022-09-06
+1848194	Yoshii	Yoshii		36.25	138.98333	P	PPL	JP		10	1850994			25655		125	Asia/Tokyo	2017-04-09
+1848243	Yorii	Yorii	Yorii,ji ju,寄居	36.11567	139.19429	P	PPL	JP		34	7458573	11408		32851		102	Asia/Tokyo	2021-10-01
+1848254	Yono	Yono	Jono,zhong yang qu,Ёно,中央区	35.88333	139.63333	P	PPL	JP		34	1849187	11105		102364		14	Asia/Tokyo	2026-09-14
+1848305	Yokota	Yokota	Yokota,heng tian,横田	35.75	139.38333	P	PPL	JP		40	1856368			69550		119	Asia/Tokyo	2025-02-18
+1848313	Yokosuka	Yokosuka	Iakosuka,Jokosuka,Yokosuka,Yokosuka-chhi,Yokosuka-chhī,heng xu he,heng xu he shi,yoa koa suk a,yokoseuka si,ywkwska  knagwa,ywkwswka,ywkwswka  kanagawa,ywqwswqh,Ёкосука,Іакосука,Јокосука,Йокосука,יוקוסוקה,يوكوسوكا,یوکوسوکا، کاناگاوا,یوکوسکا، کناگوا,โยะโกะซุกะ,იოკოსუკა,横須賀,横須賀市,橫須賀市,요코스카 시	35.28361	139.66722	P	PPLA2	JP		19	1848308			409478		9	Asia/Tokyo	2022-09-03
+1848354	Yokohama	Yokohama	Iokogama,Jakagama,Jokohama,Jokohamo,Jokokhama,YOK,Yokohama,Yokohama-shi,Yokohamashi,heng bang,heng bang shi,heng bin shi,yoa koa ha ma,yokohama,yokohama si,yokohamashi,ywkwhama,ywqwhmh,Јокохама,Иокогама,Йокохама,Якагама,יוקוהמה,يوكوهاما,โยะโกะฮะมะ,იოკოჰამა,よこはま,よこはまし,ヨコハマ,ヨコハマシ,横浜,横浜市,横滨市,요코하마 시	35.43333	139.65	P	PPLA	JP		19	1848350			3777491		21	Asia/Tokyo	2025-02-27
+1848499	Yashio	Yashio	Yashio,ba chao,八潮	35.82255	139.83905	P	PPLA2	JP		34	11668552			93363		8	Asia/Tokyo	2024-12-29
+1849053	Utsunomiya	Utsunomiya	Ucunomija,Utsunomiya,Utsunomiya-shi,Utsunomiyashi,usseunomiya si,utsunomiya,utsunomiyashi,yu dou gong,yu dou gong shi,Уцуномия,うつのみや,うつのみやし,ウツノミヤ,ウツノミヤシ,宇都宮,宇都宮市,우쓰노미야 시	36.56667	139.88333	P	PPLA	JP		38	1849052			518757		137	Asia/Tokyo	2024-12-29
+1849186	Urayasu	Urayasu	Urajasu,Urayasu,Urayasu-chhi,Urayasu-chhī,awrayasw  chyba,pu an shi,ulayaseu si,xu ra yasu,ywrayasw  chyba,ywraysw,Ураясу,Урајасу,اورایاسو، چیبا,يورايسو,یورایاسو، چیبا,อุระยะซุ,浦安市,우라야스 시	35.65879	139.90055	P	PPL	JP		04	1849185			171362		7	Asia/Tokyo	2024-12-02
+1849367	Ujiie	Ujiie		36.68333	139.96667	P	PPL	JP		38	7453516			30366		164	Asia/Tokyo	2017-04-09
+1849407	Uenohara	Uenohara	Owenohara,Uehnokhara,Uenohara,Uenohara-chhi,Uenohara-chhī,Uenokhara,awynwhara  yamanashy,shang ye yuan,shang ye yuan shi,uenohala si,xu xea noa ha ra,ywynwhwra,Уенохара,Уеноҳара,Уэнохара,Ուենոհարա,اوئنوهارا، یاماناشی,يوينوهورا,อุเอะโนะฮะระ,上野原,上野原市,우에노하라 시	35.61667	139.11667	P	PPLA2	JP		46	1849406			23158		165	Asia/Tokyo	2022-09-05
+1849815	Toyosu	Toyosu	Fukagawa-Toyosu,Hoshu,Toyosu,Toyosucho,Toyosuchō,li zhou,豊洲	35.65087	139.79163	P	PPLX	JP		40	1858665			40424		3	Asia/Tokyo	2024-11-12
+1850091	Tomioka	Tomioka	Tomioka,Tomioka-chhi,Tomioka-chhī,domioka si,fu gang,fu gang shi,twmywka,Томиока,Томіока,توميوكا,تومی‌اوکا، گونما,富岡,富岡市,도미오카 시	36.25411	138.89813	P	PPLA2	JP		10	1850090			47911		158	Asia/Tokyo	2022-09-05
+1850147	Tokyo	Tokyo	Edo,TYO,Tochiu,Tocio,Tokija,Tokijas,Tokio,Tokió,Tokyo,Toquio,Tòquio,Tókýó,Tóquio,Tōkyō,Tʻokʻio,dokyo,dong jing,dong jing dou,dong-gyeong,tokeiyw,toki'o,tokkiyo,tokyo,twkyw,twqyw,Τόκιο,Токио,Токіо,Թոքիօ,Տոկիո,טוקיו,توكيو,توکیو,طوكيو,ܛܘܟܝܘ,ܜܘܟܝܘ,टोक्यो,টোকিও,டோக்கியோ,โตเกียว,ტოკიო,东京,東京,東京都,도쿄,동경	35.6895	139.69171	P	PPLC	JP		40				9733276		44	Asia/Tokyo	2025-07-22
+1850181	Tokorozawa	Tokorozawa	Tokorodzava,Tokorosawa,Tokorozaua,Tokorozava,Tokorozawa,Tokorozawa-chhi,Tokorozawa-chhī,dokolojawa si,suo ze,suo ze shi,thoa koa roa sa wa,twkwrwzawa,twkwrwzawa  saytama,twkwrwzawa  sayytama,Τοκοροζάβα,Токородзава,Токорозава,Токорозауа,توكوروزاوا,توکوروزاوا، سائیتاما,توکوروزاوا، سایتاما,โทะโกะโระซะวะ,所沢,所沢市,所澤市,도코로자와 시	35.79916	139.46903	P	PPLA2	JP		34	1850180			344194		82	Asia/Tokyo	2022-09-02
+1850311	Tochigi	Tochigi	Lungsod ng Tochigi,Tochigi,Totigi,Totigi-chhi,Totigi-chhī,dochigi si,li mu,li mu shi,twchygy,twtshyghy,Тотиги,Тотіґі,Точиги,توتشيغي,توچیگی,栃木,栃木市,도치기 시	36.38333	139.73333	P	PPLA2	JP		38	7453590			159056		51	Asia/Tokyo	2022-09-05
+1850523	Tateyama	Tateyama	Hojo,Hōjō,Tatejama,Tateyama,Tateyama-chhi,Tateyama-chhī,Tateyamahojo,Tateyamahozyo,Tateyamahōjō,Tateyamahōzyō,dateyama si,guan shan,guan shan shi,tath yama,tatyama  chyba,tatyyama  chyba,tha tea ya ma,Татеяма,تاته ياما,تاتیاما، چیبا,تاتییاما، چیبا,ทะเตะยะมะ,館山,館山市,다테야마 시	34.98333	139.86667	P	PPLA2	JP		04	1850520			50064		7	Asia/Tokyo	2017-07-22
+1850559	Tatebayashi	Tatebayashi	Tatebajashi,Tatebajasi,Tatebayashi,Tatebayasi-chhi,Tatebayasi-chhī,datebayasi si,guan lin,guan lin shi,tatybayashy,Татебаяси,Татебаясі,Татебаяши,تاته‌بایاشی، گونما,تاتيباياشي,館林,館林市,다테바야시 시	36.25	139.53333	P	PPLA2	JP		10	7453849			81274		28	Asia/Tokyo	2017-07-22
+1850630	Tanuma	Tanuma	Tanuma,Tanuma-machi,tian zhao ding,田沼町	36.36667	139.58333	P	PPL	JP		38	7453517			28723		66	Asia/Tokyo	2021-10-02
+1850692	Nishi-Tokyo-shi	Nishi-Tokyo-shi	Hoya,Hoya-shi,Nishitokyo,Nishitokyo-shi,Nisitokjo,Tanashi,Tanashi-machi,bao gu shi,tian wu shi,xi dong jing,xi dong jing shi,Ниситокё,保谷市,田無市,西東京,西東京市	35.72526	139.5383	P	PPL	JP		40	8304376			207388		58	Asia/Tokyo	2026-09-14
+1850693	Tanashichō	Tanashicho	Tanashi,Tanashicho,Tanashichō,tanashichou,tian wu ding,たなしちょう,タナシチョウ,田無町	35.72922	139.53813	P	PPLX	JP		40	8304376			82112		68	Asia/Tokyo	2017-11-10
+1850746	Tamamura	Tamamura	Tamamura,yu cun ding,玉村町	36.3	139.11667	P	PPL	JP		10	1852846	10464		36367		68	Asia/Tokyo	2021-10-02
+1851002	Takasaki	Takasaki	Takasaki,Takasaki-chhi,Takasaki-chhī,dakasaki si,gao qi,gao qi shi,takasaky,takasaky  gwnma,tha ka saki,Такасаки,Такасакі,تاكاساكي,تاکاساکی، گونما,ทะกะซะกิ,ტაკასაკი,高崎,高崎市,다카사키 시	36.33333	139.01667	P	PPLA2	JP		10	1850994			372973		93	Asia/Tokyo	2024-12-02
+1851064	Takanawa	Takanawa	Takanawa,Takawa,gao lun,高輪	35.63212	139.73423	P	PPLX	JP		40	1857091			22731		28	Asia/Tokyo	2024-07-17
+1851454	Sumida	Sumida	Sumida,Sumida City,Sumidacho,Sumidachō,Sumidamachi,mo tian,Сумида,墨田	35.73289	139.82085	P	PPLX	JP		40	1851451			287766		3	Asia/Tokyo	2026-09-14
+1851504	Sugito	Sugito	Sugito,shan hu,sugito,すぎと,スギト,杉戸	36.03107	139.72636	P	PPL	JP		34	1859316	11464		44402		10	Asia/Tokyo	2021-10-01
+1851604	Sōka	Soka	Sok,Soka,Sōka,cao jia,Сок,草加	35.83643	139.79957	P	PPLA2	JP		34	7464123			249645		6	Asia/Tokyo	2022-09-03
+1851632	Shuzenji	Shuzenji	Shusenji,Shuzenji,xiu shan si,xiu shan si ding,修善寺,修善寺町	34.97008	138.92187	P	PPL	JP		37	9036693			16328		114	Asia/Tokyo	2025-02-18
+1851711	Shōbu	Shobu	Sebu,Shobu,Shōbu,chang pu,shoubu,Себу,しょうぶ,ショウブ,菖蒲	36.06667	139.6	P	PPL	JP		34	7464124			22156		13	Asia/Tokyo	2017-04-09
+1851883	Shiraoka	Shiraoka	Shiraoka,bai gang,shiraoka,しらおか,シラオカ,白岡	36.01839	139.66034	P	PPLA2	JP		34	1851882			52214		13	Asia/Tokyo	2024-12-29
+1852163	Shimo-tsuma	Shimo-tsuma	Shimo-tsuma,Shimotsuma,xia qi,下妻	36.18333	139.96667	P	PPLA2	JP		14	1852162			42521		28	Asia/Tokyo	2024-12-04
+1852347	Shimodate	Shimodate	Shimodate,Simodate,xia guan shi,下館市	36.3	139.98333	P	PPL	JP		14	7452678			63666		34	Asia/Tokyo	2021-09-30
+1852502	Shiki	Shiki	Shiki,Siki,zhi mu,zhi mu shi,Сики,志木,志木市	35.83333	139.58333	P	PPLA2	JP		34	8304215			76445		10	Asia/Tokyo	2021-09-30
+1852595	Shibukawa	Shibukawa	Shibukava,Shibukawa,Sibukava,Sibukawa,Sibukawa-chhi,Sibukawa-chhī,se chuan,se chuan shi,shybwkawa,shybwkawa  gwnma,sibukawa si,Šibukawa,Сибукава,Сібукава,Шибукава,شيبوكاوا,شیبوکاوا، گونما,渋川,渋川市,澀川市,시부카와 시	36.48333	139	P	PPLA2	JP		10	1852593			76098		202	Asia/Tokyo	2022-09-05
+1852849	Satte	Satte	Satte,satte,xing shou,さって,サッテ,幸手	36.07254	139.72615	P	PPLA2	JP		34	7464126			55286		9	Asia/Tokyo	2017-07-22
+1852964	Sano	Sano	Sana,Sano,Sano-chhi,Sano-chhī,sano si,sanw,sanw  twchygy,zuo ye,zuo ye shi,Сана,Сано,سانو,سانو، توچیگی,佐野,佐野市,사노 시	36.31667	139.58333	P	PPLA2	JP		38	7453517			117669		36	Asia/Tokyo	2022-09-05
+1853192	Sakai-nakajima	Sakai-nakajima	Sakai,Sakai-nakajima,jing zhong dao,境中島	36.26667	139.25	P	PPL	JP		10	1861435			31268		43	Asia/Tokyo	2017-04-09
+1853193	Sakai	Sakai	Sakai,jing ding,Сакаи,境町	36.1	139.8	P	PPL	JP		14	1852883	08546		24201		15	Asia/Tokyo	2024-12-04
+1853209	Sakado	Sakado	Sakado,Sakado-chhi,Sakado-chhī,ban hu,ban hu shi,sakado si,sakadw  saytama,sakwdw,Сакадо,ساكودو,ساکادو، سایتاما,坂戶市,坂戸,坂戸市,사카도 시	35.95694	139.38889	P	PPLA2	JP		34	1853207			100275		33	Asia/Tokyo	2024-12-29
+1853354	Ryūō	Ryuo	Ryuo,Ryūō	35.65	138.5	P	PPL	JP		46	7415914			43180		288	Asia/Tokyo	2017-04-09
+1853483	Oyama	Oyama	Ojama,Oyama,Oyama-chhi,Oyama-chhī,awyama,awyama  twchygy,oyama si,xiao shan,xiao shan shi,Ояма,Ојама,أوياما,اویاما، توچیگی,小山,小山市,오야마 시	36.3	139.8	P	PPLA2	JP		38	1853473			167647		41	Asia/Tokyo	2022-09-06
+1853485	Oyama	Oyama	Ojama,Oyama,Oyama-cho,Oyama-chō,oyama jeong,xiao shan,xiao shan ding,Ояма,小山,小山町,오야마 정	35.35693	138.99759	P	PPL	JP		37	1851401	22344		18568		306	Asia/Tokyo	2024-12-29
+1853564	Ōtsuki	Otsuki	Ocuki,Otsuki,Otuki-chhi,awtswky,awtswky  yamanashy,da yue,da yue shi,osseuki si,xo suki,Ócuki,Ôtuki-chhī,Ōtsuki,Отсуки,Оцуки,Оцукі,Օցուկի,أوتسوكي,اوتسوکی، یاماناشی,โอสึกิ,大月,大月市,오쓰키 시	35.61851	138.97396	P	PPLA2	JP		46	1853562			23976		360	Asia/Tokyo	2022-09-06
+1853677	Ōta	Ota	Ota,Ota-chhi,awta,awta  gwnma,ota si,tai tian,tai tian shi,xo ta,Ôta-chhī,Ōta,Ота,أوتا,اوتا، گونما,โอตะ,太田,太田市,오타 시	36.3	139.36667	P	PPLA2	JP		10	1853626			224358		50	Asia/Tokyo	2022-09-05
+1854162	Ōme	Ome	Ome,Ome-chhi,Omė,Oume,awmh,awmh  twkyw,ome si,qing mei,qing mei shi,xo mea,Ôme-chhī,Ōme,Оме,Օմե,أومه,اومه، توکیو,โอเมะ,青梅,青梅市,오메 시	35.78389	139.24306	P	PPLA2	JP		40	1854160			133535		189	Asia/Tokyo	2024-12-29
+1854177	Ōmamachō-ōmama	Omamacho-omama	Omama,Omamacho-omama,da jian 々 ding da jian 々,Ōmama,Ōmamachō-ōmama,大間々町大間々	36.43181	139.27534	P	PPL	JP		10	7453841			21286		182	Asia/Tokyo	2017-04-09
+1854371	Okegawa	Okegawa	Okegawa,Okugawamachi,tong chuan,tong chuan shi,桶川,桶川市	36	139.55722	P	PPLA2	JP		34	1854369			75062		22	Asia/Tokyo	2017-07-22
+1854460	Ōji	Oji	Oji,Ojimachi,wang zi,Ōji,Ōjimachi,王子	35.75736	139.7372	P	PPLX	JP		40	1859308			23651		13	Asia/Tokyo	2025-02-11
+1854492	Ōiso	Oiso	Oiso,Oiso-machi,da ji,Ōiso,Ōiso-machi,大磯	35.31558	139.31625	P	PPL	JP		19	1855966	14341		32595		71	Asia/Tokyo	2017-04-09
+1854530	Ōi	Oi	Oi,Oi-machi,da jing,ooi,Ōi,Ōi-machi,おおい,オオイ,大井	35.85091	139.51998	P	PPL	JP		34	7464128			50593		21	Asia/Tokyo	2021-09-30
+1854648	Ogikubo	Ogikubo	Ogikubo,di wa,ogikubo,おぎくぼ,オギクボ,荻窪	35.69822	139.62372	P	PPLX	JP		40	1851510			25609		44	Asia/Tokyo	2024-04-22
+1854665	Ogawamachi	Ogawamachi	Ogava,Ogawa,Ogawamachi,ogawa,ogawamachi,xiao chuan ding,Огава,おがわ,おがわまち,オガワ,オガワマチ,小川町	36.05342	139.26612	P	PPL	JP		34	1862655	11343		28971		90	Asia/Tokyo	2025-02-18
+1854747	Odawara	Odawara	Odauara,Odavara,Odawara,Odawara-chhi,Odawara-chhī,Odaŭara,Ontagouara,awdawara  kanagawa,awdawara  kanaghawa,odawala si,xiao tian yuan,xiao tian yuan shi,xoa da wa ra,Ονταγουάρα,Одавара,أوداوارا، كاناغاوا,اوداوارا، کاناگاوا,โอะดะวะระ,小田原,小田原市,오다와라 시	35.25556	139.15972	P	PPLA2	JP		19	1854744			188856		15	Asia/Tokyo	2024-12-29
+1854902	Numazu	Numazu	Numadu,Numadzu,Numasu,Numazu,Numazu-chhi,Numazu-chhī,namazw,nu masu,numajeu si,nwmazw  shyzwka,nwmazw  shyzwywka,zhao jin,zhao jin shi,Нумадзу,Нумазу,Нүмазү,نامازو,نومازو، شیزوئوکا,نومازو، شیزوکا,นุมะซุ,沼津,沼津市,누마즈 시	35.1	138.86667	P	PPLA2	JP		37	1854900			189486		8	Asia/Tokyo	2022-09-03
+1855078	Noda	Noda	Noda,Noda-Shi,Noda-chhi,Noda-chhī,noa da,noda si,nwda,nwda  chyba,ye tian,ye tian shi,Нода,نودا,نودا، چیبا,โนะดะ,野田,野田市,노다 시	35.94897	139.86793	P	PPLA2	JP		04	1855071			154114		17	Asia/Tokyo	2022-09-03
+1855215	Nishinippori	Nishinippori	Nippori,Nipporimachi,Nishi-nippori,Nishinippori,xi ri mu li,西日暮里	35.73264	139.76961	P	PPLX	JP		40	1865187			24319		10	Asia/Tokyo	2025-01-19
+1855349	Nishiarai	Nishiarai	Nishiarai,Nishiaraicho,Nishiaraichō,xi xin jing,西新井	35.78469	139.77882	P	PPLX	JP		40	1865750			21910		6	Asia/Tokyo	2025-01-04
+1855363	Nirasaki	Nirasaki	Nirasaki,Nirasakimachi,Nirazaki,Nirazakimachi,jiu qi,韮崎	35.7	138.45	P	PPLA2	JP		46	1855362			29483		349	Asia/Tokyo	2022-09-06
+1855380	Ninomiya	Ninomiya	Ninomija,Ninomiya,er gong,Ниномия,二宮	35.3015	139.25581	P	PPL	JP		19	1855966	14342		27564		24	Asia/Tokyo	2024-12-29
+1855395	Nikkō	Nikko	Nikko,Nikko-chhi,Nikkó,Nikkô-chhī,Nikkō,Niko,nik ko,nisko si,nykw,nykw  twchygy,nyqw,ri guang,ri guang shi,Никко,Нікко,ניקו,نيكو,نیکو، توچیگی,นิกโก,日光,日光市,닛코 시	36.75	139.61667	P	PPLA2	JP		38	1861696			77661		555	Asia/Tokyo	2024-12-29
+1856184	Nagareyama	Nagareyama	Nagarejama,Nagareyama,Nagareyama-chhi,Nagareyama-chhī,liu shan,liu shan shi,na ngarea ya ma,nagaleyama si,nagaryama  chyba,nagaryyama  chyba,nagharh yama,Нагареяма,Нагарејама,Наґареяма,ناغاره ياما,ناگاریاما، چیبا,ناگارییاما، چیبا,นะงะเระยะมะ,流山,流山市,나가레야마 시	35.8563	139.90266	P	PPLA2	JP		04	1856183			200136		15	Asia/Tokyo	2022-09-02
+1856367	Musashino	Musashino	Musashino,Musasinas,Musasino,Musasino-chhi,Musasino-chhī,Musašinas,mu sa chi noa,musasino si,mwsashynw,mwsashynw  twkyw,wu cang ye shi,wu zang ye,wu zang ye shi,Мусасино,Мусасіно,Мусашино,Մուսասինո,מוסאשינו,موساشينو,موساشینو، توکیو,มุซะชิโนะ,武蔵野,武蔵野市,武藏野市,무사시노 시	35.70611	139.55944	P	PPLA2	JP		40	1856366			150149		62	Asia/Tokyo	2024-12-29
+1856560	Morohongō	Morohongo	Morohongo,Morohongō,Moroyama	35.93556	139.30444	P	PPL	JP		34	1861470	11326		39693		125	Asia/Tokyo	2020-06-11
+1856881	Mitsukaidō	Mitsukaido	Mitsukaido,Mitsukaidō,Mizukaido,Mizukaidō	36.01667	139.98333	P	PPL	JP		14	7452802			41147		23	Asia/Tokyo	2018-11-02
+1856977	Mishima	Mishima	Mishima,Misima,Misima-chhi,Misima-chhī,Misyima,Mişima,mi chi ma,misima si,myshyma,myshyma  shyzwywka,san dao,san dao shi,Мисима,Мишима,Місіма,ميشيما,میشیما، شیزوئوکا,มิชิมะ,三島,三島市,미시마 시	35.11667	138.91667	P	PPLA2	JP		37	1856971			107851		24	Asia/Tokyo	2022-09-02
+1857144	Minamirinkan	Minamirinkan	Minami Rinkan Yamato,Minami-rinkan,Minamirinkan,nan lin jian,Минамиринкан,南林間	35.49527	139.44279	P	PPL	JP		19	1848595			224015		79	Asia/Tokyo	2026-09-14
+1857201	Minami-aoyama	Minami-aoyama	Akasaka-Aoyama-minamicho,Akasaka-Aoyama-minamichō,Aoyama-Minami,Aoyama-minamicho,Aoyama-minamichō,Minami-aoyama,Minamiaoyama,minamiaoyama,nan qing shan,みなみあおやま,ミナミアオヤマ,南青山	35.66463	139.71547	P	PPLX	JP		40	1857091			15177		39	Asia/Tokyo	2026-06-30
+1857379	Mibu	Mibu	Mibu,mibu jeong,ren sheng ding,Мибу,Мібу,壬生町,미부 정	36.41667	139.8	P	PPL	JP		38	1852170	09361		39474		59	Asia/Tokyo	2024-12-29
+1857403	Menuma	Menuma	Menuma,qi zhao,qi zhao ding,妻沼,妻沼町	36.22245	139.38205	P	PPL	JP		34	8304212			27684		29	Asia/Tokyo	2021-10-06
+1857553	Matsudo	Matsudo	Macudo,Matsudo,Matudo-chhi,Matudo-chhī,masseudo si,masu doa,matswdw,matswdw  chyba,song hu,song hu shi,Матсудо,Мацудо,ماتسودو,ماتسودو، چیبا,มะสึโดะ,松戶市,松戸,松戸市,마쓰도 시	35.77995	139.90144	P	PPLA2	JP		04	1857552			498575		10	Asia/Tokyo	2022-09-02
+1857843	Maebashi	Maebashi	Maebashi,Maebashi-shi,Maebashishi,Maebasi,Maebaši,Maehbasi,ma-ebasi si,maebashi,maebashishi,qian qiao,qian qiao shi,Маэбаси,まえばし,まえばしし,マエバシ,マエバシシ,前橋,前橋市,마에바시 시	36.4	139.08333	P	PPLA	JP		10	1857842			332149		107	Asia/Tokyo	2024-12-02
+1857871	Machida	Machida	Machida,Macida,Matida,Matida-chhi,Matida-chhī,Mačida,ding tian,ding tian shi,ma chi da,machida si,machyda  twkyw,matshyda,ting tian shi,Матида,Матіда,Мачида,Մատիդա,ماتشيدا,ماچیدا، توکیو,ماچیدا، ٹوکیو,มะชิดะ,町田,町田市,마치다 시	35.54028	139.45083	P	PPLA2	JP		40	1857869			431079		103	Asia/Tokyo	2024-12-29
+1858283	Kurihashi	Kurihashi	Kurihashi,Kurihashi-machi,li qiao ding,栗橋町	36.13333	139.7	P	PPL	JP		34	7464124			27813		14	Asia/Tokyo	2021-10-06
+1858286	Kurihama	Kurihama	Kurihama,Yawata,Yawata-Kurihama,jiu li bang,kurihama,くりはま,クリハマ,久里浜	35.22796	139.70212	P	PPL	JP		19	1848308			53782		5	Asia/Tokyo	2024-04-17
+1858428	Kumagaya	Kumagaya	Kumagai,Kumagaja,Kumagaya,Kumagaya-chhi,Kumagaya-chhī,gumagaya si,khu ma nga ya,kwmagaya  saytama,kwmagaya  sayytama,kwmaghaya,xiong gu,xiong gu shi,Кумагая,Кумагаја,Кумаґая,كوماغايا,کوماگایا، سائیتاما,کوماگایا، سایتاما,คุมะงะยะ,熊谷,熊谷市,구마가야 시	36.13497	139.39004	P	PPLA2	JP		34	8304212			195277		32	Asia/Tokyo	2022-09-02
+1858445	Kukichūō	Kukichuo	Kuki,Kukichuo,Kukichūō,jiu xi,jiu xi zhong yang,kukichuuou,Куки,くきちゅうおう,クキチュウオウ,久喜,久喜中央	36.06739	139.67498	P	PPLA2	JP		34	7464124			150582		14	Asia/Tokyo	2024-12-29
+1858729	Koshigaya	Koshigaya	Koshigaja,Koshigaya,Kosigaja,Kosigaya-chhi,Kosigaya-chhī,Kosyigaya,gosigaya si,khoa chi nga ya,kwshygaya  saytama,kwshygaya  sayytama,kwshyghaya,yue gu,yue gu shi,Косигая,Косіґая,Кошигая,Кошигаја,كوشيغايا,کوشیگایا، سائیتاما,کوشیگایا، سایتاما,โคะชิงะยะ,越谷,越谷市,고시가야 시	35.89035	139.78916	P	PPLA2	JP		34	1858728			345353		7	Asia/Tokyo	2022-09-02
+1858794	Kōnosu	Konosu	Konosu,Kōnosu,hong chao,kounosu,Коносу,こうのす,コウノス,鴻巣	36.06868	139.51684	P	PPLA2	JP		34	10942180			116828		19	Asia/Tokyo	2026-09-14
+1858928	Komagome	Komagome	Komagome,ju ru,komagome,こまごめ,コマゴメ,駒込	35.73868	139.74065	P	PPLX	JP		40	7475135			17537		27	Asia/Tokyo	2024-10-16
+1858964	Kokubunji	Kokubunji	Kokubundzi,Kokubundzis,Kokubundžis,Kokubungi,Kokubunji,Kokubunzi-chhi,Kokubunzi-chhī,Kokubunĝi,gokubunji si,guo fen si,guo fen si shi,khoa ku bun ci,kwkwbwnjy,kwkwbwnjy  twkyw,Кокубундзи,Кокубундзі,Кокубунџи,Кокубунҷи,Կոկուբունձի,كوكوبونجي,کوکوبونجی، توکیو,โคะกุบุนจิ,国分寺,国分寺市,國分寺市,고쿠분지 시	35.70222	139.47556	P	PPLA2	JP		40	1858962			129242		78	Asia/Tokyo	2024-12-29
+1859093	Koga	Koga	Koga,Koga-chhi,Koga-chhī,goga si,gu he,gu he shi,kwga  aybaraky,kwgha,Кога,Коґа,كوغا,کوگا، ایباراکی,古河,古河市,고가 시	36.18333	139.71667	P	PPLA2	JP		14	1859082			139344		17	Asia/Tokyo	2024-12-04
+1859100	Kofu	Kofu	Kofe,Kofu,Kofu-shi,Kofushi,Kohu,Kohu-chhi,Kófu,Kôhu-chhī,Kōfu,Kōfu-shi,Kōfushi,Kōhu,gohu si,jia fu,jia fu shi,kho fu,koufu,koufushi,kwfw,kwfw  yamanashy,qwpw,Кофе,Кофу,Կոֆու,קופו,كوفو,کوفو، یاماناشی,โคฟุ,こうふ,こうふし,コウフ,コウフシ,甲府,甲府市,고후 시	35.66667	138.56667	P	PPLA	JP		46	1859096			189591		275	Asia/Tokyo	2024-12-30
+1859113	Kodamachō-kodamaminami	Kodamacho-kodamaminami	Kodama,Kodamacho-kodamaminami,Kodamachō-kodamaminami,er yu ding er yu nan,Кодама,児玉町児玉南	36.18497	139.13191	P	PPL	JP		34	1862192			21544		106	Asia/Tokyo	2020-06-11
+1859393	Kisarazu	Kisarazu	Kisaradu,Kisaradzu,Kisarazu,Kisarazu-chhi,Kisarazu-chhī,Kizarazu,gisalajeu si,khi sa rasu,kisaradzu,ksarazw  chyba,kysarazw,kysarazw  chyba,mu geng jin,mu geng jin shi,Кисарадзу,Кисаразу,Кісарадзу,كيسارازو,کسارازو، چیبا,کیسارازو، چیبا,คิซะระซุ,きさらづ,キサラヅ,木更津,木更津市,기사라즈 시	35.38329	139.93254	P	PPLA2	JP		04	8304237			136166		5	Asia/Tokyo	2024-12-02
+1859400	Kisai	Kisai	Kisai,Kisai-machi,qi xi,騎西	36.1	139.58333	P	PPL	JP		34	1859584			20850		16	Asia/Tokyo	2021-10-06
+1859405	Kiryū	Kiryu	Kiri,Kiriu,Kirju,Kiryu,Kiryu-chhi,Kiryû-chhī,Kiryū,gilyu si,kyrw,kyryw  gwnma,tong sheng,tong sheng shi,Кири,Кирю,Кирју,Кірю,كيرو,کیریو، گونما,桐生,桐生市,기류 시	36.4	139.33333	P	PPLA2	JP		10	7453839			108991		108	Asia/Tokyo	2022-09-03
+1859586	Kazo	Kazo	Kadzo,Kaso,Kazo,Kazo-chhi,Kazo-chhī,gajo si,jia xu,jia xu shi,kazw,kazw  saytama,Кадзо,Казо,كازو,کازو، سایتاما,加須,加須市,가조 시	36.11667	139.6	P	PPLA2	JP		34	1859584			112792		12	Asia/Tokyo	2022-09-03
+1859642	Kawasaki	Kawasaki	Cita de Kawasaki,Cità de Kawasaki,Kauasaki,Kavasaki,Kavasakis,Kavaszaki,Kawasaki,Kawasaki City,Kawasaki Si,Kawasaki-chhi,Kawasaki-chhī,Kaŭasaki,chuan qi,chuan qi shi,gawasaki si,kavasaki,kawasaky,kawasaky  kanagawa,kha wa saki,Καβασάκι,Кавасаки,Кавасакі,Կավասակի,קווסאקי,كاواساكي,کاواساکی، کاناگاوا,कावासाकी,คะวะซะกิ,川崎,川崎市,가와사키 시	35.52056	139.71722	P	PPLA2	JP		19	1859635			1538262		1	Asia/Tokyo	2024-12-29
+1859730	Kawaguchi	Kawaguchi	Kauaguchi,Kavaguchi,Kavagucis,Kavaguti,Kavagučis,Kavaquci,Kavaquçi,Kawaguchi,Kawaguti-chhi,Kawaguti-chhī,Kawagutsi,chuan kou,chuan kou shi,gawaguchi si,kawaghwtshy,kawaguchi,kawagwchy  saytama,kawagwchy  sayytama,kha wangu chi,Кавагути,Кавагучи,Каваґуті,Кауагучи,كاواغوتشي,کاواگوچی، سائیتاما,کاواگوچی، سایتاما,คะวะงุชิ,კავაგუტი,かわぐち,カワグチ,川口,川口市,가와구치 시	35.80521	139.71072	P	PPLA2	JP		34	1859726			607373		6	Asia/Tokyo	2022-09-02
+1859740	Kawagoe	Kawagoe	Kavagoe,Kavagoeh,Kawagoe,Kawagoe-chhi,Kawagoe-chhī,chuan yue,chuan yue shi,gawago-e si,kawaghwyh,kawagwyh  saytama,kha wa ngoa xea,Кавагое,Кавагоэ,Каваґое,كاواغويه,کاواگوئه، سایتاما,کاواگوے، سائیتاما,คะวะโงะเอะ,კავაგოე,川越,川越市,가와고에 시	35.90861	139.48528	P	PPLA2	JP		34	1859739			354571		26	Asia/Tokyo	2024-12-29
+1859884	Kasukabe	Kasukabe	Kasukabe,Kasukabe-chhi,Kasukabe-chhī,chun ri bu,chun ri bu shi,gaseukabe si,kasukabe,kaswkabh  saytama,kaswkaby,kha suk a bea,po bi,Касукабе,كاسوكابي,کاسوکابه، سایتاما,کاسوکابے، سائیتاما,คะซุกะเบะ,かすかべ,カスカベ,春日部,春日部市,粕壁,가스카베 시	35.98308	139.74966	P	PPLA2	JP		34	8304213			229792		8	Asia/Tokyo	2024-12-29
+1859924	Kashiwa	Kashiwa	Kashiva,Kashiwa,Kasiva,Kasiwa-chhi,Kasiwa-chhī,Kaşiva,bai,bai shi,gasiwa si,kashywa,kashywa  chyba,kha chi wa,Касива,Касіва,Кашива,كاشيوا,کاشیوا، چیبا,คะชิวะ,柏,柏市,가시와 시	35.86224	139.97732	P	PPLA2	JP		04	2112330			433436		24	Asia/Tokyo	2022-09-02
+1860098	Kanuma	Kanuma	Kamima,Kanuma,Kanuma-chhi,Kanuma-chhī,ganuma si,kanwma,kanwma  twchygy,lu zhao,lu zhao shi,Канума,كانوما,کانوما، توچیگی,鹿沼,鹿沼市,가누마 시	36.55	139.73333	P	PPLA2	JP		38	1860097			94903		162	Asia/Tokyo	2017-07-22
+1860211	Kanekomachi	Kanekomachi	Kaneko,Kanekomachi,jin gu ding,金古町	36.41097	138.99621	P	PPL	JP		10	1850994			37107		193	Asia/Tokyo	2017-04-09
+1860271	Kanamachi	Kanamachi	Kanamachi,jin ding,金町	35.76514	139.86677	P	PPLX	JP		40	1859779			18003		8	Asia/Tokyo	2025-01-13
+1860437	Kamirenjaku	Kamirenjaku	Kami-renjaku,Kamirenjaku,Mitaka,Mitaka-machi,Mitaka-mura,kamirenjaku,shang lian que,Митака,かみれんじゃく,カミレンジャク,上連雀	35.69423	139.55495	P	PPLX	JP		40	1856942			195391		59	Asia/Tokyo	2024-12-29
+1860458	Kaminokawa	Kaminokawa	Kaminokawa,shang san chuan,上三川	36.43333	139.91667	P	PPL	JP		38	1859750	09301		31243		65	Asia/Tokyo	2021-10-02
+1860523	Kamikoizumi	Kamikoizumi	Kami-koizumi,Kamikoizumi,Oizumi,shang xiao quan,Ōizumi,上小泉	36.26426	139.42908	P	PPL	JP		10	1853946	10524		42089		26	Asia/Tokyo	2024-12-02
+1860659	Kamata	Kamata	Kamata,Kamatamachi,pu tian,蒲田	35.56348	139.72101	P	PPLX	JP		40	1853655			22939		3	Asia/Tokyo	2025-04-09
+1860672	Kamakura	Kamakura	Kamakura,Kamakura-chhi,Kamakura-chhī,Komakura,gamakula si,kamakwra,kamakwra  kanagawa,kha ma kura,lian cang,lian cang shi,Камакура,كاماكورا,کاماکورا، کاناگاوا,คะมะกุระ,鎌倉,鎌倉市,镰仓市,가마쿠라 시	35.31085	139.54698	P	PPLA2	JP		19	1860670			172929		7	Asia/Tokyo	2022-11-03
+1860748	Kashima-shi	Kashima-shi	Kashima,lu dao,lu dao shi,鹿島,鹿島市,鹿嶋,鹿嶋市	35.96536	140.64474	P	PPLA2	JP		14	2112334			66950		38	Asia/Tokyo	2024-12-04
+1861164	Iwatsuki	Iwatsuki	Ivacuki,Iwatsuki,iwatsuki,yan gui,Ивацуки,いわつき,イワツキ,岩槻	35.96474	139.69644	P	PPL	JP		34	1849187	11110		108833		9	Asia/Tokyo	2026-09-14
+1861223	Iwai	Iwai		36.05	139.9	P	PPL	JP		14	7452677			42497		5	Asia/Tokyo	2017-04-09
+1861225	Iwai	Iwai	Hinode,Iwai,Yuwai	35.75	139.23333	P	PPL	JP		40	1855156	13305		16958		321	Asia/Tokyo	2024-12-29
+1861261	Itsukaichi	Itsukaichi	Itsukaichi,wu ri shi ding,五日市町	35.72528	139.21778	P	PPL	JP		40	8304374			24954		184	Asia/Tokyo	2021-10-01
+1861290	Itō	Ito	Itas,Ito,Ito-chhi,Itó,Itô-chhī,Itō,atw,aytw  shyzwywka,ito si,xi to,yi dong,yi dong shi,Іто,Ито,إتو,ایتو، شیزوئوکا,อิโต,伊東,伊東市,이토 시	34.96667	139.08333	P	PPLA2	JP		37	8301106			68773		92	Asia/Tokyo	2022-09-05
+1861321	Itabashi	Itabashi	Itabashi,Itabashicho,Itabashichō,Itabashimachi,ban qiao,itabashi,tabashi City,Итабаши,いたばし,イタバシ,板橋	35.74893	139.71497	P	PPLX	JP		40	1861322			584483		35	Asia/Tokyo	2026-09-14
+1861341	Isogo	Isogo	Isogo,Isogocho,Isogochō,Isogomachi,isogo,ji zi,いそご,イソゴ,磯子	35.4082	139.61906	P	PPL	JP		19	1848350	14107		16706		17	Asia/Tokyo	2025-04-09
+1861406	Ishige	Ishige	Ishige,Ishige-machi,Moto-ishige,shi xia ding,石下町	36.11667	139.96667	P	PPL	JP		14	7452802			24948		19	Asia/Tokyo	2021-10-05
+1861410	Ishigami	Ishigami	Ishigami,Ishikaki,Ishikami,Kamisato	36.25	139.15	P	PPL	JP		34	7458572	11385		30343		60	Asia/Tokyo	2024-12-29
+1861436	Isesaki	Isesaki	Iseaki,Isehsaki,Isesaki,Isesaki-chhi,Isesaki-chhī,Isezaki,asysaky,asysaky  gwnma,isesaki si,xi sea saki,yi shi qi,yi shi qi shi,Ісесакі,Исесаки,Исэсаки,إسيساكي,اسیساکی، گونما,ایسه‌ساکی، گونما,อิเซะซะกิ,伊勢崎,伊勢崎市,이세사키 시	36.31667	139.2	P	PPLA2	JP		10	1861435			211850		62	Asia/Tokyo	2024-12-02
+1861449	Isehara	Isehara	Isehara,Isekhara,yi shi yuan,Исехара,伊勢原	35.39932	139.31019	P	PPLA2	JP		19	1861448			103401		35	Asia/Tokyo	2026-09-14
+1861454	Isawa	Isawa	Isawa,shi he ding,石和町	35.65	138.63333	P	PPL	JP		46	7415916			29616		269	Asia/Tokyo	2021-10-03
+1861699	Imaichi	Imaichi	Imaichi,Imaichi-shi,jin shi shi,今市市	36.71667	139.68333	P	PPL	JP		38	1861696			64323		391	Asia/Tokyo	2021-09-30
+1861883	Igusa	Igusa	Igusa,Ikusa,Kawajima,yi cao,伊草	35.96667	139.46667	P	PPL	JP		34	1862655	11346		19378		15	Asia/Tokyo	2024-12-29
+1862130	Hōshakuji	Hoshakuji	Hoshakuji,Hōshakuji,Takanezawa	36.63333	139.98333	P	PPL	JP		38	1851957	09386		29229		163	Asia/Tokyo	2024-12-29
+1862198	Honjō	Honjo	Hondyo,Honjo,Honjō,Honzyo-chhi,Honzyô-chhī,Khondz'o,Khondzjo,ben zhuang,ben zhuang shi,honjo si,hwnjw,hwnjw  saytama,Хондзьо,Хондзё,Ҳонҷо,هونجو,هونجو، سایتاما,本庄,本庄市,혼조 시	36.2378	139.19023	P	PPLA2	JP		34	1862192			78569		59	Asia/Tokyo	2024-12-29
+1862462	Hiratsuka	Hiratsuka	Hiracuka,Hiratsuka,Hiratuka,Hiratuka-chhi,Hiratuka-chhī,Khiracuka,hi ra suk a,hilasseuka si,hyratswka,hyratswka  kanagawa,ping zhong,ping zhong shi,Хирацука,Хірацука,Ҳиратсука,هيراتسوكا,هیراتسوکا، کاناگاوا,ہیراتسوکا، کاناگاوا,ฮิระสึกะ,ჰირაცუკა,平塚,平塚市,히라쓰카 시	35.32785	139.33735	P	PPLA2	JP		19	1862461			258422		8	Asia/Tokyo	2024-12-29
+1862599	Hino	Hino	Hinas,Hino,Hino-chhi,Hino-chhī,Khino,hi noa,hino si,hynw,hynw  twkyw,ri ye,ri ye shi,Хино,Хіно,Ҳино,Հինո,هينو,هینو، توکیو,ฮิโนะ,日野,日野市,히노 시	35.67306	139.40028	P	PPLA2	JP		40	1862576			190435		85	Asia/Tokyo	2024-12-29
+1862755	Ōkubo	Okubo	Higashi-okubo,Higashi-ōkubo,Nishi-okubo,Nishi-ōkubo,Okubo,da jiu bao,ookubo,Ōkubo,おおくぼ,オオクボ,大久保	35.70307	139.70436	P	PPLX	JP		40	1852083			16302		33	Asia/Tokyo	2024-04-22
+1862992	Hayama	Hayama	Hayama,Khajama,hayama,ye shan,Хаяма,はやま,ハヤマ,葉山	35.27651	139.57733	P	PPLA3	JP		19	1856851	14301		31665		10	Asia/Tokyo	2024-12-29
+1863023	Hatogaya-honchō	Hatogaya-honcho	Hatagayacho,Hatagayachō,Hatogaya,Hatogaya-honcho,Hatogaya-honchō,Hatogayamachi,hatogayahonchou,jiuke gu ben ding,はとがやほんちょう,ハトガヤホンチョウ,鳩ヶ谷本町	35.83314	139.7425	P	PPL	JP		34	1859726			53062		18	Asia/Tokyo	2020-06-11
+1863173	Hanyū	Hanyu	Hanyu,Hanyu-chhi,Hanyû-chhī,Hanyū,Khan'juj,Khanju,hanya,hanyu si,hanyw,hanyw  saytama,yu sheng,yu sheng shi,Ханьюй,Ханю,Ҳаню,هانيا,هانیو,هانیو، سایتاما,羽生,羽生市,하뉴 시	36.16667	139.53333	P	PPLA2	JP		34	7464122			58686		18	Asia/Tokyo	2017-07-22
+1863183	Hannō	Hanno	Channo,Hanno,Hanno-chhi,Hanno-chhī,Hannō,Khanno,fan neng,fan neng shi,hanno si,hanw,Χάννο,Ханно,Ҳанноу,هانو,هان‌نو,هان‌نو، سایتاما,飯能,飯能市,한노 시	35.85194	139.31806	P	PPLA2	JP		34	1863182			80361		113	Asia/Tokyo	2024-12-29
+1863356	Hakonegasaki	Hakonegasaki	Hakonegasaki,Mizuho,xiang genke qi,箱根ケ崎	35.76944	139.35111	P	PPL	JP		40	1855156	13303		31765		138	Asia/Tokyo	2024-12-29
+1863431	Hadano	Hadano	Hadano,Hadano-chhi,Hadano-chhī,Hatano,Hatano-machi,Khadano,ha da noa,hadano si,hadanw,hadanw  kanagawa,qin ye,qin ye shi,Хадано,Ҳадано,هادانو,هادانو، کاناگاوا,ฮะดะโนะ,秦野,秦野市,하다노 시	35.37111	139.22361	P	PPLA2	JP		19	1863429			163787		103	Asia/Tokyo	2022-09-03
+1863440	Hachiōji	Hachioji	Hachioji,Hachiouji,Hachiōji,Haciodzis,Haciogi,Hatiozi,Hatiozi-chhi,Hatiôzi,Hatiôzi-chhī,Haĉioĝi,Hačiodžis,Khachiodzhi,Khachiodzi,Khatiodzi,ba wang zi,ba wang zi shi,ha chi xo ci,hachioji si,hatshywwjy,Хатиодзи,Хатіодзі,Хачиоджи,Хачиоџи,Ҳачиоҷи,هاتشيؤوجي,هاچی‌اوجی، توکیو,ہاچیوجی، ٹوکیو,ฮะชิโอจิ,八王子,八王子市,하치오지 시	35.65583	139.32389	P	PPLA2	JP		40	8304375			579355		127	Asia/Tokyo	2024-12-29
+1863482	Gyōda	Gyoda	G'oda,Gjoda,Gyoda,Gyoda-chhi,Gyôda-chhī,Gyōda,ghywda,gyoda si,gywda  saytama,xing tian,xing tian shi,Гёда,Ґьода,غيودا,گیودا، سایتاما,行田,行田市,교다 시	36.14074	139.46011	P	PPLA2	JP		34	1863481			86343		25	Asia/Tokyo	2017-07-22
+1863528	Gotemba	Gotemba	Gotemba,Gotenba,Kyu-gotemba,Kyū-gotemba,yu dian chang,Готемба,御殿場	35.31859	138.94343	P	PPLA2	JP		37	1863526			86614		446	Asia/Tokyo	2024-12-29
+1863531	Higashigotanda	Higashigotanda	Golanda,Gotanda,Higashigotanda,dong wu fan tian,wu fan tian,五反田,東五反田	35.62506	139.72841	P	PPLX	JP		40	1852140			15550		14	Asia/Tokyo	2024-07-17
+1863713	Futtsu	Futtsu	Fuccu,Futtso,Futtsu,Huttu-chhi,Huttu-chhī,fu jin,fu jin shi,fut su,futtsu,fwtsw  chyba,fwtsw  tshyba,hus-sseu si,Футтсу,Фуццу,فوتسو، تشيبا,فوتسو، چیبا,ฟุตสึ,ふっつ,フッツ,富津,富津市,훗쓰 시	35.3108	139.81877	P	PPLA2	JP		04	1863711			51650		5	Asia/Tokyo	2017-07-22
+1863905	Honchō	Honcho	Funabashi,Funabasi,Funabaŝi,Funabaşi,Furabeshi,Honcho,Honchō,Hunabasi,Hunabasi-chhi,Hunabasi-chhī,ben ding,chuan qiao,chuan qiao shi,fu naba chi,fwnabashy,fwnabashy  chyba,hunabasi si,Фунабаси,Фунабасі,Фунабаши,فوناباشي,فوناباشی، چیبا,ฟุนะบะชิ,本町,船橋,船橋市,후나바시 시	35.70129	139.98648	P	PPLX	JP		04	1863903			644668		11	Asia/Tokyo	2022-08-15
+1864025	Fukiage-fujimi	Fukiage-fujimi	Fukiage,Fukiage-fujimi,chui shang ding,chui shang fu shi jian,吹上富士見,吹上町	36.1	139.45	P	PPL	JP		34	10942180			28334		20	Asia/Tokyo	2021-10-06
+1864031	Fukayachō	Fukayacho	Fukaya,Fukayacho,Fukayachō,shen gu ding,深谷町	36.2	139.28333	P	PPLH	JP		34	1864030			141268		35	Asia/Tokyo	2024-12-29
+1864055	Tōyō	Toyo	Fukagawa-Hiraicho,Fukagawa-Hiraichō,Fukagawa-Shiozakicho,Fukagawa-Shiozakichō,Fukagawa-Susakibentencho,Fukagawa-Susakibentenchō,Fukagawa-Toyocho,Fukagawa-Tōyōchō,Hiraicho,Hiraichō,Susaki,Susakibentencho,Susakibentenchō,Toyo,Toyocho,Tōyō,Tōyōchō,dong yang,東陽	35.6698	139.81456	P	PPL	JP		40	1858665			25870		15	Asia/Tokyo	2025-02-11
+1864092	Fujisawa	Fujisawa	Fudzhisava,Fudzisava,Fudžisava,Fujisava,Fujisawa,Huzisawa-chhi,Huzisawa-chhī,Pudyisawa,fu ci sa wa,fwjysawa,fwjysawa  kanagawa,hujisawa si,teng ze,teng ze shi,Фуджисава,Фудзисава,Фудзісава,Фуџисава,Фуҷисава,فوجيساوا,فوجیساوا، کاناگاوا,ฟุจิซะวะ,藤沢,藤沢市,藤澤市,후지사와 시	35.34926	139.47666	P	PPLA2	JP		19	1864091			439728		12	Asia/Tokyo	2022-09-03
+1864098	Fujioka	Fujioka	Fudzioka,Fujioka,Fujioka-machi,teng gang ding,Фудзиока,藤岡町	36.25	139.65	P	PPL	JP		38	7453590			18335		21	Asia/Tokyo	2021-10-06
+1864099	Fujioka	Fujioka	Fudzioka,Fujioka,Huzioka-chhi,Huzioka-chhī,fwjywka,hujioka si,teng gang,teng gang shi,Фудзиока,Фудзіока,Фуҷиока,فوجيوكا,فوجی‌اوکا، گونما,藤岡,藤岡市,후지오카 시	36.24624	139.07204	P	PPLA2	JP		10	7453836			64539		94	Asia/Tokyo	2022-09-06
+1864105	Fujinomiya	Fujinomiya	Fudzinomija,Fudžinomija,Fujimiya,Fujinomija,Fujinomiya,Huzinomiya-chhi,Huzinomiya-chhī,Omiya,Pudyinomiya,fu ci noa mi ya,fu shi gong,fu shi gong shi,fwjynwmya,hujinomiya si,Ōmiya,Фудзиномия,Фудзіномія,Фуџиномија,Фуҷиномия,فوجينوميا,فوجی‌نومیا، شیزوئوکا,ฟุจิโนะมิยะ,富士宮,富士宮市,후지노미야 시	35.21667	138.61667	P	PPLA2	JP		37	1864104			132507		116	Asia/Tokyo	2022-09-03
+1864134	Fuji	Fuji	Foutzi,Fudzhi,Fudzi,Fudzis,Fudži,Fudžis,Fuji,Huzi-chhi,Huzi-chhī,fu ci,fu shi,fu shi shi,fwjy,fwjy  shyzwywka,fywjy  shyzwka,huji si,phuji,Φούτζι,Фуджи,Фудзи,Фудзі,Фуџи,Фуҷи,Фүжи,فوجي,فوجی، شیزوئوکا,فیوجی، شیزوکا,ফুজি,ฟุจิ,富士,富士市,후지 시	35.16667	138.68333	P	PPLA2	JP		37	1864089			245392		9	Asia/Tokyo	2024-12-29
+1864180	Enzan	Enzan	Enzan,Enzan-shi,yan shan shi,塩山市	35.7	138.73333	P	PPL	JP		46	7415917			25142		393	Asia/Tokyo	2021-10-03
+1864381	Den’enchōfu	Den'enchofu	Den'enchofu,Den-en-chofu,Denenchofu,Denenchōfu,Denyenchofu,Den’enchōfu,tian yuan diao bu,田園調布	35.59548	139.66535	P	PPL	JP		40	1853655			18952		44	Asia/Tokyo	2024-04-22
+1864518	Chōfu	Chofu	Chofu,Chofugaoka,Chōfu,Chōfugaoka,diao buke qiu,Чофу,調布ヶ丘	35.65924	139.54837	P	PPLA2	JP		40	1864514			242614		44	Asia/Tokyo	2026-09-14
+1864624	Chigasaki	Chigasaki	Chigaraki,Chigasaki,Cigasakis,Tigasaki,Tigasaki-chhi,Tigasaki-chhī,chi nga saki,chygasaky  kanagawa,jigasaki si,mao qi shi,maoke qi,maoke qi shi,tshyghasaky,Čigasakis,Тигасаки,Тіґасакі,Чигасаки,تشيغاساكي,چیگاساکی، کاناگاوا,ชิงะซะกิ,茅ケ崎,茅ヶ崎,茅ヶ崎市,茅崎市,지가사키 시	35.33638	139.40434	P	PPLA2	JP		19	1864622			242798		6	Asia/Tokyo	2022-09-03
+1864637	Chichibu	Chichibu	Chichibu,Cicibu,Titibu,Titibu-chhi,Titibu-chhī,Titubunomiya,Tsitsibu,chi chi bu,chychybw  saytama,jichibu si,tshytshybw,zhi fu,zhi fu shi,Čičibu,Титибу,Тітібу,Чичибу,تشيتشيبو,چیچیبو، سایتاما,ชิชิบุ,秩父,秩父市,지치부 시	35.99028	139.07639	P	PPLA2	JP		34	7464121			61159		236	Asia/Tokyo	2022-09-03
+1864945	Atami	Atami	Atami,Atami-chhi,Atami-chhī,Atamis,atami si,atamy,atamy  shyzwywka,re hai,re hai shi,xa ta mi,Атами,Атамі,آتامی، شیزوئوکا,أتامي,อะตะมิ,熱海,熱海市,아타미 시	35.08834	139.05325	P	PPLA2	JP		37	1864943			34233		230	Asia/Tokyo	2022-09-06
+1865005	Ashikaga	Ashikaga	Ashikaga,Ashikaga - zu li shi,Asikaga,Asikaga-chhi,Asikaga-chhī,Ašikaga,ashykaga  twchygy,ashykagha,asikaga si,zu li,zu li shi,Асикага,Асікаґа,Ашикага,آشیکاگا، توچیگی,أشيكاغا,足利,足利市,아시카가 시	36.33333	139.45	P	PPLA2	JP		38	1865004			144746		45	Asia/Tokyo	2024-12-29
+1865047	Asakusa	Asakusa	Asakusa,Asakusa-ku,Aszakusza,asakusa,asakwsa,qian cao,qian cao qu,xa sa ku sa,Асакуса,آساکوسا,أساكوسا,อะซะกุซะ,あさくさ,浅草,浅草区,아사쿠사	35.71691	139.79575	P	PPLX	JP		40	7475134			62092		12	Asia/Tokyo	2024-04-22
+1865090	Asagaya-minami	Asagaya-minami	Asagaya,Asagaya-minami,a zuo gu nan,a zuoke gu,asagayaminami,あさがやみなみ,アサガヤミナミ,阿佐ヶ谷,阿佐谷南	35.70206	139.63745	P	PPL	JP		40	1851510			19185		48	Asia/Tokyo	2024-04-22
+1865232	Aoto	Aoto	Aodocho,Aodochō,Aoto,Aotocho,Aotochō,qing hu,青戸	35.74974	139.85405	P	PPLX	JP		40	1859779			27980		5	Asia/Tokyo	2025-02-21
+1865290	Annaka	Annaka	Annaka,Annaka-chhi,Annaka-chhī,an zhong,an zhong shi,anaka,annaka si,annaka  gwnma,Аннака,آنناکا، گونما,أناكا,安中,安中市,안나카 시	36.33011	138.89585	P	PPLA2	JP		10	7453835			57013		170	Asia/Tokyo	2022-09-05
+1865522	Akasaka	Akasaka	Akasaka,akasaka,chi ban,あかさか,アカサカ,赤坂	35.67135	139.73442	P	PPLX	JP		40	1857091			17603		65	Asia/Tokyo	2024-10-08
+1865689	Aihara	Aihara	Aihara,Aikhara,Sagamihara,xiang yuan,Аихара,相原	35.6	139.31667	P	PPL	JP		19	1853293	14151		725493		157	Asia/Tokyo	2026-09-14
+1865714	Ageo	Ageo	Ageo,Ageomura,Ageoshimo,ageoshimo,shang wei,shang wei shi,shang wei xia,Агео,あげおしも,アゲオシモ,上尾,上尾下,上尾市	35.97145	139.61382	P	PPLA2	JP		34	8304214			226940		17	Asia/Tokyo	2026-09-14
+1907123	Hasuda	Hasuda	Hasuda,hasuda,lian tian,lian tian shi,はすだ,ハスダ,蓮田,蓮田市	35.97113	139.6491	P	PPLA2	JP		34	1863058			61540		13	Asia/Tokyo	2022-09-06
+1907125	Kamifukuoka	Kamifukuoka	Kamifukuoka,kamifukuoka,shang fu gang,shang fu gang shi,かみふくおか,カミフクオカ,上福岡,上福岡市	35.87266	139.51369	P	PPL	JP		34	7464128			52323		25	Asia/Tokyo	2021-09-30
+1907146	Sayama	Sayama	Irumagawa,Sajama,Sayama,Sayama-chhi,Sayama-chhī,sayama,sayama si,sayama  saytama,xia shan,xia shan shi,Саяма,Сајама,ساياما,سایاما، سایتاما,狭山,狭山市,狹山市,사야마 시	35.85295	139.41212	P	PPLA2	JP		34	1852833			160843		81	Asia/Tokyo	2017-07-22
+1907148	Fussa	Fussa	Fusa,Fussa,Hussa-chhi,Hussa-chhī,fu sheng,fu sheng shi,fus sa,fwsa,fwsa  twkyw,hus-sa si,Фусса,Ֆուսա,فوسا,فوسا، توکیو,ฟุสซะ,福生,福生市,훗사 시	35.73667	139.32361	P	PPLA2	JP		40	1863780			56786		117	Asia/Tokyo	2021-09-30
+1907190	Minawa	Minawa	Aikawa,Minawa	35.52278	139.31944	P	PPL	JP		19	7468160	14401		39869		67	Asia/Tokyo	2025-01-10
+1907242	Nihammatsu	Nihammatsu	Nihammatsu,Samukawa	35.37278	139.39167	P	PPL	JP		19	1858593	14321		48348		12	Asia/Tokyo	2025-01-10
+1907270	Kamiōi	Kamioi	Kami-oi,Kamioi,Kamiōi,Oi,shang da jing,Ōi,上大井	35.32003	139.1582	P	PPLX	JP		19	1865011	14362		17129		30	Asia/Tokyo	2026-01-11
+1907299	Asaka	Asaka	Asaka,Asaka-chhi,Asaka-chhī,asaka si,asaka  saytama,asaky,chao xia,chao xia shi,xa sa ka,Асака,آساکا، سایتاما,أساكي,อะซะกะ,朝霞,朝霞市,아사카 시	35.80472	139.60194	P	PPLA2	JP		34	1865056			141083		25	Asia/Tokyo	2024-12-29
+1907300	Wako	Wako	Vako,Wako,he guang,Вако,和光	35.78944	139.62333	P	PPLA2	JP		34	1848915			83989		24	Asia/Tokyo	2024-12-29
+1907301	Shimotoda	Shimotoda	Shimotoda,Toda,shimotoda,xia hu tian,Тода,しもとだ,シモトダ,下戸田	35.815	139.6853	P	PPL	JP		34	1850300			140899		5	Asia/Tokyo	2024-12-29
+1907307	Kimitsu	Kimitsu	Kimicu,Kimitsu,Kimitu-chhi,Kimitu-chhī,gimisseu si,jun jin,jun jin shi,khi misu,kimitsu,kymytsw,kymytsw  chyba,Кимитсу,Кимицу,Кіміцу,كيميتسو,کیمیتسو، چیبا,คิมิสึ,きみつ,キミツ,君津,君津市,기미쓰 시	35.35043	139.87029	P	PPLA2	JP		04	1859468			83058		4	Asia/Tokyo	2022-09-03
+1907309	Miura	Miura	Miura,Miura-chhi,Miura-chhī,mi xura,miula si,mywra,mywra  kanagawa,san pu,san pu shi,Миура,Міура,ميورا,میورا، کاناگاوا,มิอุระ,三浦,三浦市,미우라 시	35.14	139.61917	P	PPLA2	JP		19	1856849			51483		8	Asia/Tokyo	2017-07-22
+2110480	Yotsukaidō	Yotsukaido	Yotsukaido,Yotsukaidō,si jie dao,si jie dao shi,四街道,四街道市	35.65	140.16667	P	PPLA2	JP		04	7465520			95266		25	Asia/Tokyo	2022-09-05
+2110509	Yokoshiba	Yokoshiba	Yokoshiba,Yokoshibahikari,heng zhi,heng zhi ding,横芝,横芝町	35.65	140.48333	P	PPL	JP		04	2111211	12410		22075		9	Asia/Tokyo	2024-12-02
+2110518	Yōkaichiba	Yokaichiba	Yokaichiba,Yokaichiba-shi,Yōkaichiba,Yōkaichiba-shi,ba ri shi chang shi,八日市場市	35.7	140.55	P	PPL	JP		04	7465522			32651		10	Asia/Tokyo	2021-10-01
+2110579	Yachimata	Yachimata	Jachimata,Jatimata,Yachimata,Yatimata-chhi,Yatimata-chhī,ba jie,ba jie shi,ya chi ma ta,yachimata si,yachymata  chyba,yatshymata,ychmata  chba,Ятимата,Ятімата,Ячимата,ياتشيماتا,یاچیماتا، چیبا,یچماتا، چبا,ยะชิมะตะ,八街,八街市,야치마타 시	35.65	140.31667	P	PPLA2	JP		04	8304238			68769		47	Asia/Tokyo	2022-09-03
+2110629	Ushiku	Ushiku	Ushiku,Usiku,Usiku-chhi,Usiku-chhī,awshykw,awshykw  aybaraky,niu jiu,niu jiu shi,usiku si,Усику,Усіку,Ушику,أوشيكو,اوشیکو، ایباراکی,牛久,牛久市,우시쿠 시	35.96667	140.13333	P	PPLA2	JP		14	7452810			84651		26	Asia/Tokyo	2024-12-04
+2110681	Tsukuba	Tsukuba	Cukuba,Tsukuba,Tsukuba-kenkyugakuen-toshi,Tsukuba-kenkyūgakuen-toshi,Tukuba-chhi,Tukuba-chhī,XEI,sseukuba si,suku ba,tsukuba,tsukuba shi,tswkwba,tswkwba  aybaraky,zhu bo,zhu bo shi,Тсукуба,Цукуба,تسوكوبا,تسوکوبا، ایباراکی,สึกุบะ,つくば,つくば市,筑波,筑波市,쓰쿠바 시	36.08333	140.11667	P	PPLA2	JP		14	7452809			241656		27	Asia/Tokyo	2024-12-05
+2110729	Toride	Toride	Toride,Toride-chhi,Toride-chhī,Torite,dolide si,qu shou,qu shou shi,thoa ridea,twrydh,twrydh  aybaraky,Ториде,Торіде,توريده,توریده، ایباراکی,โทะริเดะ,取手,取手市,도리데 시	35.9	140.08333	P	PPLA2	JP		14	2110728			104524		8	Asia/Tokyo	2024-12-04
+2110743	Tomobe	Tomobe		36.35	140.3	P	PPL	JP		14	2112342			37146		45	Asia/Tokyo	2017-04-09
+2110774	Tōgane	Togane	Togane,Togane-chhi,Toganemachi,Tôgane-chhī,Tōgane,Tōganemachi,dogane si,dong jin,dong jin shi,tho nganea,twganh  chyba,twghanh,Тогане,Тоґане,تؤگانے، چیبا,توغانه,توگانه، چیبا,โทงะเนะ,東金,東金市,도가네 시	35.55	140.36667	P	PPLA2	JP		04	2110773			66332		9	Asia/Tokyo	2017-07-22
+2111008	Shisui	Shisui	Shisui,Shisuimachi,Shusui,jiu 々 jing,酒々井	35.71667	140.26667	P	PPL	JP		04	2112631	12322		20745		40	Asia/Tokyo	2024-12-02
+2111018	Shiroi	Shiroi	Shiroi,Siroi,Siroi-chhi,Siroi-chhī,Siroj,bai jing,bai jing shi,chi roaxi,shyrwy,shyrwy  chyba,shyrwyy  chyba,siloi si,Сирои,Сірой,Широи,شيروي,شیروئی، چیبا,شیروی، چیبا,ชิโระอิ,白井,白井市,시로이 시	35.8	140.06667	P	PPLA2	JP		04	2111017			62441		17	Asia/Tokyo	2024-12-02
+2111173	Sawara	Sawara	Sawara,Sawara-shi,zuo yuan shi,佐原市	35.88333	140.5	P	PPL	JP		04	2111171			47199		8	Asia/Tokyo	2021-10-01
+2111220	Sakura	Sakura	Sakura,Sakura-chhi,Sakura-chhī,sa kura,sakula si,sakwra,sakwra  chyba,zuo cang,zuo cang shi,Сакура,ساكورا,ساکورا، چیبا,ซะกุระ,佐倉,佐倉市,사쿠라 시	35.71667	140.23333	P	PPLA2	JP		04	2111215			173740		15	Asia/Tokyo	2022-09-03
+2111258	Ryūgasaki	Ryugasaki	Rjugasaki,Ryugasaki,Ryugasaki-chhi,Ryûgasaki-chhī,Ryūgasaki,long qi shi,longke qi,longke qi shi,lyugasaki si,rywgasaky  aybaraky,rywghasaky,Рюгасаки,Рюґасакі,ريوغاساكي,ریوگاساکی، ایباراکی,龍ケ崎,龍ケ崎市,龍崎市,류가사키 시	35.9	140.18333	P	PPLA2	JP		14	2111256			85761		8	Asia/Tokyo	2017-07-22
+2111268	Ryōgoku	Ryogoku	Ryogoku,Ryōgoku,Tokura,Tomisato	35.71667	140.36667	P	PPL	JP		04	2110747			49735		44	Asia/Tokyo	2024-12-02
+2111425	Ōmiya	Omiya	Omiya,Ōmiya	36.55	140.41667	P	PPL	JP		14	7452680			27588		56	Asia/Tokyo	2017-04-09
+2111429	Omigawa	Omigawa	Omigawa,Omikawa,xiao jian chuan ding,小見川町	35.85	140.61667	P	PPL	JP		04	2111171			25763		0	Asia/Tokyo	2021-10-01
+2111441	Okunoya	Okunoya	Okunoya,ao gu,奥谷	36.28333	140.41667	P	PPL	JP		14	2112766	08302		34627		22	Asia/Tokyo	2021-09-08
+2111495	Ōhara	Ohara	Ohara,da yuan,oohara,Ōhara,おおはら,オオハラ,大原	35.24761	140.39289	P	PPL	JP		04	7465524			20226		9	Asia/Tokyo	2017-04-09
+2111514	Ogawa	Ogawa	Nakagawa,Ogawa,Ogawa-machi,Okawa,xiao chuan,xiao chuan ding,小川,小川町	36.75	140.13333	P	PPL	JP		38	2111674	09411		15215		113	Asia/Tokyo	2024-12-29
+2111567	Ōarai	Oarai	Oarai,da xi ding,Ōarai,大洗町	36.31409	140.58389	P	PPL	JP		14	2112766	08309		15787		22	Asia/Tokyo	2021-10-03
+2111568	Ōami	Oami		35.51667	140.31667	P	PPL	JP		04	2111211			53239		8	Asia/Tokyo	2016-06-22
+2111677	Narutō	Naruto	Naruto,Narutō,cheng dong ding,成東町	35.6	140.41667	P	PPL	JP		04	7465523			25696		6	Asia/Tokyo	2021-10-01
+2111684	Narita	Narita	NRT,Narita,Narita-chhi,Narita-chhī,cheng tian,cheng tian shi,na ri ta,nalita si,naryta,naryta  chyba,Нарита,Наріта,ناريتا,ناریتا، چیبا,นะริตะ,成田,成田市,나리타 시	35.78333	140.31667	P	PPLA2	JP		04	2111683			132906		27	Asia/Tokyo	2024-12-02
+2111749	Naka	Naka	Naka,Naka-shi,Nakamuracho,Nakamurachō,na ke shi,那珂市	36.05	140.16667	P	PPL	JP		14	2110701			53137		28	Asia/Tokyo	2022-01-23
+2111831	Moriya	Moriya	Morija,Moriya,Moriya-chhi,Moriya-chhī,moliya si,mwrya,mwrya  aybaraky,shou gu,shou gu shi,Мория,Морія,موريا,موریا، ایباراکی,守谷,守谷市,모리야 시	35.93333	140	P	PPLA2	JP		14	6950859			68777		19	Asia/Tokyo	2022-09-05
+2111836	Mooka	Mooka	Moka,Moka-chhi,Moka-chhī,Mooka,Mōka,moka si,mwka,mwka  twchygy,zhen gang,zhen gang shi,Мока,Моока,موكا,موکا، توچیگی,真岡,真岡市,모카 시	36.43333	140.01667	P	PPLA2	JP		38	2111835			78720		67	Asia/Tokyo	2022-09-05
+2111855	Mobara	Mobara	Mobara,Mobara-chhi,Mobara-chhī,Mobaramachi,Mohara,mao yuan,mao yuan shi,moaba ra,mobala si,mobara,mwbara  chyba,mwbara  tshyba,Мобара,موبارا، تشيبا,موبارا، چیبا,โมะบะระ,もばら,モバラ,茂原,茂原市,모바라 시	35.42583	140.29608	P	PPLA2	JP		04	2111854			88330		14	Asia/Tokyo	2022-09-03
+2111901	Mito	Mito	Mito,Mito-shi,Mitoshi,mito,mitoshi,shui hu,shui hu shi,Мито,みと,みとし,ミト,ミトシ,水戸,水戸市	36.35	140.45	P	PPLA	JP		14	2111899			270685		28	Asia/Tokyo	2026-09-14
+2111999	Mashiko	Mashiko	Mashiko,yi zi,益子	36.46667	140.1	P	PPL	JP		38	2112845	09342		26045		79	Asia/Tokyo	2017-04-09
+2112016	Makuhari	Makuhari	Makuhari,Makuwari,mu zhang,幕張	35.65	140.05	P	PPL	JP		04	2113012	12106		28729		9	Asia/Tokyo	2024-04-23
+2112019	Makabe	Makabe	Makabe,zhen bi ding,真壁町	36.26667	140.1	P	PPL	JP		14	8304035			19293		42	Asia/Tokyo	2021-10-03
+2112297	Kamogawa	Kamogawa	Kamogawa,ya chuan,Камогаwа,鴨川	35.0969	140.1003	P	PPLA2	JP		04	2112386			32116		20	Asia/Tokyo	2024-12-02
+2112309	Katsuura	Katsuura	Kacuura,Katsura,Katsuura,Katuura-chhi,Katuura-chhī,gasseuula si,katsuura,katswra  tshyba,katwswra  chyba,khasu xura,sheng pu,sheng pu shi,Катсура,Кацуура,كاتسورا، تشيبا,کاتوسورا، چیبا,คะสึอุระ,かつうら,カツウラ,勝浦,勝浦市,가쓰우라 시	35.14621	140.31507	P	PPLA2	JP		04	9062338			16927		23	Asia/Tokyo	2024-12-02
+2112312	Katsuta	Katsuta	Kacuta,Katsuta,Кацута	36.38333	140.53333	P	PPL	JP		14	8304033			155968		21	Asia/Tokyo	2026-09-14
+2112319	Katori-shi	Katori-shi	Katori,Sawara,Sawara-shi,xiang qu,xiang qu shi,zuo yuan shi,佐原市,香取,香取市	35.89767	140.49943	P	PPLA2	JP		04	2111171			74469		6	Asia/Tokyo	2022-09-05
+2112343	Kasama	Kasama	Kasama,Kasama-chhi,Kasama-chhī,gasama si,kasama,kasama  aybaraky,li jian,li jian shi,Касама,كاساما,کاساما، ایباراکی,笠間,笠間市,가사마 시	36.38333	140.26667	P	PPLA2	JP		14	2112342			73664		177	Asia/Tokyo	2022-09-05
+2112354	Karasuyama	Karasuyama		36.65	140.15	P	PPL	JP		38	7453512			18488		119	Asia/Tokyo	2017-04-09
+2112521	Iwase	Iwase	Ivaseh,Iwase,Sakuragawa,yan lai ding,Ивасэ,岩瀬町	36.35	140.1	P	PPL	JP		14	8304035			39122		49	Asia/Tokyo	2024-12-04
+2112555	Itako	Itako	Idako,Itako,Itako-chhi,Itako-chhī,atakw,aytakw  aybaraky,chao lai,chao lai shi,itako si,Ітако,Итако,إتاكو,ایتاکو، ایباراکی,潮來市,潮来,潮来市,이타코 시	35.93333	140.55	P	PPLA2	JP		14	7452801			27604		0	Asia/Tokyo	2024-12-04
+2112570	Ishitsuka	Ishitsuka	Ishitsuka,Ishizuka,Shirosato,shi zhong,石塚	36.48333	140.38333	P	PPL	JP		14	2112766	08310		18097		46	Asia/Tokyo	2024-12-04
+2112571	Ishioka	Ishioka	Ishioka,Isioka,Isioka-chhi,Isioka-chhī,ayshywka,isioka si,shi gang,shi gang shi,Ісіока,Исиока,Ишиока,إيشيوكا,ایشی‌اوکا، ایباراکی,石岡,石岡市,이시오카 시	36.18333	140.26667	P	PPLA2	JP		14	7452800			73061		4	Asia/Tokyo	2024-12-04
+2112624	Inada	Inada	Inada,Inata,Naka	36.43333	140.51667	P	PPL	JP		14	2111741			53502		31	Asia/Tokyo	2024-12-04
+2112664	Ichihara	Ichihara	Ichihara,Ichikhara,Icihara,Itihara-chhi,Itihara-chhī,Itikhara,Iĉihara,aychyhara  chyba,aytshyhara,ichihala si,shi yuan shi,xi chi ha ra,yuan,Ітіхара,Итихара,Ичихара,Ичиҳара,إيتشيهارا,اچیہارا، چیبا,ایچیهارا، چیبا,อิชิฮะระ,იტიჰარა,原,市原市,이치하라 시	35.51667	140.08333	P	PPLA2	JP		04	2112663			283531		1	Asia/Tokyo	2017-07-22
+2112688	Hokota	Hokota	Hokota,Hokota-chhi,Hokota-chhī,Khokota,hokota si,hwkwta,hwkwta  aybaraky,mou tian,mou tian shi,Хокота,هوكوتا,هوکوتا، ایباراکی,鉾田,鉾田市,호코타 시	36.15	140.51667	P	PPLA2	JP		14	7452799			45953		4	Asia/Tokyo	2024-12-04
+2112802	Hasaki	Hasaki	Hasaki,Hazaki,Namisaki	35.73333	140.83333	P	PPL	JP		04	2112994			39209		5	Asia/Tokyo	2017-04-09
+2112913	Funaishikawa	Funaishikawa	Funaishikawa,Tokai-mura,Tōkai-mura,zhou shi chuan,舟石川	36.46667	140.56667	P	PPL	JP		14	2111742	08341		35318		32	Asia/Tokyo	2021-08-28
+2112932	Fukawa	Fukawa	Fukawa,Tone,bu chuan,布川	35.85	140.15	P	PPL	JP		14	9072668	08564		15340		8	Asia/Tokyo	2024-12-04
+2112940	Fujishiro	Fujishiro	Fujishiro-machi,teng dai ding,藤代町	35.91667	140.11667	P	PPL	JP		14	2110728			33148		4	Asia/Tokyo	2021-10-02
+2112963	Edosaki	Edosaki	Edosaki,jiang hu qi ding,江戸崎町	35.95	140.31667	P	PPL	JP		14	8304034			20800		4	Asia/Tokyo	2021-10-03
+2112996	Choshi	Choshi	Choshi,Chosi,Tyosi,Tyôsi,josi si,yao zi,yao zi shi,銚子,銚子市,조시 시	35.73333	140.83333	P	PPLA2	JP		04	2112994			58431		5	Asia/Tokyo	2024-12-02
+2113015	Chiba	Chiba	Chiba,Chiba-shi,Chibashi,Ciba,QCB,Tiba,chiba,chibashi,jiba si,qian ye,qian ye shi,tshyba,Ĉiba,Čiba,Ћиба,Чиба,تشيبا,ちば,ちばし,チバ,チバシ,千葉,千葉市,지바 시	35.6	140.11667	P	PPLA	JP		04	2113012	12101		979768		5	Asia/Tokyo	2025-06-21
+2113077	Asahi	Asahi	Asahi,Asahi-chhi,Asahi-chhī,Asakhi,asahi si,asahy,asahy  chyba,xa sa hi,xu,xu shi,Асахи,Асахі,Асаҳи,آساهي,آساهی، چیبا,آساہی، چیبا,อะซะฮิ,旭,旭市,아사히 시	35.71667	140.65	P	PPLA2	JP		04	2113074			64690		5	Asia/Tokyo	2022-09-05
+2113115	Ami	Ami	Ami,a jian,Ами,阿見	36.03333	140.2	P	PPL	JP		14	2112616	08443		48553		30	Asia/Tokyo	2024-12-04
+2113149	Ajiki	Ajiki	Ajiki,Sakae,an shi,安食	35.83333	140.23333	P	PPL	JP		04	2112631	12329		20127		4	Asia/Tokyo	2024-12-02
+2113164	Abiko	Abiko	Abiko,abikʼo,abykw  chyba,wo sun zi,wo sun zi shi,Абико,Абіко,آبیکو، چیبا,აბიკო,我孫子,我孫子市	35.86667	140.01667	P	PPLA2	JP		04	2113162			131771		10	Asia/Tokyo	2026-08-30
+6419355	Kachidoki	Kachidoki	Kachidoki,shengdoki,勝どき	35.65775	139.77489	P	PPLX	JP		40	1864487			27113		7	Asia/Tokyo	2024-04-28
+6822096	Hitachi-Naka	Hitachi-Naka	Khitachinaka,Khitatinaka,hitachinaka,hitachinaka shi,hitachinaka-shi,Хитатинака,Хитачинака,ひたちなか,ひたちなか市	36.39659	140.53479	P	PPLA2	JP		14	8304033			156581		31	Asia/Tokyo	2024-12-04
+6822097	Chikusei	Chikusei	Chikusei,Chikusej,Tikusei-chhi,Tikusei-chhī,Tikusej,chykwsy  aybaraky,jikusei si,tshykwsh,zhu xi,zhu xi shi,Тикусей,Тікусей,Чикусеи,Чикусеј,تشيكوسه,چیکوسی، ایباراکی,筑西,筑西市,지쿠세이 시	36.316	139.98238	P	PPLA2	JP		14	7452678			100753		33	Asia/Tokyo	2024-12-04
+6822098	Kasumigaura	Kasumigaura	Kasumigaura,Kasumigaura-chhi,Kasumigaura-chhī,gaseumigaula si,kasumigaura,kasumigaura shi,kaswmygaywra  aybaraky,kaswmyghawra,xia pu shi,Касумигаура,Касуміґаура,كاسوميغاورا,کاسومیگائورا، ایباراکی,かすみがうら,かすみがうら市,霞浦市,가스미가우라 시	36.15326	140.24635	P	PPLA2	JP		14	8741149			40087		9	Asia/Tokyo	2024-12-04
+6822099	Tsuchiura	Tsuchiura	Cuchiura,Tsuchiura,tu pu,Цучиура,土浦	36.09047	140.21047	P	PPLA2	JP		14	2110701			144399		5	Asia/Tokyo	2026-09-14
+6822100	Tsukubamirai	Tsukubamirai	Cukuba-Miraj,Cukubamiraj,Tsukubamirai,Tukubamirai-chhi,Tukubamirai-chhī,sseukubamilai si,tsukubamirai,tsukubamirai shi,tswkwba-myray,tswkwbamyray  aybaraky,zhu bo wei lai shi,Цукуба-Мірай,Цукубамирай,تسوكوبا-ميراي,تسوکوبامیرای، ایباراکی,つくばみらい,つくばみらい市,筑波未來市,쓰쿠바미라이 시	35.98411	140.00929	P	PPLA2	JP		14	7452808			49872		10	Asia/Tokyo	2024-12-04
+6822101	Omitama	Omitama	Omitama,xiao mei yu,xiao mei yu shi,小美玉,小美玉市	36.25449	140.37962	P	PPLA2	JP		14	7452805			48870		27	Asia/Tokyo	2025-02-19
+6822102	Hitachiomiya	Hitachiomiya	Hitachiomiya,chang lu da gong,常陸大宮	36.56447	140.40269	P	PPLA2	JP		14	7452680			39267		62	Asia/Tokyo	2024-12-04
+6822103	Kamisu	Kamisu	Kamisu,Kamisu-chhi,Kamisu-chhī,gamiseu si,kamysw,kamysw  aybaraky,shen qi,shen qi shi,Камису,Камісу,كاميسو,کامیسو، ایباراکی,神栖,神栖市,가미스 시	35.89685	140.66666	P	PPLA2	JP		14	2112399			95454		7	Asia/Tokyo	2024-12-04
+6822104	Namegata	Namegata	Namegata,Namekata,xing fang,xing fang shi,行方,行方市	36.00705	140.49623	P	PPLA2	JP		14	7452804			32185		10	Asia/Tokyo	2024-12-04
+6822105	Sakuragawa	Sakuragawa	Sakuragava,Sakuragawa,Sakuragawa-chhi,Sakuragawa-chhī,sakulagawa si,sakwragawa  aybaraky,sakwraghawa,ying chuan,ying chuan shi,Сакурагава,Сакураґава,ساكوراغاوا,ساکوراگاوا، ایباراکی,桜川,桜川市,櫻川市,사쿠라가와 시	36.25052	140.11565	P	PPLA2	JP		14	8304035			39072		211	Asia/Tokyo	2026-06-29
+6822106	Bandō	Bando	Bando,Bandō,ban dong,坂東	36.06997	139.86705	P	PPLA2	JP		14	7452677			57128		15	Asia/Tokyo	2024-05-03
+6822107	Hitachi-ota	Hitachi-ota	Hitachi-ota,chang lu tai tian,常陸太田	36.5513	140.52821	P	PPLA2	JP		14	2112705			48602		20	Asia/Tokyo	2024-12-04
+6822108	Inashiki	Inashiki	Inashiki,Inasiki,Inasiki-chhi,Inasiki-chhī,anashyky,aynashyky  aybaraky,dao fu,dao fu shi,inasiki si,sakuragawa,sakuragawa-mura,Інасікі,Инасики,Инашики,إناشيكي,ایناشیکی، ایباراکی,稲敷,稲敷市,稻敷市,이나시키 시	35.95633	140.32356	P	PPLA2	JP		14	8304034			46994		5	Asia/Tokyo	2017-07-22
+6822114	Minamiashigara	Minamiashigara	Minami-Ashigara,Minami-Asigara,Minamiashigara,Minamiasigara,Minamiasigara-chhi,Minamiasigara-chhī,mi na mixa chi nga ra,minamiasigala si,mynamy ashyghara,nan zu bing,nan zu bing shi,Минамиасигара,Минамиашигара,Мінамі-Асіґара,مينامي أشيغارا,مینامی‌آشیگارا، کاناگاوا,มินะมิอะชิงะระ,南足柄,南足柄市,미나미아시가라 시	35.31947	139.1096	P	PPLA2	JP		19	7470890			40841		44	Asia/Tokyo	2024-12-29
+6822128	Ebina	Ebina	Ebina,Ebina-chhi,Ebina-chhī,Ehbina,abyna,abyna  kanagawa,ebina si,hai lao ming,hai lao ming shi,xea bi na,Ебина,Ебіна,Эбина,إبينا,ابینا، کاناگاوا,เอะบินะ,海老名,海老名市,에비나 시	35.38121	139.39651	P	PPLA2	JP		19	1858593	14321		136516		20	Asia/Tokyo	2024-12-29
+6822129	Tama	Tama	Tama,Tama-chhi,Tama-chhī,dama si,duo mo,duo mo shi,tama,tama  twkyw,tha ma,Тама,Տամա,تاما,تاما، توکیو,ทะมะ,多摩,多摩市,다마 시	35.6436	139.46844	P	PPLA2	JP		40	1850731			148285		108	Asia/Tokyo	2024-07-08
+6822130	Musashimurayama	Musashimurayama	Musashimurajama,Musashimurayama,Musasi-Murajama,Musasimurajama,Musasimurayama,Musasimurayama-chhi,Musasimurayama-chhī,Musašimurajama,mu sa chi mu raya ma,musasimulayama si,mwsashymwrayama,wu cang cun shan shi,wu zang cun shan,wu zang cun shan shi,Мусасимураяма,Мусасі-Мураяма,Мусашимураяма,Մուսասիմուրայամա,موساشيموراياما,موساشی‌مورایاما، توکیو,มุซะชิมุระยะมะ,武蔵村山,武蔵村山市,武藏村山市,무사시무라야마 시	35.74242	139.42635	P	PPLA2	JP		40	1856368			70829		99	Asia/Tokyo	2024-12-29
+6822132	Akishima	Akishima	Akishima,Akisima,Akisima-chhi,Akisima-chhī,Akiŝima,Akišima,akisima si,akyshyma,akyshyma  twkyw,xaki chi ma,zhao dao,zhao dao shi,Акисима,Акишима,Акісіма,Ակիսիմա,آکیشیما، توکیو,أكيشيما,อะกิชิมะ,昭島,昭島市,아키시마 시	35.72085	139.37999	P	PPLA2	JP		40	1865425			113949		110	Asia/Tokyo	2024-12-29
+6822136	Higashiyamato	Higashiyamato	Higashi-yamato,Higashiyamato,Higasijamatas,Higasiyamato-chhi,Higasiyamato-chhī,Higasyiyamato,Higašijamatas,Hikasiyamato,Khigasi-Jamato,Khigasijamato,dong cun shan,dong da he,dong da he shi,hi nga chi ya ma toa,higasiyamato si,hyghashy yamatw,Хигасиямато,Хіґасі-Ямато,Ҳигашиямато,Հիկասիյամատո,هيغاشي ياماتو,هیگاشی‌یاماتو، توکیو,ฮิงะชิยะมะโตะ,東大和,東大和市,東村山,히가시야마토 시	35.76298	139.44575	P	PPLA2	JP		40	1862768			83901		78	Asia/Tokyo	2024-12-29
+6822137	Misato, Saitama	Misato, Saitama	Misato,Misato  Saitama,Misato-chhi,Misato-chhī,misato si,mysatw,mysatw  saytama,san xiang,san xiang shi,Мисато,Місато,ميساتو,میساتو، سایتاما,三郷,三郷市,三鄉市,미사토 시	35.84373	139.88347	P	PPLA2	JP		34	1856987			142145		5	Asia/Tokyo	2024-12-29
+6822138	Niiza	Niiza	Niidza,Niisa,Niiza,Niiza-chhi,Niiza-chhī,Niza,niiza,nija si,nyza,xin zuo,xin zuo shi,Низа,Ниидза,Нииза,Ніїдза,نيزا,نی‌ایزا، سایتاما,にいざ,ニイザ,新座,新座市,니자 시	35.82088	139.55791	P	PPLA2	JP		34	1855405			166017		13	Asia/Tokyo	2024-12-29
+6822154	Jōsō	Joso	Joso,Jōsō,chang zong,chang zong shi,常総,常総市	36.03553	139.96143	P	PPLA2	JP		14	7452802			60834		10	Asia/Tokyo	2024-12-04
+6822155	Midori	Midori	Midori,Midori-chhi,Midori-chhī,lu shi,mi doa ri,midoli si,midori,midori shi,mydwry,mydwry  gwnma,Мидори,Мідорі,ميدوري,میدوری، گونما,มิโดะริ,みどり,みどり市,綠市,미도리 시	36.44492	139.28448	P	PPLA2	JP		10	7453841			50266		254	Asia/Tokyo	2022-09-07
+6822159	Fujimino	Fujimino	Fudzimino,Fujimi,Fujimino,fujimi ye,Фудзимино,ふじみ野	35.90196	139.52489	P	PPL	JP		34	1859739			113597		7	Asia/Tokyo	2026-09-14
+6822161	Hidaka	Hidaka	Hidaka,Hidaka-chhi,Hidaka-chhī,Khidaka,hidaka si,hydaka,hydakh  saytama,ri gao,ri gao shi,Хидака,Хідака,Ҳидака,هيداكا,هیداکه، سایتاما,日高,日高市,히다카 시	35.91664	139.36233	P	PPLA2	JP		34	9881554			55294		56	Asia/Tokyo	2022-09-06
+6822162	Higashi-Matsuyama	Higashi-Matsuyama	Higashi-Matsuyama,Higashimatsuyama,dong song shan,東松山	36.03333	139.41667	P	PPLA2	JP		34	1862777			91791		20	Asia/Tokyo	2024-12-29
+6822163	Iruma	Iruma	Iruma,Iruma-chhi,Iruma-chhī,arwma,ayrwma  saytama,iluma si,ru jian,ru jian shi,Ірума,Ирума,إروما,ایروما، سایتاما,入間,入間市,이루마 시	35.818	139.368	P	PPLA2	JP		34	1861469			147166		126	Asia/Tokyo	2022-09-06
+6822164	Kitamoto	Kitamoto	Kitamoto,bei ben,kitamoto,きたもと,キタモト,北本	36.03322	139.53775	P	PPLA2	JP		34	7464125			66022		29	Asia/Tokyo	2024-11-25
+6822165	Tsurugashima	Tsurugashima	Tsurugashima,heke dao,鶴ヶ島	35.95996	139.40283	P	PPLA2	JP		34	1849586			70117		33	Asia/Tokyo	2024-12-29
+6822167	Sōsa	Sosa	Sosa,Sosa-chhi,Sôsa-chhī,Sōsa,so sa,sosa si,swsa,swsa  chyba,za cuo,za cuo shi,Соса,سؤسا، چیبا,سوسا,سوسا، چیبا,โซซะ,匝瑳,匝瑳市,소사 시	35.71541	140.55309	P	PPLA2	JP		04	7465522			35674		36	Asia/Tokyo	2022-09-06
+6822168	Sanmu	Sanmu	Sammu,Sanmu,Sanmu-chhi,Sanmu-chhī,san mu,sanmu si,sanmw,sanmw  chyba,shan wu,shan wu shi,Самму,سانمو,سانمو، چیبا,سان‌مو، چیبا,ซันมุ,山武,山武市,산무 시	35.62756	140.41762	P	PPLA2	JP		04	7465523			48444		52	Asia/Tokyo	2024-12-02
+6822175	Shimotsuke	Shimotsuke	Shimotsuke,Simocuke,Simotuke-chhi,Simotuke-chhī,shymwtswka,shymwtswkh  twchygy,simosseuke si,xia ye,xia ye shi,Симоцуке,Сімоцуке,شيموتسوكا,شیموتسوکه، توچیگی,下野,下野市,시모쓰케 시	36.41323	139.86622	P	PPLA2	JP		38	1859750	09301		60274		66	Asia/Tokyo	2022-09-08
+6822176	Nasukarasuyama	Nasukarasuyama	Nasu-Karasujama,Nasukarasujama,Nasukarasuyama,Nasukarasuyama-chhi,Nasukarasuyama-chhī,na xu wu shan,na xu wu shan shi,naseukalaseuyama si,naswkaraswyama,naswkaraswyama  twchygy,Насу-Карасуяма,Насукарасуяма,ناسوكاراسوياما,ناسوکاراسویاما، توچیگی,那須烏山,那須烏山市,나스카라스야마 시	36.65233	140.16084	P	PPLA2	JP		38	7453512			24875		89	Asia/Tokyo	2024-12-29
+6822179	Inzai	Inzai	Indzaj,Inzai,Inzai-chhi,Inzai-chhī,anzay,anzayy  chyba,aynzay  chyba,injai si,xin si,yin xi,yin xi shi,Індзай,Индзай,Инзаи,إنزاي,انزائی، چیبا,اینزای، چیبا,อินไซ,印西,印西市,인자이 시	35.83479	140.16361	P	PPLA2	JP		04	2112602			105463		28	Asia/Tokyo	2022-09-06
+6822180	Isumi	Isumi	Isumi,Isumi-chhi,Isumi-chhī,aswmy,aswmy  chyba,ayswmy  chyba,iseumi si,isumi,isumi shi,xisu mi,yi yu shi,Ісумі,Исуми,Իսումի,إسومي,اسومی، چیبا,ایسومی، چیبا,อิซุมิ,いすみ,いすみ市,夷隅市,이스미 시	35.23005	140.40492	P	PPLA2	JP		04	7465524			35544		1	Asia/Tokyo	2024-12-02
+6822182	Yachiyo	Yachiyo	Jachijo,Jatijo,Yachiyo,Yatiyo-chhi,Yatiyo-chhī,ba qian dai,ba qian dai shi,ya chi yoa,yachiyo si,yashyw  chyba,yatshyw,ychyw  chba,Јачијо,Ятиё,Ятійо,Ячиё,ياتشيو,یاشیو، چیبا,یچیو، چبا,ยะชิโยะ,八千代,八千代市,야치요 시	35.73531	140.12445	P	PPLA2	JP		04	2110578			199498		30	Asia/Tokyo	2024-12-02
+6822191	Izunokuni	Izunokuni	Izunokuni,yi douno guo,伊豆の国	35.03907	138.95143	P	PPLA2	JP		37	7418320			48579		17	Asia/Tokyo	2022-09-07
+6822192	Izu	Izu	Idzu,Isu,Izu,Izu-chhi,Izu-chhī,ayzw  shyzwywka,azw,ijeu si,yi dou,yi dou shi,Ідзу,Идзу,Изу,إزو,ایزو، شیزوئوکا,伊豆,伊豆市,이즈 시	34.97159	138.94643	P	PPLA2	JP		37	9036693			30678		55	Asia/Tokyo	2022-09-07
+6822195	Susono	Susono	Susono,Susono-chhi,Susono-chhī,ju ye,ju ye shi,seusono si,susonoshi,swswnw,swswnw  shyzwywka,Сусоно,سوسونو,سوسونو، شیزوئوکا,すそのし,裾野,裾野市,스소노 시	35.17388	138.90691	P	PPLA2	JP		37	1851376			51216		133	Asia/Tokyo	2022-09-07
+6940394	Saitama	Saitama	Saitama,saitama,saytama,Саитама,سايتاما,さいたま	35.90807	139.65657	P	PPLA	JP		34	1849187	11104		1324854		16	Asia/Tokyo	2025-02-18
+7279570	Higashimurayama	Higashimurayama	Higashi-Murayama,Higashi-Murayama-shi,Higashimurayama,Khigasimurajama,dong cun shan,dong cun shan shi,Хигасимураяма,東村山,東村山市	35.75459	139.46852	P	PPLA2	JP		40	1862768			151815		82	Asia/Tokyo	2026-09-14
+7281819	Fujikawaguchiko	Fujikawaguchiko	Fudzi-Kavagutiko,Fudzikavaguchiko,Fudzikavagutiko,Fudzsikavagucsiko,Fujikavagutiko,fu ci ka wangu chi koa,fu shi he kou hu ding,hujikawaguchiko jeong,Фудзикавагутико,Фудзі-Каваґутіко,Фуџикавагучико,Ֆուձիկավագուտիկո,ฟุจิกะวะงุชิโกะ,富士河口湖町,후지카와구치코 정	35.48933	138.68832	P	PPL	JP		46	7415908	19430		26540		1086	Asia/Tokyo	2022-01-23
+7522199	Ikebukuro	Ikebukuro	akh-bwkwrw,chi dai,ikebukulo,xi kea bu ku roa,إكه-بوكورو,ایکه‌بوکورو,อิเกะบุกุโระ,池袋,이케부쿠로	35.73681	139.70711	P	PPLX	JP		40	7475135			19930		35	Asia/Tokyo	2024-09-08
+8469284	Katsushika	Katsushika	Kacushika,Katsushika,Katsushika City,Katsushika-ku,ge shi,ge shi qu,Кацушика,葛飾,葛飾区	35.73333	139.85	P	PPLA2	JP		40	1859779			453093		1	Asia/Tokyo	2026-09-14
+8469285	Kita	Kita	Kita,Kita City,Kita-ku,bei,bei qu,Кита,北,北区	35.75264	139.73348	P	PPLA2	JP		40	1859308			332140		17	Asia/Tokyo	2026-09-14
+8469289	Ōta	Ota	Ota,Ota City,Ota-ku,da tian qu,Ōta,Ōta City,Ōta-ku,Ота,大田区	35.56126	139.71605	P	PPLA2	JP		40	1853655			748081		12	Asia/Tokyo	2026-09-14
+8570265	Shinden	Shinden	Ina,Shinden,shinden,xin tian,しんでん,シンデン,新田	35.99971	139.62486	P	PPL	JP		34	1859369	11301		44841		18	Asia/Tokyo	2024-12-29
+8572218	Washinomiya	Washinomiya	Washinomiya,jiu gong,鷲宮	36.09916	139.66041	P	PPL	JP		34	7464124			36544		11	Asia/Tokyo	2024-08-13
+8572291	Sashiōgi	Sashiogi	Sashiogi,Sashiōgi,sashiougi,zhi shan,さしおうぎ,サシオウギ,指扇	35.9141	139.58046	P	PPL	JP		34	1849187	11101		17101		19	Asia/Tokyo	2025-01-13
+8572754	Nukui	Nukui	Nukui,guan jing,nukui,ぬくい,ヌクイ,貫井	35.74045	139.63136	P	PPLX	JP		40	1855502			19760		45	Asia/Tokyo	2024-11-12
+8572855	Sakai	Sakai	Sakai,jing,sakai,さかい,サカイ,境	35.70571	139.54381	P	PPLX	JP		40	1856366			15594		64	Asia/Tokyo	2024-11-12
+8572879	Ōizumi-gakuenchō	Oizumi-gakuencho	Oizumi-gakuen,Oizumi-gakuencho,da quan xue yuan ding,ooizumigakuenchou,Ōizumi-gakuen,Ōizumi-gakuenchō,おおいずみがくえんちょう,オオイズミガクエンチョウ,大泉学園町	35.7653	139.58877	P	PPL	JP		40	1855502			34557		46	Asia/Tokyo	2025-02-18
+8572880	Ōizumimachi	Oizumimachi	Oizumimachi,da quan ding,ooizumimachi,Ōizumimachi,おおいずみまち,オオイズミマチ,大泉町	35.76478	139.60216	P	PPL	JP		40	1855502			21916		41	Asia/Tokyo	2025-01-14
+8572883	Hikarigaoka	Hikarigaoka	Hikarigaoka,guangga qiu,hikarigaoka,ひかりがおか,ヒカリガオカ,光が丘	35.75739	139.62727	P	PPLX	JP		40	1855502			26127		46	Asia/Tokyo	2025-01-13
+8572886	Sakuradai	Sakuradai	Sakuradai,sakuradai,ying tai,さくらだい,サクラダイ,桜台	35.74405	139.66071	P	PPLX	JP		40	1855502			25537		39	Asia/Tokyo	2025-01-04
+8572938	Sekimachi-minami	Sekimachi-minami	Sekimachi-minami,guan ding nan,sekimachiminami,せきまちみなみ,セキマチミナミ,関町南	35.72138	139.58077	P	PPL	JP		40	1855502			16504		56	Asia/Tokyo	2025-02-28
+8572948	Akatsuka	Akatsuka	Akatsuka,akatsuka,chi zhong,あかつか,アカツカ,赤塚	35.77735	139.64376	P	PPLX	JP		40	1861322			32253		31	Asia/Tokyo	2024-11-12
+8572949	Narimasu	Narimasu	Narimasu,cheng zeng,narimasu,なります,ナリマス,成増	35.78355	139.6323	P	PPL	JP		40	1861322			30203		29	Asia/Tokyo	2024-11-12
+8572984	Takashimadaira	Takashimadaira	Takashimadaira,gao dao ping,takashimadaira,たかしまだいら,タカシマダイラ,高島平	35.78611	139.66118	P	PPLX	JP		40	1861322			49646		14	Asia/Tokyo	2025-02-11
+8572985	Hasune	Hasune	Hasune,hasune,lian gen,はすね,ハスネ,蓮根	35.78302	139.67556	P	PPLX	JP		40	1861322			18388		8	Asia/Tokyo	2025-02-11
+8572992	Ukima	Ukima	Ukima,fu jian,ukima,うきま,ウキマ,浮間	35.791	139.69777	P	PPLX	JP		40	1859308			24024		6	Asia/Tokyo	2024-07-19
+8572994	Toshima	Toshima	Toshima,Toshima City,li dao,toshima,Тошима,としま,トシマ,豊島	35.76126	139.74491	P	PPLX	JP		40	1859308			301599		8	Asia/Tokyo	2026-09-14
+8573184	Nagasaki	Nagasaki	Nagasaki,nagasaki,zhang qi,ながさき,ナガサキ,長崎	35.72983	139.68857	P	PPLX	JP		40	7475135			18260		37	Asia/Tokyo	2024-10-16
+8573188	Sugamo	Sugamo	Sugamo,chao ya,sugamo,すがも,スガモ,巣鴨	35.73484	139.73326	P	PPLX	JP		40	7475135			18637		27	Asia/Tokyo	2024-05-03
+8573477	Yotsuya	Yotsuya	Yotsuya,si gu,sitsu gu,yotsuya,よつや,ヨツヤ,四ツ谷,四谷	35.68972	139.71641	P	PPLX	JP		40	1852083			74800		36	Asia/Tokyo	2025-01-04
+8573523	Saginomiya	Saginomiya	Saginomiya,lu gong,saginomiya,さぎのみや,サギノミヤ,鷺宮	35.72446	139.63724	P	PPLX	JP		40	1855848			16593		41	Asia/Tokyo	2025-01-14
+8573531	Sasazuka	Sasazuka	Sasazuka,sasadzuka,ti zhong,ささづか,ササヅカ,笹塚	35.67552	139.6666	P	PPLX	JP		40	1852582			16792		47	Asia/Tokyo	2025-01-13
+8573577	Kamiigusa	Kamiigusa	Kamiigusa,kamiigusa,shang jing cao,かみいぐさ,カミイグサ,上井草	35.72262	139.60639	P	PPL	JP		40	1851510			15773		49	Asia/Tokyo	2024-07-08
+8573717	Shimoigusa	Shimoigusa	Shimoigusa,shimoigusa,xia jing cao,しもいぐさ,シモイグサ,下井草	35.72147	139.62196	P	PPL	JP		40	1851510			18269		44	Asia/Tokyo	2024-04-22
+8573723	Eifuku	Eifuku	Eifuku,eifuku,yong fu,えいふく,エイフク,永福	35.6755	139.63992	P	PPLX	JP		40	1851510			15709		46	Asia/Tokyo	2024-10-16
+8576449	Wakabayashi	Wakabayashi	Wakabayashi,ruo lin,若林	35.6464	139.65947	P	PPLX	JP		40	1852675			19686		33	Asia/Tokyo	2024-09-13
+8576453	Yōga	Yoga	Yoga,Yōga,yong he,用賀	35.6253	139.63891	P	PPLX	JP		40	1852675			15817		51	Asia/Tokyo	2025-09-09
+8576480	Nakanobu	Nakanobu	Nakanobu,zhong yan,中延	35.60498	139.71011	P	PPLX	JP		40	1852140			15909		25	Asia/Tokyo	2024-11-12
+8576482	Ebara	Ebara	Ebara,ren yuan,荏原	35.61298	139.70315	P	PPL	JP		40	1852140			21232		28	Asia/Tokyo	2024-11-12
+8576507	Ikegami	Ikegami	Ikegami,chi shang,池上	35.57667	139.70517	P	PPLX	JP		40	1853655			30959		8	Asia/Tokyo	2025-04-09
+8576625	Noborito	Noborito	Noborito,deng hu,登戶,登戸	35.62203	139.56051	P	PPL	JP		19	1859635	14135		25662		27	Asia/Tokyo	2025-04-09
+8576683	Aobadai	Aobadai	Aobadai,qing ye tai,青葉台	35.54651	139.51723	P	PPLX	JP		19	1848350	14117		39500		46	Asia/Tokyo	2025-04-05
+8715035	Nakano	Nakano	Kvartalo Nakano,Nakanas,Nakano,Nakano City,Nakano-khu,Rajon Nakano,na ka noa,nakano,nakano gu,nakanw,nakanw  twkyw,zhong ye,zhong ye qu,Накано,Район Накано,ناكانو,ناکانو، توکیو,ناکانو، ٹوکیو,นะกะโนะ,ნაკანო,なかの,ナカノ,中野,中野区,中野區,나카노 구	35.70449	139.66946	P	PPLA2	JP		40	1855848			344880		41	Asia/Tokyo	2025-05-29
+9188982	Ōwa	Owa	Ora,Owa,da lun,Ōra,Ōwa,大輪	36.19944	139.49465	P	PPL	JP		10	1853946	10522		25522		22	Asia/Tokyo	2024-12-02
+9190392	Ogura	Ogura	Ogura,Yoshioka,xiao cang,小倉	36.4569	138.99513	P	PPL	JP		10	1859339	10345		21792		243	Asia/Tokyo	2024-12-02
+9192643	Yamata	Yamata	Namegawa,Yamata,shan tian,山田	36.08171	139.37162	P	PPL	JP		34	1862655	11341		19732		74	Asia/Tokyo	2024-12-29
+9192873	Ōgushi	Ogushi	Ogushi,Yoshimi,da chuan,Ōgushi,大串	36.02234	139.4664	P	PPL	JP		34	1862655	11347		18192		15	Asia/Tokyo	2024-12-29
+10409864	Kanaishima	Kanaishima	Kaisei,Kanaishima,jin jing dao,金井島	35.34412	139.11749	P	PPL	JP		19	1865011	14366		18329		60	Asia/Tokyo	2024-12-29
+10629856	Fujiyoshida	Fujiyoshida	Fudziesida,Fudzijosida,Fujiyoshida,fu shi ji tian shi,Фудзиесида,Фудзиёсида,富士吉田市	35.44032	138.79586	P	PPL	JP		46	1864076			48782		1055	Asia/Tokyo	2021-10-06
+10642464	Nakatogari	Nakatogari	Nagaizumi,Nakatogari,zhong tu shou,中土狩	35.13526	138.9028	P	PPL	JP		37	1851401	22342		43336		53	Asia/Tokyo	2024-12-29
+10642471	Fushimi	Fushimi	Fushimi,fu jian,伏見	35.11426	138.89742	P	PPL	JP		37	1851401	22341		31710		25	Asia/Tokyo	2026-06-30
+10645302	Kamizawa	Kamizawa	Kamizawa,Kannami,shang ze,上沢	35.10151	138.95398	P	PPL	JP		37	1851274	22325		36794		28	Asia/Tokyo	2024-12-29
+10862483	Azamino	Azamino	Azamino,azami ye,あざみ野	35.5699	139.54482	P	PPL	JP		19	1848350	14117		17682		54	Asia/Tokyo	2026-06-30
+10865202	Minami-ōi	Minami-oi	Minamioi,Minamiōi,nan da jing,南大井	35.59283	139.73367	P	PPLX	JP		40	1852140			27201		8	Asia/Tokyo	2026-01-11
+10865210	Togoshi	Togoshi	Togoshi,hu yue,戸越	35.61143	139.71736	P	PPLX	JP		40	1852140			16740		27	Asia/Tokyo	2026-01-11
+10865987	Shimo’ochiai	Shimo'ochiai	Shimo'ochiai,Shimo-ochiai,Shimoochiai,Shimo’ochiai,xia luo he,下落合	35.72018	139.702	P	PPL	JP		40	1852083			15583		37	Asia/Tokyo	2024-07-08
+10866000	Ōtsuka	Otsuka	Otsuka,da zhong,Ōtsuka,大塚	35.72403	139.72868	P	PPLX	JP		40	7475133			19081		31	Asia/Tokyo	2025-01-04
+10866536	Igusa	Igusa	Igusa,jing cao,井草	35.72718	139.61758	P	PPLX	JP		40	1851510			17284		48	Asia/Tokyo	2025-01-14
+10866555	Asagayakita	Asagayakita	Asagayakita,a zuo gu bei,阿佐谷北	35.71091	139.6372	P	PPLX	JP		40	1851510			24345		41	Asia/Tokyo	2025-02-21
+10866689	Yoyogi	Yoyogi	Yoyogi,代々木	35.67855	139.69146	P	PPLX	JP		40	1852582			24125		31	Asia/Tokyo	2024-04-22
+10866730	Ebisu	Ebisu	Ebisu,hui bi shou,恵比寿	35.64595	139.7155	P	PPLX	JP		40	1852582			15112		29	Asia/Tokyo	2024-04-22
+10867078	Inokashira	Inokashira	Inokashira,jingno tou,井の頭	35.69313	139.5834	P	PPLX	JP		40	1856942			15853		54	Asia/Tokyo	2025-04-09
+10918003	Funabori	Funabori	Funabori,chuan ku,船堀	35.6821	139.86641	P	PPLX	JP		40	1864242			26811		4	Asia/Tokyo	2025-01-13
+10918009	Ichinoe	Ichinoe	Ichinoe,yi zhi jiang,一之江	35.69137	139.88254	P	PPLX	JP		40	1864242			20927		4	Asia/Tokyo	2025-02-11
+10918027	Hirai	Hirai	Hirai,ping jing,平井	35.70768	139.8425	P	PPLX	JP		40	1864242			40373		7	Asia/Tokyo	2025-01-19
+10920829	Horikiri	Horikiri	Horikiri,ku qie,堀切	35.74582	139.82737	P	PPLX	JP		40	1859779			28463		3	Asia/Tokyo	2025-04-09
+10926134	Minaminagareyama	Minaminagareyama	Minaminagareyama,nan liu shan,南流山	35.8401	139.89864	P	PPL	JP		04	1856183			17064		4	Asia/Tokyo	2024-11-12
+10963038	Ōjima	Ojima	Ojima,da dao,Ōjima,大島	35.68917	139.83282	P	PPLX	JP		40	1858665			63254		7	Asia/Tokyo	2024-10-16
+10968247	Arakawa	Arakawa	Arakava,Arakawa,Arakawa City,huang chuan,huang chuan qu,Аракава,荒川,荒川区	35.73825	139.78047	P	PPLX	JP		40	1865187			216900		8	Asia/Tokyo	2026-09-14
+10971146	Machiya	Machiya	Machiya,ding wu,町屋	35.74804	139.78128	P	PPL	JP		40	1865187			29272		9	Asia/Tokyo	2025-01-13
+10971153	Sendagi	Sendagi	Sendagi,qian tuo mu,千駄木	35.72812	139.76017	P	PPLX	JP		40	7475133			20906		31	Asia/Tokyo	2025-01-13
+10979195	Matsubushi	Matsubushi	Matsubushi,Matsubushi-machi,song fu,song fu ding,松伏,松伏町	35.91898	139.81128	P	PPL	JP		34	1859316	11465		28787		6	Asia/Tokyo	2021-10-10
+10987573	Toneri	Toneri	Toneri,she ren,舎人	35.81087	139.7712	P	PPLX	JP		40	1865750			15547		5	Asia/Tokyo	2025-02-21
+10987664	Ōgi	Ogi	Ogi,shan,Ōgi,扇	35.76666	139.77137	P	PPL	JP		40	1865750			15733		6	Asia/Tokyo	2025-02-21
+10987752	Takenotsuka	Takenotsuka	Takenotsuka,zhuno zhong,竹の塚	35.79357	139.7956	P	PPL	JP		40	1865750			18766		6	Asia/Tokyo	2025-03-05
+10987894	Aoi	Aoi	Aoi,qing jing,青井	35.77432	139.81654	P	PPL	JP		40	1865750			17422		2	Asia/Tokyo	2025-02-21
+10987897	Adachi	Adachi	Adachi,Adachi City,zu li,zu li qu,Адачи,足立,足立区	35.76318	139.80761	P	PPLX	JP		40	1865750			695043		5	Asia/Tokyo	2026-09-14
+11010185	Kamiya	Kamiya	Kamiya,shen gu,神谷	35.77031	139.73076	P	PPLX	JP		40	1859308			16109		6	Asia/Tokyo	2025-02-11
+11012851	Miyoshidai	Miyoshidai	Miyoshi,Miyoshidai,miyoshi tai,みよし台	35.83318	139.54437	P	PPL	JP		34	1861470	11324		38434		26	Asia/Tokyo	2024-12-29
+11059676	Sugita	Sugita	Sugita,shan tian,sugita,すぎた,スギタ,杉田	35.37609	139.61713	P	PPL	JP		19	1848350	14107		21318		24	Asia/Tokyo	2025-02-18
+11071717	Edogawe	Edogawe	Edogave,Edogawa,Edogawa City,jiang hu chuan qu,Едогаве,江戸川区	35.69225	139.87308	P	PPLX	JP		40	1864242			697932	0	1	Asia/Tokyo	2026-09-14
+11205269	Minami-Alps	Minami-Alps	nanarupusu,南アルプス	35.616	138.46344	P	PPLA2	JP		46	7415914			71618		298	Asia/Tokyo	2022-09-07
+11524139	Hokuto	Hokuto	bei du,bei du shi,北杜,北杜市	35.83458	138.39606	P	PPLA2	JP		46	7415915			46888		715	Asia/Tokyo	2022-09-06
+11611478	Yamato	Yamato	Jamato,da he,Ямато,大和	35.47276	139.45101	P	PPLA2	JP		19	1848595			242065		53	Asia/Tokyo	2026-09-14
+11611479	Yamanashi	Yamanashi	Yamanashi,shan li,山梨	35.67152	138.69827	P	PPLA2	JP		46	1848648			33435		321	Asia/Tokyo	2024-12-30
+11611487	Tachikawa	Tachikawa	Tachikava,li chuan,Тачикава,立川	35.7091	139.41891	P	PPLA2	JP		40	1851306			183581		93	Asia/Tokyo	2026-09-14
+11611609	Sagamihara	Sagamihara	Sagamihara,Sagamikhara,saghamyhara,xiang mo yuan,Сагамихара,ساغاميهارا,相模原	35.56707	139.24167	P	PPLA2	JP		19	1853293	14151		720780		237	Asia/Tokyo	2026-09-14
+11611617	Kunitachi	Kunitachi	guo li,国立	35.6833	139.43848	P	PPLA2	JP		40	1858346			77130		71	Asia/Tokyo	2024-12-29
+11611628	Higashikurume	Higashikurume	Khigashikurume,dong jiu liu mi,Хигашикуруме,東久留米	35.75202	139.51169	P	PPLA2	JP		40	1862785			117020		61	Asia/Tokyo	2026-09-14
+11611629	Hamura	Hamura	yu cun,羽村	35.76232	139.31952	P	PPLA2	JP		40	1863251			54622		154	Asia/Tokyo	2022-09-21
+11611632	Fuchū	Fuchu	Fuchu,fu zhong,Фучу,府中	35.67452	139.48216	P	PPLA2	JP		40	1864148			262790		59	Asia/Tokyo	2026-09-14
+11611642	Ayase	Ayase	ling lai,綾瀬	35.43515	139.4256	P	PPLA2	JP		19	1864864			83913		39	Asia/Tokyo	2024-12-29
+11611930	Kodaira	Kodaira	Kodaira,xiao ping,Кодаира,小平	35.72603	139.48508	P	PPLA2	JP		40	1859115			198739		79	Asia/Tokyo	2026-09-14
+11611938	Kiyose	Kiyose	qing lai,清瀬	35.77952	139.53014	P	PPLA2	JP		40	1859211			76208		53	Asia/Tokyo	2024-12-29
+11611942	Kamagaya	Kamagaya	Kamagaja,lianke gu,Камагая,鎌ケ谷	35.76971	140.00238	P	PPLA2	JP		04	2112445			109932		31	Asia/Tokyo	2026-09-14
+11612329	Tsuru	Tsuru	Tsuru,dou liu,都留	35.54731	138.90959	P	PPLA2	JP		46	1849556			31016		596	Asia/Tokyo	2024-12-30
+11612336	Kai	Kai	jia fei,甲斐	35.68463	138.50979	P	PPLA2	JP		46	9062326			75313		340	Asia/Tokyo	2024-12-30
+11612337	Sakura	Sakura	sakura,さくら	36.72072	139.98779	P	PPLA2	JP		38	7453516			44712		190	Asia/Tokyo	2022-09-07
+11612339	Warabi	Warabi	jue,蕨	35.82188	139.68545	P	PPLA2	JP		34	1848902			75614		9	Asia/Tokyo	2024-04-08
+11612343	Akiruno	Akiruno	akiru ye,あきる野	35.72854	139.2318	P	PPLA2	JP		40	8304374			81912		163	Asia/Tokyo	2024-04-16
+11612347	Narashino	Narashino	Narashino,xi zhi ye,Нарашино,習志野	35.68184	140.04152	P	PPLA2	JP		04	2111686			176197		16	Asia/Tokyo	2026-09-14
+11612454	Minamibōsō	Minamiboso	nan fang zong,南房総	35.03126	139.92651	P	PPLA2	JP		04	7465521			35831		66	Asia/Tokyo	2024-12-02
+11612455	Ōamishirasato	Oamishirasato	da wang bai li,大網白里	35.51183	140.35257	P	PPLA2	JP		04	7465528			48129		7	Asia/Tokyo	2024-12-02
+11612456	Sodegaura	Sodegaura	xiuke pu,袖ケ浦	35.41368	140.02135	P	PPLA2	JP		04	2110982			64901		18	Asia/Tokyo	2024-07-17
+11612578	Inagi	Inagi	dao cheng,稲城	35.63295	139.49967	P	PPLA2	JP		40	1861634			93151		96	Asia/Tokyo	2024-12-29
+11612579	Koganei	Koganei	Koganei,xiao jin jing,Коганеи,小金井	35.70014	139.51109	P	PPLA2	JP		40	1859087			126074		80	Asia/Tokyo	2026-09-14
+11612580	Komae	Komae	bo jiang,狛江	35.63424	139.57546	P	PPLA2	JP		40	1858941			84772		28	Asia/Tokyo	2024-12-29
+11612585	Chūō	Chuo	zhong yang qu,中央区	35.59465	138.50275	P	PPLA2	JP		46	7415926			31216		249	Asia/Tokyo	2024-12-30
+11612588	Fuefuki	Fuefuki	di chui,笛吹	35.63526	138.63853	P	PPLA2	JP		46	7415916			69463		268	Asia/Tokyo	2022-09-07
+11612589	Kōshū	Koshu	jia zhou,甲州	35.72422	138.77106	P	PPLA2	JP		46	7415917			31526		635	Asia/Tokyo	2022-09-07
+11749713	Chiyoda	Chiyoda	Chiyoda City,qian dai tian qu,千代田区	35.68449	139.75056	P	PPLX	JP		40	1864529			66680		28	Asia/Tokyo	2025-06-02
+11776897	Tokai	Tokai	Tokai,Tōkai,dong hai,東海	36.47396	140.56355	P	PPLX	JP		14	2111742	08341		37891		26	Asia/Tokyo	2024-12-04
+11776907	Nogi	Nogi	Nogi,ye mu,野木	36.22787	139.73446	P	PPLX	JP		38	1852170	09364		24913		23	Asia/Tokyo	2024-12-29
+11790342	Setagaya	Setagaya	Setagaja,Setagaya City,shi tian gu,shi tian gu qu,Сетагая,世田谷,世田谷区	35.64188	139.64715	P	PPLX	JP		40	1852675			940071		44	Asia/Tokyo	2026-09-14
+11790353	Shinjuku	Shinjuku	Shinjuku,Shinjuku City,xin su,xin su qu,Шинюку,新宿,新宿区	35.69115	139.70854	P	PPLX	JP		40	1852083			349385		47	Asia/Tokyo	2026-09-14
+11790367	Akihabara	Akihabara	qiu ye yuan,秋葉原	35.69848	139.77253	P	PPLX	JP		40	1864529			77200		13	Asia/Tokyo	2024-04-22
+11790369	Taito	Taito	Taito,Taito City,Taitō City,tai dong,tai dong qu,Таито,台東,台東区	35.70749	139.7788	P	PPLX	JP		40	7475134			211444		21	Asia/Tokyo	2026-09-14
+11790374	Meguro	Meguro	Meguro,Meguro City,mu hei,mu hei qu,Мегуро,目黒,目黒区	35.6322	139.70174	P	PPLX	JP		40	1857420			288088		29	Asia/Tokyo	2026-09-14
+11790632	Bunkyo	Bunkyo	Bunkjo,Bunkyo City,Bunkyo-ku,Bunkyō City,Bunkyō-ku,wen jing,Бункё,文京	35.5331	139.4217	P	PPLX	JP		19	1853293	14153		240069		99	Asia/Tokyo	2026-09-14
+11808021	Shibuya	Shibuya	Shibuja,Shibuya City,se gu,se gu qu,Шибуя,渋谷,渋谷区	35.6589	139.70665	P	PPLX	JP		40	1852582			230609		77	Asia/Tokyo	2026-09-14
+11809254	Miyashiro	Miyashiro	gong dai,宮代	36.02229	139.72951	P	PPLX	JP		34	1857143	11442		34147		10	Asia/Tokyo	2024-12-29
+11836117	Suginami	Suginami	Suginami,Suginami City,shan bing,Сугинами,杉並	36.2013	140.28406	P	PPLX	JP		14	7452800			588354		25	Asia/Tokyo	2026-09-14
+11837657	Ichikawa	Ichikawa	Ichikava,Ichikawa,ayshykawa,shi chuan,Ичикава,ايشيكاوا,市川	35.73413	139.9065	P	PPLX	JP		04	1861964			496676		9	Asia/Tokyo	2026-09-14
+13118912	Ranzan	Ranzan	lan shan,lan shan ting,嵐山,嵐山町	36.05528	139.31503	P	PPLA3	JP		34	1862655	11342		17889		74	Asia/Tokyo	2024-12-29
+13132800	Yachiyo	Yachiyo	ba qian dai ting,八千代町	36.18229	139.89096	P	PPL	JP		14	1848093	08521		21026		20	Asia/Tokyo	2024-12-04
+13156738	Shōwa	Showa	zhao he ting,昭和町	35.62792	138.53514	P	PPL	JP		46	7415909	19384		20909		272	Asia/Tokyo	2024-12-30
+13156739	Minamiarupusu	Minamiarupusu	nanarupusu shi,南アルプス市	35.60855	138.46473	P	PPL	JP		46	7415914			69459		297	Asia/Tokyo	2024-12-30
+13192008	Akitsu	Akitsu	Akitsu,Akitsucho,qiu jin,qiu jin ting,秋津,秋津町	35.77419	139.49052	P	PPLX	JP		40	1862768			17695		61	Asia/Tokyo	2025-01-13
+13353695	Chūō	Chuo	Chuo,Chuo City,zhong yang qu,Чуо,中央区	35.67004	139.77544	P	PPLA2	JP		40	1864487			169179		1	Asia/Tokyo	2026-09-14
+13353696	Minato City	Minato City	Minato,gang qu,Минато,港区	35.6581	139.7515	P	PPLA2	JP		40	1857091			260486		11	Asia/Tokyo	2026-09-14
+1732687	Batu Pahat	Batu Pahat	BP,Bandar Penggaram,Batu Pahat,Batu-Pakhat (gorod),Бату-Пахат (город)	1.8548	102.9325	P	PPL	MY		01	0101			156236		7	Asia/Kuala_Lumpur	2026-09-14
+1732698	Parit Raja	Parit Raja	Parit Raja	1.8681	103.1124	P	PPL	MY		01	0101			17441		9	Asia/Kuala_Lumpur	2021-04-17
+1732700	Simpang Renggam	Simpang Renggam	Simpang Rengam,Simpang Renggam	1.825	103.3107	P	PPL	MY		01	0103			59033		30	Asia/Kuala_Lumpur	2024-04-20
+1732706	Pekan Nenas	Pekan Nenas	Pekan Nanas,Pekan Nenas	1.51	103.5141	P	PPL	MY		01	0109			23292		20	Asia/Kuala_Lumpur	2021-04-17
+1732710	Pontian Besar	Pontian Besar	Pontian,Pontian Besar,ben zhen,笨珍	1.5059	103.3816	P	PPL	MY		01	0109			40613		9	Asia/Kuala_Lumpur	2024-10-12
+1732721	Kampung Pasir Gudang Baru	Kampung Pasir Gudang Baru	Kampung Pasir Gudang,Kampung Pasir Gudang Baru,Кампунг Пасир Гуданг Бару	1.4726	103.878	P	PPL	MY		01	0102			145639		10	Asia/Kuala_Lumpur	2026-09-14
+1732722	Pasir Gudang	Pasir Gudang	Baxi Gudang,Pasir Gudang,Pasir-Gudang,ZLW,ba xi gu dang,pasyr gwdang,Пасир-Гуданг,پاسیر گودانگ,巴西古当	1.462	103.9053	P	PPL	MY		01	0102			534659		29	Asia/Kuala_Lumpur	2026-09-14
+1732724	Kampung Larkin Lama	Kampung Larkin Lama	Kampung Larkin Lama,Larkin,Кампунг Ларкин Лама	1.5024	103.744	P	PPL	MY		01	0102			500000		34	Asia/Kuala_Lumpur	2026-09-14
+1732734	Kampung Sedenak	Kampung Sedenak	Kampung Sedenak,Sedenak,Sedenak Village	1.7114	103.5276	P	PPL	MY		01	0105			22535		58	Asia/Kuala_Lumpur	2024-04-21
+1732738	Kota Tinggi	Kota Tinggi	Bandar Kota Tinggi,Kota Tinggi,Kota Tuiggi	1.7381	103.8999	P	PPL	MY		01	0104			52743		17	Asia/Kuala_Lumpur	2024-04-23
+1732741	Taman Senai	Taman Senai	Senai,Taman Senai,shi nai,Сенаи,士乃	1.6006	103.6419	P	PPL	MY		01	0105			73176		26	Asia/Kuala_Lumpur	2024-09-19
+1732742	Kulai	Kulai	Kulai,Kuli	1.6561	103.6032	P	PPL	MY		01	0105			63762		33	Asia/Kuala_Lumpur	2021-04-17
+1732745	Skudai	Skudai	Kampong Skudai,Kangkar Skudai,Scudai,Sekudai,Skudai,Skudaj,Скудай	1.53741	103.65779	P	PPLX	MY		01	0102			159733		40	Asia/Kuala_Lumpur	2026-09-14
+1732746	Kempas	Kempas	Kempas	1.5489	103.6965	P	PPL	MY		01	0102			62011		33	Asia/Kuala_Lumpur	2024-04-21
+1732747	Pelentong	Pelentong	Kangkar Plintong,Pelentong,Pelentung,Plentong,Plintong,Пелентонг	1.5243	103.824	P	PPL	MY		01	0102			583640		25	Asia/Kuala_Lumpur	2026-09-14
+1732750	Masai	Masai	Kangkar Masai,Masai,Масаи	1.4907	103.8788	P	PPL	MY		01	0102			141730		9	Asia/Kuala_Lumpur	2026-09-14
+1732752	Johor Bahru	Johor Bahru	Baru,Bharu,Dzhokhor Bakhru,Dzhokhor-Baru,Dzohor Baru,Dzokhor Bakhru,Džohor Baru,JB,JHB,Jahore Bahru,Johor,Johor Baharu,Johor Bahru,Johore,Johore Bahru,Johore Baru,Johore Bharu,Sin-san-su,Sîn-sân-sṳ,johara baharu,joholeubalu,johora baharu,johora baru,johori bahiru,johorubaru,jokur paru,jwhr bhrw,jwhwr bhrw,xin shan,ya hor bah ru,Џохор Бахру,Джохор Бахру,Джохор-Бару,גוהור באהרו,جوهر بهرو,جوهور بهرو,جوھر بھرو,जोहोर बहरु,जोहोर बारू,জোহর বাহরু,ਜੋਹੋਰ ਬਾਹਰੂ,ஜொகூர் பாரு,ยะโฮร์บาห์รู,ဂျဟိုးဘာရူးမြို့,ጆሆር ባህሩ,ジョホールバル,新山,조호르바루	1.4655	103.7578	P	PPLA	MY		01	0102			858118		32	Asia/Kuala_Lumpur	2026-04-14
+1732755	Gelang Patah	Gelang Patah	Gelang Patah,Glang Patah	1.4484	103.5873	P	PPL	MY		01	0102			64375		11	Asia/Kuala_Lumpur	2024-04-20
+1732785	Pengerang	Pengerang	Kampong Pengerang,Pengerang	1.3651	104.1118	P	PPL	MY		01	0104			15494		15	Asia/Kuala_Lumpur	2024-10-27
+1732811	Kluang	Kluang	Keluang,Kluang,Клуанг	2.03046	103.31689	P	PPL	MY		01	0103			323762		51	Asia/Kuala_Lumpur	2026-09-14
+1732814	Yong Peng	Yong Peng	Sri Bertam,Yong Peng,Yongping,Yǒngpíng,yong ping,永平	2.0136	103.0659	P	PPL	MY		01	0101			27138		9	Asia/Kuala_Lumpur	2024-10-21
+1732826	Mersing	Mersing	MEP,Mersing	2.4312	103.8405	P	PPL	MY		01	0107			22007		8	Asia/Kuala_Lumpur	2021-04-20
+1738294	Ulu Tiram	Ulu Tiram	Ulu Tiram,Ulu Tiram Village,ulu tiram,wu lu de nan,wu lu die nan,உலு திராம்,乌鲁地南,烏魯哋南,烏魯地南	1.6	103.81667	P	PPL	MY		01	0102			75350		28	Asia/Kuala_Lumpur	2021-04-17
+1762110	Kampung Kangkar Teberau	Kampung Kangkar Teberau	Kampung Kangkar Teberau,Kangkai Tebrau,Kangkar Teberau,Tbrau,Teberau,Tebrau,Кампунг Кангкар Теберау	1.532	103.7549	P	PPL	MY		01	0102			412373		10	Asia/Kuala_Lumpur	2026-09-14
+1764318	Kampung Simpang Renggam	Kampung Simpang Renggam	Kampong Simpang Rengam,Kampung Simpang Renggam	1.8278	103.3	P	PPL	MY		01	0103			17528		16	Asia/Kuala_Lumpur	2021-04-17
+1780841	Kampung Batu Empat	Kampung Batu Empat	Batu 4,Batu Empat,Batu Empat Lekir,Kampong Batu Ampat,Kampong Batu Empat,Kampung Batu Empat	1.776	103.8736	P	PPL	MY		01	0104			21898		15	Asia/Kuala_Lumpur	2024-04-22
+7614200	Bandar Tenggara	Bandar Tenggara	Bandar Tenggara,Tenggara,dong nan zhen,东南镇,東南鎮	1.87	103.6158	P	PPL	MY		01	0104			15278		49	Asia/Kuala_Lumpur	2024-10-24
+7619704	Johor Jaya	Johor Jaya	Rou fu zai ye,Roufu zaiye,Róufú zàiyě,Taman Johor Jaya,jokur jeya,rou fu zai ye,ஜொகூர் ஜெயா,柔佛再也	1.5392	103.8092	P	PPL	MY		01	0102			66000		24	Asia/Kuala_Lumpur	2024-10-21
+7619709	Taman Permas Jaya	Taman Permas Jaya	Permas Jaya,Taman Permas Jaya	1.511	103.8198	P	PPL	MY		01	0102			45000		18	Asia/Kuala_Lumpur	2024-10-24
+7620438	Kawasan Penempatan Ulu Sungai Benut	Kawasan Penempatan Ulu Sungai Benut	Kawasan Penempatan Ulu Sungai Benut,Ulu Benut Sungai	1.7541	103.2798	P	PPL	MY		01	0103			32226		13	Asia/Kuala_Lumpur	2024-04-21
+7620439	Kawasan Penempatan Ulu Benut Tiga	Kawasan Penempatan Ulu Benut Tiga	Kawasan Penempatan Ulu Benut Tiga,Ulu Benut 3	1.7497	103.277	P	PPL	MY		01	0109			32226		14	Asia/Kuala_Lumpur	2024-04-21
+7620470	Kawasan Penempatan Ulu Benut Lima	Kawasan Penempatan Ulu Benut Lima	Kawasan Penempatan Ulu Benut Lima,Ulu Benut 5	1.7439	103.3207	P	PPL	MY		01	0103			32226		9	Asia/Kuala_Lumpur	2024-04-21
+7858022	Taman Universiti	Taman Universiti	Taman Universiti,University Town,da xue cheng,tamana i'unibharsiti,তামান ইউনিভার্সিটি,大学城,大學城	1.5331	103.6155	P	PPL	MY		01	0102			30000		37	Asia/Kuala_Lumpur	2024-04-21
+7858028	Kampung Jelutong Tengah	Kampung Jelutong Tengah	Kampung Jelutong Tengah	1.4714	103.5675	P	PPL	MY		01	0102			24765		15	Asia/Kuala_Lumpur	2024-04-23
+10063567	Iskandar Puteri	Iskandar Puteri	Iskandar Puteri,Nusajaya,Yisiganda,iskantar puttiri,yi si gan da gong zhu cheng,Искандар Путери,இஸ்கந்தர் புத்திரி,依斯干达公主城	1.39324	103.62322	P	PPL	MY		01	0102			575977		16	Asia/Kuala_Lumpur	2026-09-14
+12750583	Bukit Indah	Bukit Indah		1.47999	103.65959	P	PPL	MY		01	0102			60000		23	Asia/Kuala_Lumpur	2024-04-21
+12750652	Perling	Perling	Perling,Перлинг	1.48061	103.68381	P	PPL	MY		01	0102			101263		7	Asia/Kuala_Lumpur	2026-09-14
+12750654	Mukim Pulai	Mukim Pulai	Mukim Pulai,Pulai,pu lai,velai,Муким Пулаи,வேளை,蒲來	1.53333	103.66667	P	PPL	MY		01	0102			505661		9	Asia/Kuala_Lumpur	2026-09-14
+13118228	Setia Tropika	Setia Tropika		1.54631	103.71829	P	PPL	MY		01	0102			60279		21	Asia/Kuala_Lumpur	2024-10-24
+13118269	Horizon Hills	Horizon Hills		1.45768	103.64554	P	PPL	MY		01	0102			18800		21	Asia/Kuala_Lumpur	2024-10-27
+13118270	Bandar Putra Kulai	Bandar Putra Kulai	Putra Kulai	1.64958	103.62661	P	PPL	MY		01	0105			19793		21	Asia/Kuala_Lumpur	2024-10-27
+13118271	Taman Scientex	Taman Scientex	Scientex,Scientex Park	1.51219	103.9166	P	PPL	MY		01	0102			30000		52	Asia/Kuala_Lumpur	2024-10-27
+13118272	Bandar Seri Alam	Bandar Seri Alam	Bandar Seri Alam,Seri Alam,Seri Alam City,Бандар Сери Алам	1.50434	103.87525	P	PPL	MY		01	0102			220000		23	Asia/Kuala_Lumpur	2026-09-14
+2179537	Wellington	Wellington	Hie-ling-dong,Hiê-lìng-dóng,Ouellin'nkton,Ouellinkton,Te Whanga-nui-a-Tara,Ueligitone,Uelingtun,Velingtan,Velington,Velingtona,Velingtonas,Velingtono,Vellington,Vellingtonia,Vellinqton,WLG,Welinton,Welintòn,Wellington,Wellinton,Weolingtun,Weolingtūn,Whanga-nui-a-Tara,hui ling dun,oyelintana,raelintana,uelingtʼoni,uerinton,vailigatana,velingatana,velingtana,velingtoni,velintan,vellingtan,wei ling dun,wellingtan,wellingteon,wlyngtwn,wylynghtwn,wylynjtwn,Ουέλλιγκτον,Ουέλλινγκτον,Велингтон,Веллингтон,Веллінгтон,Велінгтан,Уелингтън,Վելինգտոն,ולינגטון,װעלינגטאן,ولینگتون,ويلينجتون,ويلينغتون,ویلنگٹن,ۋېللىنگتون,वेलिंगटन,वेलिंग्टन,वेलिङ्गटन,ওয়েলিংটন,ৱেলিংটন,ਵੈਲਿੰਗਟਨ,વેલિંગ્ટન,வெலிங்டன்,ವೆಲ್ಲಿಂಗ್ಟನ್,വെല്ലിംഗ്ടൺ,เวลลิงตัน,ཝེ་ལིང་ཐོན།,ဝယ်လင်တန်မြို့,ველინგთონი,უელინგტონი,ዌሊንግተን,ウェリントン,威靈頓,惠灵顿,웰링턴	-41.28664	174.77557	P	PPLC	NZ		G2	047			381900		31	Pacific/Auckland	2019-09-05
+2180118	Wainuiomata	Wainuiomata	Homedale	-41.26667	174.95	P	PPL	NZ		G2	046			20450		93	Pacific/Auckland	2026-05-05
+2184155	Pukekohe East	Pukekohe East		-37.2	174.95	P	PPL	NZ		E7	076			21438		115	Pacific/Auckland	2015-03-05
+2184397	Porirua	Porirua	Pari-a-Rua,Pari-ā-Rua,Poriroua,Porirua,bo li lu a,bwryrywa,pariruya,po ri ru xa,polilua,poriru'a,porirua shi,poriruva,poruru'a,pwryrwa,Πορίρουα,Порируа,Поріруа,פורירואה,بوريريوا,پوریروا,पोरीरुआ,पोरुरूआ,পরিরুয়া,પોરુરુઆ,போரிருஆ,పోరీరువా,ಪೋರಿರುವಾ,පොරිරුවා,โปริรูอา,პორირუა,ポリルア市,波里魯阿,波里鲁阿,포리루아	-41.13333	174.85	P	PPL	NZ		G2	044			61500		58	Pacific/Auckland	2026-05-05
+2184904	Paraparaumu	Paraparaumu	PPQ,Paraparaumu,Парапарауму	-40.91667	175.01667	P	PPL	NZ		G2	043			29900		77	Pacific/Auckland	2026-05-05
+2185964	North Shore	North Shore	Boreia Akte,Nort-Shor,North Shore,bei an shi,Βόρεια Ακτή,Норт-Шор,北岸市	-36.8	174.75	P	PPLX	NZ		E7	076			258697		30	Pacific/Auckland	2025-07-19
+2187404	Manukau City	Manukau City	Manukau,Манукау	-36.99282	174.87986	P	PPL	NZ		E7	076			362000		43	Pacific/Auckland	2026-09-14
+2187454	Mangere	Mangere		-36.96807	174.79875	P	PPL	NZ		E7	076			23310		15	Pacific/Auckland	2026-05-06
+2188164	Lower Hutt	Lower Hutt	Awakairangi,Dolen Khat,Ha Hutt,Hutt Bawah,Hạ Hutt,Loouer Chat,Louehr-Khatt,Louer Hatas,Lover-Gatt,Loverhata,Lower Hutt,Lower Hutt City,Te Awakairangi,lo wexr hath,lo'ara hata,lo-eoheos,lovar hat,lovara hatta,loyar hat,loyara hata,loyer hatt,lwr hwt,lwwr hwtt,rowahatto,xia ha te,Λόουερ Χατ,Долен Хат,Ловер-Гатт,Ловер-Һатт,Лоуэр-Хатт,لور هوت,لوور حوتت,लोअर हट,লোয়ার হাট,લોવર હટ્ટ,லோயர் ஹட்,లోవర్ హట్,ಲೋಯೆರ್ ಹಟ್ಟ್,ලෝවර් හට්,โลเวอร์ฮัท,ლოუერ-ჰატი,ローワーハット,下哈特,로어헛	-41.21667	174.91667	P	PPL	NZ		G2	046			114200		9	Pacific/Auckland	2026-05-05
+2189028	Karori	Karori	Karori,ka luo li,karori,Կառորի,カロリ,卡罗里	-41.28374	174.74141	P	PPL	NZ		G2	047			15380		184	Pacific/Auckland	2023-11-21
+2190324	Hamilton	Hamilton	Gamil'tan,Gamil'ton,HLZ,Hameldun,Hameldūn,Hamilton,Hamilton City,Hamilton pa New Zealand,Hamilton på New Zealand,Hamiltonas,Khamiltn,Khamilton,Kirikiriroa,amiltan,ha mi er dun,haemilteon,haimilatana,haimiltana,hamiruton,hamiልteni,hamltn,hamyltwn,hemiltana,hyamilatana,Гамильтон,Гамільтан,Гамільтон,Хамилтон,Хамилтън,هاملتن,هاميلتون,هامیلتون,ہیملٹن، نیوزی لینڈ,हॅमिल्टन,हैमिल्टन,হ্যামিলটন,ਹੈਮਿਲਟਨ,ஆமில்டன்,ഹാമിൽടൺ,ჰამილტონი,ሃሚልተን,ハミルトン,哈密尔顿,해밀턴	-37.78333	175.28333	P	PPLA	NZ		G1	016			192100		39	Pacific/Auckland	2026-05-04
+2193703	Avondale	Avondale		-36.88333	174.7	P	PPL	NZ		E7	076			26450		41	Pacific/Auckland	2026-05-05
+2193733	Auckland	Auckland	AKL,Auckland,Aucland,Aucopolis,Auklando,Awklanda,Aŭklando,Oklan,Okland,Oklandas,Oklant,Oklend,Oklenda,Tamaki-makau-rau,Tāmaki-makau-rau,akalainda,akalyanda,akland,aklant,aklnd,aklynڈ,ao ke lan dou hui qu,awkland,awklnd,okalanda,okalenda,okeullaendeu,oklainda,okurando,xokh lænd,yavkland,ʿokilanidi,Ώκλαντ,Окланд,Окленд,Օկլենդ,אוקלנד,آوکلند,آکلند,آکلینڈ,أوكلاند,ئاۋكلاند,ऑकलंड,ऑक्लैण्ड,অকল্যান্ড,ਆਕਲੈਂਡ,ઓકલેન્ડ,ஆக்லன்ட்,ఆక్లాండ్,ಆಕ್ಲೆಂಡ್‌,ഓക്‌ലൻഡ്,โอคแลนด์,အော့ကလန်မြို့,ოკლენდი,ኦክላንድ,オークランド,奧克蘭都會區,오클랜드	-36.84853	174.76349	P	PPLA	NZ		E7	076			1547200		43	Pacific/Auckland	2026-05-02
+2206371	Levin	Levin	Taitoko	-40.63333	175.275	P	PPL	NZ		F3	042			19789		38	Pacific/Auckland	2024-09-18
+2206890	Masterton	Masterton	Distretto di Masterton,MRO,Masterton,Whakaoriori,ma si te dun,maeseuteoteon,mstrtn,Мастертон,ضلع ماسٹرٹن,مسترتن,მასტერტონი,马斯特顿,매스터턴	-40.95972	175.6575	P	PPL	NZ		G2	048			28900		103	Pacific/Auckland	2026-05-05
+2208329	Papakura	Papakura		-37.0646	174.94212	P	PPL	NZ		E7	076			37720		14	Pacific/Auckland	2026-05-05
+6231568	Takanini	Takanini	Takaanini,Takanini	-37.0393	174.92815	P	PPL	NZ		E7	076			17060		24	Pacific/Auckland	2025-07-14
+6231929	Mangere East	Mangere East		-36.96587	174.82389	P	PPLX	NZ		E7	076			28540		21	Pacific/Auckland	2025-07-19
+6232008	Papatoetoe	Papatoetoe		-36.9682	174.84019	P	PPL	NZ		E7	076			56010		19	Pacific/Auckland	2026-05-06
+6232009	Otahuhu	Otahuhu		-36.9382	174.84019	P	PPL	NZ		E7	076			17780		17	Pacific/Auckland	2025-07-14
+6232064	Manurewa	Manurewa		-37.0182	174.88019	P	PPL	NZ		E7	076			40820		38	Pacific/Auckland	2026-05-05
+6232067	Otara	Otara	Manukau City	-36.9482	174.87019	P	PPL	NZ		E7	076			24420		10	Pacific/Auckland	2025-07-14
+6232192	New Lynn	New Lynn	New Lynn,ニュー・リン	-36.90694	174.68704	P	PPL	NZ		E7	076			23800		21	Pacific/Auckland	2026-05-06
+6232235	Epsom	Epsom		-36.88745	174.77059	P	PPLX	NZ		E7	076			20200		79	Pacific/Auckland	2025-07-19
+6232237	Mount Eden	Mount Eden	Mount Eden,Mt Eden	-36.88158	174.76204	P	PPL	NZ		E7	076			15650		100	Pacific/Auckland	2024-10-26
+6232280	Titirangi	Titirangi		-36.93754	174.65584	P	PPLX	NZ		E7	076			15490		162	Pacific/Auckland	2025-07-23
+6232305	Remuera	Remuera	Remuera,remuera,רמוארה,レムエラ	-36.88041	174.79819	P	PPL	NZ		E7	076			27810		88	Pacific/Auckland	2026-05-06
+6232326	Massey East	Massey East		-36.8282	174.62019	P	PPLX	NZ		E7	076			22210		46	Pacific/Auckland	2025-07-19
+6232329	Te Atatu Peninsula	Te Atatu Peninsula		-36.84103	174.65223	P	PPLX	NZ		E7	076			15200		25	Pacific/Auckland	2025-07-19
+6232330	Te Atatu South	Te Atatu South		-36.86472	174.64768	P	PPLX	NZ		E7	076			17240		44	Pacific/Auckland	2025-07-19
+6232336	Lincoln	Lincoln		-36.8582	174.62019	P	PPLX	NZ		E7	076			17240		11	Pacific/Auckland	2025-07-19
+6232338	Henderson	Henderson		-36.88012	174.61975	P	PPLX	NZ		E7	076			18770		13	Pacific/Auckland	2025-07-24
+6232390	Massey	Massey		-36.8382	174.61019	P	PPLX	NZ		E7	076			22210		41	Pacific/Auckland	2025-07-19
+6240770	Cambridge	Cambridge	Cambridge pa New Zealand,Cambridge på New Zealand,Kejmbridzh,Кеймбридж,کیمبرج، نیوزی لینڈ	-37.87822	175.4402	P	PPL	NZ		G1	017			15192		67	Pacific/Auckland	2011-08-01
+6243926	Blenheim	Blenheim	BHE,Blenem,Blenheim,Blenkhajm,Blenkhejm,Waiharakeke,balenaha'ima,beulleneom,bilenihayiም,blenaha'ima,blenahe'ima,blnhaym,blyn haym,blynhaym,bu lun heng,burenamu,Бленем,Бленхайм,Бленхейм,بلنهایم,بلين هايم,بلينهايم,بلینہائم، نیوزی لینڈ,ब्लेनहाइम,ব্লেনহেইম,ਬਲੇਨਹਾਈਮ,ብሌንሃይም,ブレナム,布伦亨,布倫亨,블레넘	-41.51603	173.9528	P	PPLA	NZ		F4	053			29800		9	Pacific/Auckland	2026-05-04
+6244895	Upper Hutt	Upper Hutt	Aper Chat,Aper-Hatas,Aper-Khat,Aperhuta,Apper Khatt,Apper-Khatt,Goren Khat,Hutt Atas,Te Awa Kairangi ki Uta,Thuong Hutt,Thượng Hutt,Upper Hutt,apara hata,appahatto,appar  hatt,appar hat,appara hata,apr hwtt,eopeoheos,shang ha te,upari hata,upper hat,wu bo heng te,xaph pexr hath,Άπερ Χατ,Апер-Хат,Аппер Хатт,Аппер-Хатт,Горен Хат,אפר האט,اپر حوتت,هوت العليا,अप्पर हट,ऊपरी हट,আপার হাট,અપર હટ,அப்பர் ஹட்,ఉప్పెర్ హాట్,ಅಪ್ಪರ್  ಹಟ್ಟ್,අපර් හට,อัพเปอร์ ฮัท,აპერ-ჰატი,アッパーハット,上哈特,乌伯亨特,烏伯亨特,어퍼헛	-41.13827	175.0502	P	PPL	NZ		G2	045			47400		60	Pacific/Auckland	2026-05-05
+6249340	Hamilton East	Hamilton East		-37.78821	175.2902	P	PPLX	NZ		G1	016			15300		43	Pacific/Auckland	2025-07-19
+1880135	Yio Chu Kang	Yio Chu Kang	Ioⁿ-chhu-kang,Iôⁿ-chhù-káng,Yio Chu Kang,Yio Chu Kang Village,yang cuo gang,杨厝港	1.39111	103.85139	P	PPL	SG		00				28350		14	Asia/Singapore	2024-09-30
+1880137	Yew Tee	Yew Tee	Yew Tee,Yew Tee Village,Youchi,Yow Toe,Yóuchí,you chi,油池	1.39665	103.74738	P	PPL	SG		03				39100		1	Asia/Singapore	2026-05-06
+1880159	Ulu Bedok	Ulu Bedok	Ulu Bedok,Ulu Bedok Village,Улу Бедок	1.33333	103.93333	P	PPL	SG		00				276990		20	Asia/Singapore	2026-09-14
+1880176	Toa Payoh New Town	Toa Payoh New Town	Toa Pajokh Novyj gorod,Toa Payoh,Toa Payoh New Town,da ba yao,Тоа Паёх Новый город,大巴窑	1.33611	103.85	P	PPLX	SG		00				120650		22	Asia/Singapore	2026-09-14
+1880177	Tiong Bahru Estate	Tiong Bahru Estate	Tiong Baharu,Tiong Bahru Estate	1.28333	103.83278	P	PPLX	SG		01				15120		15	Asia/Singapore	2024-04-03
+1880184	Thomson	Thomson	Thomson,Thomson Rise Estate,Thomson Village	1.34917	103.84361	P	PPLX	SG		00				29390		19	Asia/Singapore	2024-04-04
+1880214	Tanglin	Tanglin	City West,Dongling,Dōnglíng,Tang-leng,Tang-lêng,Tanglin,dong ling,tanlin,தங்லின்,东陵	1.31667	103.81667	P	PPLX	SG		00				21810		27	Asia/Singapore	2024-11-13
+1880216	Tampines Estate	Tampines Estate	Tampines,Tampines Estate,Тампинес Естате	1.35806	103.94028	P	PPLX	SG		00				265340		10	Asia/Singapore	2026-09-14
+1880226	Sungai Simpang	Sungai Simpang	Sungai Simpang,Sungei Simpang Village,Xinbang,Xīnbāng,xin bang,新邦	1.43806	103.82667	P	PPL	SG		03				20000		23	Asia/Singapore	2024-04-23
+1880252	Singapore	Singapore	Danmaxi,Dānmǎxī,Garden City,Little Red Dot,SG,SIN,Sin-ka-po,Singapore,Singapore City,Singapour,Singapur,Singapura,Sinkapoure,Syonan-to,Sîn-kâ-po,Temasek,Tumasik,cinkappur,prathes singkhpor,shingaporu,sigapura,sing-gapol,sing-gapoleu,singapura,singkh por,sngapwr,snghafwrt,syngpwr,xin jia po,xing jia po,Σιγκαπούρη,Сингапур,Сінгапур,סינגפור,سنغافورة,سنگاپور,सिंगापुर,सिंगापूर,ਸਿੰਗਾਪੁਰ,சிங்கப்பூர்,ประเทศสิงคโปร์,สิงค์โปร,ປະເທດສງກະໂປ,ປະເທດສິງກະໂປ,စငကာပနငင,စင်ကာပူနိုင်ငံ,សងហបរ,សិង្ហបុរី,シンガポール,新加坡,星架坡,싱가포르,싱가폴	1.28967	103.85007	P	PPLC	SG						5638700		23	Asia/Singapore	2025-07-23
+1880268	Serangoon Garden	Serangoon Garden	Taman Serangoon,hong sha li,shi long gang hua yuan,实龙岗花园,红砂厘	1.36389	103.8575	P	PPLX	SG		00				36080		32	Asia/Singapore	2024-10-24
+1880271	Serangoon	Serangoon	Serangoon,Serangoon Village,Serangun,Серангун	1.36278	103.8975	P	PPLX	SG		00				116900		8	Asia/Singapore	2026-09-14
+1880283	Sembawang Estate	Sembawang Estate	Sanbawang,Sembavang Estate,Sembawang,Sembawang Estate,Sembawang Village,Tambuwang,san ba wang,Сембаванг Естате,三巴旺	1.45083	103.82861	P	PPL	SG		00				110090		18	Asia/Singapore	2026-09-14
+1880348	Punggol	Punggol	Bang'e,Bǎng'é,Ponggol,Punggol,Punggol Village,bang e,ponkol,pwngl,Пунггол,پونگل,பொங்கோல்,榜鹅	1.41444	103.90694	P	PPL	SG		02				204150		30	Asia/Singapore	2026-09-14
+1880398	Paya Lebar	Paya Lebar	Paya Lebar	1.35389	103.89056	P	PPLX	SG		00				16920		17	Asia/Singapore	2024-04-03
+1880463	Matilda Estate	Matilda Estate		1.39944	103.90278	P	PPL	SG		00				52200		14	Asia/Singapore	2024-04-03
+1880469	Marsiling	Marsiling	Marsiling,ma xi ling,马西岭	1.43254	103.77407	P	PPL	SG		03				22000		1	Asia/Singapore	2024-10-22
+1880486	Loyang	Loyang	Lokvang,Lokyang,Lokyang Village	1.37861	103.97167	P	PPLX	SG		00				15340		1	Asia/Singapore	2024-04-19
+1880517	Keat Hong Village	Keat Hong Village	Keat Hong,Keat Hong Village,ji feng,吉丰	1.37778	103.74417	P	PPL	SG		00				39370		19	Asia/Singapore	2024-10-22
+1880574	Kampong Pasir Ris	Kampong Pasir Ris	Baisha,Baxili,Báishā,Bāxīlì,Kampong Pasir Ris,Pacir ris,Pasir Ris,Pācir ris,ba xi li,bai sha,pacir ris,Кампонг Пасир Рис,பாசிர் ரிஸ்,巴西立,白沙	1.37833	103.93194	P	PPL	SG		00				144260		5	Asia/Singapore	2026-09-14
+1880586	Kampong Loyang	Kampong Loyang	Kampong Loya,Kampong Loyang,Loyang,luo yang,洛阳,洛陽	1.37778	103.95944	P	PPL	SG		00				15340		15	Asia/Singapore	2024-04-16
+1880594	Kembangan	Kembangan	Kembangan,Кембанган	1.32228	103.91135	P	PPLX	SG		00				130252		13	Asia/Singapore	2026-09-14
+1880628	Kallang	Kallang	Ga-laahng,Gā-láahng,Jialeng,Jiālěng,Ka-leng,Ka-léng,Kalang,Kallang,jia leng,Калланг,加冷	1.33333	103.86667	P	PPLX	SG		00				101290		18	Asia/Singapore	2026-09-14
+1880650	Hong Kah	Hong Kah	Hong Kah,Hong Kah Village	1.35944	103.72278	P	PPLX	SG		00				26150		3	Asia/Singapore	2024-04-03
+1880668	Geylang	Geylang	Gejlang,Geylang,Geylang Serai,Geylang Serai Village,geiran,gylang,ya long,Гейланг,گیلانگ,ゲイラン,芽笼	1.31953	103.88689	P	PPLX	SG		00				110201		8	Asia/Singapore	2026-09-14
+1880744	Bukit Timah	Bukit Timah	Bukit Timah,Bukit Timah Estate,Bukit Timah Village,wu ji zhi ma,武吉知马	1.328	103.791	P	PPL	SG		00				85900		1	Asia/Singapore	2026-05-06
+1880750	Bukit Merah Estate	Bukit Merah Estate	Bukit Merah Estate,Bukit Merakh Estate,Букит Мерах Естате	1.28417	103.82306	P	PPLX	SG		00				151250		21	Asia/Singapore	2026-09-14
+1880756	Brickworks Estate	Brickworks Estate		1.28722	103.80833	P	PPLX	SG		00				19820		26	Asia/Singapore	2024-04-03
+1880761	Boon Lay	Boon Lay	Boon Lay,Bun Le,Bûn Lé,pun le,wen li/wen li,பூன் லே,文礼/文禮	1.311	103.694	P	PPL	SG		00				29510		1	Asia/Singapore	2026-05-06
+1881919	Bishan New Town	Bishan New Town	Bishan,Bishan New Town	1.3504	103.84875	P	PPLX	SG		00				87320		16	Asia/Singapore	2024-04-03
+1881921	Bukit Batok New Town	Bukit Batok New Town	Bu-kit Ba-tok,Bukit Batok,Bukit Batok New Town,Bukit Batok Novyj gorod,wu ji ba du,wujibadu,Букит Баток Новый город,武吉巴督	1.35903	103.76368	P	PPLX	SG		00				158030		3	Asia/Singapore	2026-09-14
+1881948	Hougang New Town	Hougang New Town	Hougang,Hougang New Town,Khougang Novyj gorod,Хоуганг Новый город	1.35667	103.89083	P	PPLX	SG		00				227560		17	Asia/Singapore	2026-09-14
+1881952	Jurong East	Jurong East	Jurong East,Jurong East New Town,yu lang dong,裕廊东	1.32888	103.73995	P	PPL	SG		04				72960		1	Asia/Singapore	2026-05-06
+1881953	Jurong Town	Jurong Town	Bandar Baharu Jurong,Dzhurong,Jurong,Jurong New Town,Jurong Town,Jurong Village,Yulang,Yùláng,juron,yu lang,Джуронг,ஜூரோங்,裕廊	1.33417	103.72278	P	PPL	SG		05				262730		20	Asia/Singapore	2026-09-14
+1881955	Jurong West	Jurong West	Dzhurong Vest,Jurong West,Jurong West New Town,yu lang xi,Джуронг Вест,裕廊西	1.35028	103.72278	P	PPL	SG		00				253840		27	Asia/Singapore	2026-09-14
+1881957	Kaki Bukit Estate	Kaki Bukit Estate	Kaki Bukit,Kaki Bukit Estate	1.3375	103.90917	P	PPLX	SG		00				37150		29	Asia/Singapore	2024-04-20
+1882033	MacPherson	MacPherson	MacPherson Estate,Maiboshen,Màibōshēn,mai bo shen,makpercon,மக்பெர்சொன்,麦波申	1.32713	103.88413	P	PPL	SG		01				26850		14	Asia/Singapore	2026-05-06
+1882044	Outram Park	Outram Park		1.2825	103.83806	P	PPLX	SG		00				18340		19	Asia/Singapore	2024-04-03
+1882101	Serangoon New Town	Serangoon New Town	Serangoon,Serangoon New Town,Serangun Novyj gorod,Shilonggang,Серангун Новый город	1.35083	103.87083	P	PPLX	SG		00				116900		21	Asia/Singapore	2026-09-14
+1882103	Simei New Town	Simei New Town	Simei,Simei Estate,Simei New Town	1.34111	103.95611	P	PPLX	SG		00				39450		15	Asia/Singapore	2024-04-03
+1882115	Tampines New Town	Tampines New Town	Tampines,Tampines New Town,Tampines Novyj gorod,dan bin ni,Тампинес Новый город,淡滨尼	1.34917	103.94972	P	PPLX	SG		00				259900		22	Asia/Singapore	2026-09-14
+1882155	Yishun New Town	Yishun New Town	Dzhishun Novyj gorod,Nee Soon,Yishun,Yishun New Town,yi shun,yicun putiya nakaram,Джишун Новый город,யீசூன் புதிய நகரம்,义顺,義順	1.43333	103.83111	P	PPL	SG		03				228730		22	Asia/Singapore	2026-09-14
+1882316	Woodlands	Woodlands	Vudlands,Woodlands,Woodlands New Town,WuLan,wu lan,Вудландс,兀兰	1.43801	103.78877	P	PPL	SG		03				254440		27	Asia/Singapore	2026-09-14
+1882402	Kangkar	Kangkar		1.37611	103.90167	P	PPLH	SG		00				32290		9	Asia/Singapore	2024-10-22
+1882778	Marine Parade	Marine Parade	MP,Ma-lim Pah-liat,Malin Bailie,Marine Parade,Marine Parade Estate,Má-lîm Pah-lia̍t,Mǎlín Bǎiliè,ma lin bai lie,marin paret,maryn pryd  sngapwr,مارین پرید، سنگاپور,மரின் பரேட்,馬林百列,马林百列	1.30306	103.90778	P	PPL	SG		03				47180		16	Asia/Singapore	2026-05-06
+1884365	Ang Mo Kio New Town	Ang Mo Kio New Town	AMK,Ang Mo Kio,Ang Mo Kio New Town,Ang Mo Kio Novyj gorod,hong mao qiao,Анг Мо Кио Новый город,宏茂桥,宏茂橋	1.38028	103.83972	P	PPL	SG		02				159340		27	Asia/Singapore	2026-09-14
+1884367	Bukit Panjang New Town	Bukit Panjang New Town	BP,Bt Panjang,Bukit Panjang,Bukit Panjang New Town,Bukit Panjang Novyj gorod,Wujibanrang,Wǔjíbānràng,pukkittu pancan,wu ji ban rang,Букит Панянг Новый город,புக்கித்து பஞ்சாங்,武吉班让	1.37972	103.76472	P	PPL	SG		05				138050		36	Asia/Singapore	2026-09-14
+1884382	Bedok New Town	Bedok New Town	Bedok,Bedok New Town,Bedok Novyj gorod,Bedok Village,Pitok,Piṭōk,pitok,wu luo,Бедок Новый город,பிடோக்,勿洛	1.32639	103.94167	P	PPL	SG		04				276990		9	Asia/Singapore	2026-09-14
+1884384	Clementi Housing Estate	Clementi Housing Estate	Clementi,Clementi Housing Estate,Clementi New Town,Sit Estate	1.31583	103.76472	P	PPLX	SG		00				92420		20	Asia/Singapore	2024-04-03
+1884385	Pasir Ris New Town	Pasir Ris New Town	Pasir Ris,Pasir Ris New Town,Pasir Ris Village	1.37222	103.94778	P	PPLX	SG		04				54420		26	Asia/Singapore	2024-04-03
+1884386	Queenstown Estate	Queenstown Estate	Kueenstovn Estate,Queenstown,Queenstown Estate,Queenstown New Town,nu huang zhen,Куеенстовн Естате,女皇镇	1.29417	103.8025	P	PPL	SG		00				101480		22	Asia/Singapore	2026-09-14
+1884403	Telok Blangah	Telok Blangah	Telok Blanga,Telok Blangah Estate,Telok Blangah New Town,Teluk Blangah,teluk pilanka,zhi luo bu lan ya,தெலுக் பிளாங்கா,直落布兰雅	1.27472	103.81167	P	PPLX	SG		00				19320		35	Asia/Singapore	2024-10-24
+1884737	Choa Chu Kang New Town	Choa Chu Kang New Town	CCK,Cai Cuo Gang,Chhoa Chhu Kang,Chhòa Chhù Káng,Choa Chu Kang,Choa Chu Kang New Town,Choa Chu Kang Novyj gorod,Chua Chu Kang,Cài Cuò Gǎng,cai cuo gang,cuva cu kan,Чоа Чу Канг Новый город,சுவா சூ காங்,蔡厝港	1.3825	103.74972	P	PPL	SG		03				187550		28	Asia/Singapore	2026-09-14
+7281987	Novena	Novena	novina,nuo wei na,நொவீணா,诺维娜	1.31697	103.8438	P	PPL	SG		02				53160		20	Asia/Singapore	2026-05-06
+7289731	Eunos	Eunos	Geylang East,Geylang Timur,kelan kilakku,ya long dong,கேலாங் கிழக்கு,芽笼东,芽籠東	1.32252	103.89822	P	PPL	SG						32820		6	Asia/Singapore	2026-05-06
+7289760	Sengkang New Town	Sengkang New Town	Sengkang,Sengkang New Town,Sengkang Novyj gorod,Sheng Gang,Shèng Gǎng,cenkan,sheng gang,Сенгканг Новый город,செங்காங்,盛港	1.39167	103.89444	P	PPL	SG		02				267600		21	Asia/Singapore	2026-09-14
+13100482	Fajar	Fajar	Dawn,Fajia,fa jia,法嘉	1.38436	103.77059	P	PPLX	SG						26420		2	Asia/Singapore	2024-10-22
+13100483	Saujana	Saujana	sang jia na,桑加那	1.38254	103.7679	P	PPLX	SG						25000		2	Asia/Singapore	2024-10-22
+13100484	Bangkit	Bangkit	Rise,Wanji,wan ji,万吉	1.37982	103.77251	P	PPLX	SG						21010		2	Asia/Singapore	2024-10-22
+13118122	Margaret Drive	Margaret Drive	ma ge lie tong dao,玛格烈通道	1.29682	103.80839	P	PPLX	SG						24160		1	Asia/Singapore	2024-10-22
+13118135	Jelebu	Jelebu		1.37953	103.76286	P	PPLX	SG						29960		2	Asia/Singapore	2024-10-22
+13118136	Senja	Senja	xin jia,信佳	1.38516	103.76073	P	PPLX	SG						23830		2	Asia/Singapore	2024-10-22
+13118138	Anak Bukit	Anak Bukit	Small Hill,an na wu ji,安娜武吉	1.34067	103.77301	P	PPL	SG						22960		1	Asia/Singapore	2024-10-22
+13118139	Peng Siang	Peng Siang		1.37995	103.74066	P	PPLX	SG						33860		1	Asia/Singapore	2024-10-22
+13118140	Teck Whye	Teck Whye		1.3803	103.75197	P	PPL	SG						24560		1	Asia/Singapore	2024-10-22

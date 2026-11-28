@@ -1,0 +1,27 @@
+{
+  // Copy to your data folder as wrangler.jsonc (refresh.sh deploys with --config <data folder>/wrangler.jsonc)
+  // and replace every <...> placeholder. Paths are relative to wherever this file lives.
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "<worker-name>",
+  "account_id": "<cloudflare-account-id>",
+  "main": "<path-to-repo>/worker/src/index.js",
+  "compatibility_date": "2026-09-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "<trips.example.com>/*", "zone_name": "<example.com>" }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  // Access values are public identifiers; the token signature is the proof. Empty AUD = nothing opens.
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "https://<your-team>.cloudflareaccess.com",
+    "ACCESS_AUD": "<access-application-audience-tag>",
+    "ALLOWED_EMAIL": "<you@example.com>"
+  }
+}

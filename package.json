@@ -1,0 +1,15 @@
+{
+  "name": "timeline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A private, read-only travel archive built from Google Timeline exports: nights away, trips, flights and a searchable journal, served as static files behind Cloudflare Access.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "demo": "bash demo/run-demo.sh",
+    "test": "node --test test/*.test.mjs",
+    "refresh": "bash pipeline/refresh.sh"
+  }
+}

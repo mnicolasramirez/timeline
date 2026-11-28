@@ -1,0 +1,89 @@
+'use strict';
+/* Flight journey statistics: flights, airports, routes, distances and times, in the style of airline apps' yearly summaries.
+   Pure functions over data/flights.json rows:
+   f = [start, end, km, fromMetro, toMetro, fromCC, toCC, auto, flightNo, [lat,lon,lat,lon], fromCode, toCode]
+   A connection (arrival followed by a departure from the same airport within 8 hours) is not a visit. */
+(function (root) {
+  var MI = 1.609344, EARTH_MI = 24901, CONN_MS = 8 * 3600e3, LONG_HAUL_H = 6;
+  var WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // GPS start/end sometimes swallow a layover or miss the taxi; when the GPS time is far from a typical
+  // block time for the distance (0.6 h + 800 km/h), the typical time is used instead.
+  function estHours(f) { return 0.6 + f[2] / 800; }
+  function gpsHours(f) { return Math.max(0, (Date.parse(f[1]) - Date.parse(f[0])) / 3600e3); }
+  function hours(f) { var g = gpsHours(f), e = estHours(f); return g > e * 1.35 + 0.5 || g < e * 0.6 ? e : g; }
+  function estimated(f) { return hours(f) !== gpsHours(f); }
+  function inc(o, k, n) { o[k] = (o[k] || 0) + (n || 1); }
+  function sorted(o) { return Object.keys(o).map(function (k) { return [k, o[k]]; }).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); }); }
+
+  // from/to: YYYY-MM-DD bounds (inclusive). airports: code -> [city, cc, lat, lon]. countryNames: cc -> name.
+  function compute(all, from, to, airports, countryNames) {
+    var fl = all.filter(function (f) { var d = f[0].slice(0, 10); return d >= from && d <= to; });
+    var s = { flights: fl.length, hours: 0, km: 0, types: { domestic: 0, international: 0, longhaul: 0 }, airports: {}, cities: {}, routes: {}, countries: {}, byYear: {}, byMonth: {}, byWeekday: {}, longest: null, shortest: null, longestKm: null, shortestKm: null, connections: 0 };
+    fl.forEach(function (f, i) {
+      var h = hours(f), nx = fl[i + 1];
+      s.hours += h; s.km += f[2];
+      if (h >= LONG_HAUL_H) s.types.longhaul++; else if (f[5] && f[6] && f[5] === f[6]) s.types.domestic++; else s.types.international++;
+      var a = f[10] || '', b = f[11] || '';
+      if (a && b) inc(s.routes, a + ' – ' + b);
+      var conn = nx && b && nx[10] === b && Date.parse(nx[0]) - Date.parse(f[1]) < CONN_MS;
+      if (conn) s.connections++;
+      else if (b) { inc(s.airports, b); var ap = airports[b]; inc(s.cities, ap ? ap[0] + ', ' + ap[1] : f[4]); }
+      var touched = {}; if (f[5]) touched[f[5]] = 1; if (f[6]) touched[f[6]] = 1;
+      Object.keys(touched).forEach(function (c) { inc(s.countries, (countryNames && countryNames[c]) || c); });
+      inc(s.byYear, f[0].slice(0, 4)); inc(s.byMonth, f[0].slice(0, 7));
+      inc(s.byWeekday, WD[(new Date(f[0].slice(0, 10) + 'T12:00:00Z').getUTCDay() + 6) % 7]);
+      // records: only flights between two different known airports, at least 100 km apart
+      if (a && b && a !== b && f[2] >= 100) {
+        if (!s.longest || h > hours(s.longest)) s.longest = f;
+        if (!s.shortest || h < hours(s.shortest)) s.shortest = f;
+        if (!s.longestKm || f[2] > s.longestKm[2]) s.longestKm = f;
+        if (!s.shortestKm || f[2] < s.shortestKm[2]) s.shortestKm = f;
+      }
+    });
+    s.miles = s.km / MI;
+    s.earths = s.miles / EARTH_MI;
+    s.avgMiles = fl.length ? s.miles / fl.length : 0;
+    s.avgHours = fl.length ? s.hours / fl.length : 0;
+    s.airportList = sorted(s.airports); s.cityList = sorted(s.cities); s.routeList = sorted(s.routes); s.countryList = sorted(s.countries);
+    return s;
+  }
+  function hm(h) { var m = Math.round(h * 60); return Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm'; }
+  function monthLabel(k) { return MON[+k.slice(5, 7) - 1] + ' ’' + k.slice(2, 4); }
+
+  // Dotted world map as an SVG string. dots = {step, cells:[[row,col]]}; marks = [[lat, lon, weight]].
+  function worldSvg(dots, marks, opts) {
+    opts = opts || {};
+    var st = dots.step, top = 82, bottom = -58, w = 360 / st, h = (top - bottom) / st;
+    var out = [];
+    dots.cells.forEach(function (c) {
+      var row = c[0], lat = row * st - 90 + st / 2; if (lat > top || lat < bottom) return;
+      out.push('<circle cx="' + (c[1] + .5) + '" cy="' + ((top - lat) / st) + '" r=".32"/>');
+    });
+    var mk = (marks || []).map(function (m) {
+      var x = (m[1] + 180) / st, y = (top - m[0]) / st, r = .38 + Math.min(.62, Math.sqrt(m[2] || 1) * .1);
+      return '<circle class="ws-hit" cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + r.toFixed(2) + '"/>';
+    }).join('');
+    // Crop to the longitudes the caller passes (the span of the airports), else the whole world.
+    var vb = opts.crop ? [((opts.crop[0] + 180) / st), (top - 66) / st, (opts.crop[1] - opts.crop[0]) / st, (66 + 58) / st] : [0, 0, w, h];
+    return '<svg class="worldsvg" viewBox="' + vb.join(' ') + '" role="img" aria-label="' + esc(opts.label || 'Map of visited airports') + '"><g class="ws-land">' + out.join('') + '</g><g>' + mk + '</g></svg>';
+  }
+  // Rounded horizontal bars: rows = [[label, value]], fmt(value) optional.
+  function barsHtml(rows, opts) {
+    opts = opts || {};
+    var max = rows.reduce(function (m, r) { return Math.max(m, r[1]); }, 1);
+    return '<ol class="fbars' + (opts.compact ? ' compact' : '') + '">' + rows.map(function (r) {
+      return '<li><span class="fb-l">' + (opts.html ? r[0] : esc(r[0])) + '</span><span class="fb-t"><i style="width:' + Math.max(3, r[1] / max * 100).toFixed(1) + '%"></i></span><span class="fb-v">' + (opts.fmt ? opts.fmt(r[1]) : r[1]) + '</span></li>';
+    }).join('') + '</ol>';
+  }
+  // Vertical rounded bars (Year / Month / Day): rows = [[label, value]].
+  function columnsHtml(rows) {
+    var max = rows.reduce(function (m, r) { return Math.max(m, r[1]); }, 1);
+    var nice = max <= 5 ? 5 : max <= 10 ? 10 : max <= 20 ? 20 : max <= 50 ? 50 : Math.ceil(max / 50) * 50;
+    return '<div class="fcols" style="--n:' + rows.length + '"><span class="fc-axis"><b>' + nice + '</b><b>' + (nice / 2) + '</b><b>0</b></span>' + rows.map(function (r) {
+      return '<span class="fc"><i style="height:' + (r[1] / nice * 100).toFixed(1) + '%" title="' + esc(r[0]) + ': ' + r[1] + '"></i><em>' + esc(r[0]) + '</em></span>';
+    }).join('') + '</div>';
+  }
+  root.FlightStats = { esc: esc, compute: compute, hours: hours, estimated: estimated, hm: hm, worldSvg: worldSvg, barsHtml: barsHtml, columnsHtml: columnsHtml, monthLabel: monthLabel, WD: WD, MI: MI, EARTH_MI: EARTH_MI, LONG_HAUL_H: LONG_HAUL_H };
+})(typeof window !== 'undefined' ? window : globalThis);

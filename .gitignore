@@ -1,0 +1,26 @@
+# This repository holds code only. Location data never belongs here: exports, work folders, built sites
+# and your own config live in your data folder (TRIPS_HOME), outside the repository.
+# Deny-by-default: everything is ignored except the paths listed below.
+/*
+!/.github/
+!/.gitignore
+!/LICENSE
+!/README.md
+!/ROADMAP.md
+!/SECURITY.md
+!/CHANGELOG.md
+!/package.json
+!/trips.example.json
+!/pipeline/
+!/site/
+!/worker/
+!/demo/
+!/test/
+!/docs/
+# Inside the allowed folders, still never commit these:
+site/public/
+worker/.wrangler/
+worker/wrangler.jsonc
+__pycache__/
+*.pyc
+.DS_Store
