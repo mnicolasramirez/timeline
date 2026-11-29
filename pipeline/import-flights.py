@@ -39,7 +39,7 @@ def km(a, b):
 
 
 def norm_no(s):
-    """'AV 061' -> 'AV 61'; '' stays ''."""
+    """'EX 061' -> 'EX 61'; '' stays ''."""
     m = re.match(r'^\s*([A-Z0-9]{2})\s*0*(\d{1,4})\s*$', (s or '').upper())
     return '%s %s' % (m.group(1), m.group(2)) if m else (s or '').strip().upper()
 

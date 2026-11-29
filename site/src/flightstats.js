@@ -27,7 +27,7 @@
   function scheduled(f) { return !!info(f).b; }
   function label(f) { return f[8] || info(f).air || ''; }
   function timeOf(f) { return info(f).nt ? '' : f[0].slice(11, 16); }
-  // "scheduled 07:43, departed 10:53" when GPS left an hour or more after the schedule.
+  // "scheduled 08:30, departed 10:30" when GPS left an hour or more after the schedule.
   function delayText(f) { var x = info(f); return x.dl && x.sd ? 'scheduled ' + x.sd + ', departed ' + f[0].slice(11, 16) : ''; }
   function gpsText(f) { var x = info(f); return x.doc ? 'no GPS' : 'GPS ' + hm(gpsHours(f)) + (x.gl ? ', with time on the ground' : ''); }
   // One line: the main time, then GPS as secondary.
