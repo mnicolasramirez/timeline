@@ -397,37 +397,25 @@
     }).catch(function (e) { fail($('[data-list]'), e); });
   }
 
-  // ---------- days in each country (calendar year, with the 183-day line) ----------
-  // From data/days.json (pipeline/count-days.py). Independent of the period chips: residency counts by calendar year.
-  var cdYear = null;
-  function countryDays(meta, places, nights, days) {
-    var box = $('[data-cdays]'); if (!box || !days.days.length) return;
-    box.hidden = false;
-    var years = {}; days.days.forEach(function (r) { years[r[0].slice(0, 4)] = 1; });
-    var ys = Object.keys(years).sort().reverse(); if (!cdYear || !years[cdYear]) cdYear = ys[0];
-    var chips = $('[data-cyears]');
-    chips.innerHTML = ys.map(function (y) { return '<button type="button" data-y="' + y + '" aria-pressed="' + (y === cdYear) + '">' + y + '</button>'; }).join('');
-    chips.onclick = function (e) { var b = e.target.closest('[data-y]'); if (!b) return; cdYear = b.getAttribute('data-y'); countryDays(meta, places, nights, days); };
-    var acc = {}, bridged = 0, present = 0, last = '';
-    days.days.forEach(function (r) {
-      if (r[0].slice(0, 4) !== cdYear) return;
-      present++; if (r[0] > last) last = r[0];
-      r[1].split(',').forEach(function (c) { var a = acc[c] || (acc[c] = { d: 0, b: 0, n: 0 }); a.d++; });
-      if (r[2]) { bridged++; r[2].split(',').forEach(function (c) { acc[c].b++; }); }
-      if (r[3] && acc[r[3]]) acc[r[3]].n++;
-    });
-    var end = cdYear === (meta.dataThrough || '').slice(0, 4) ? meta.dataThrough : cdYear + '-12-31';
-    var total = Math.round((Date.parse(end) - Date.parse(cdYear + '-01-01')) / 864e5) + 1, LINE = 183;
-    var rows = Object.keys(acc).sort(function (x, y) { return acc[y].d - acc[x].d; });
-    var max = Math.max(LINE, total);
-    $('[data-cdlist]').innerHTML = '<table class="data cdtable"><thead><tr><th>Country</th><th class="cdbarh">Days <small>· line at ' + LINE + '</small></th><th>Days</th><th>Nights</th></tr></thead><tbody>' + rows.map(function (c) {
-      var a = acc[c], over = a.d >= LINE;
-      return '<tr' + (over ? ' class="over"' : '') + '><td>' + esc(days.countries[c] || c) + (over ? ' <span class="tag">' + LINE + '+</span>' : '') + '</td><td class="cdbar"><span class="bar" style="width:' + (a.d / max * 100).toFixed(1) + '%"></span><span class="line" style="left:' + (LINE / max * 100).toFixed(1) + '%"></span></td><td>' + a.d + (a.b ? ' <small title="filled in across a silence in the data">incl. ' + a.b + ' bridged</small>' : '') + '</td><td>' + a.n + '</td></tr>';
-    }).join('') + '</tbody></table>';
-    var missing = total - present;
-    $('[data-cdnote]').textContent = cdYear + ': ' + total + ' days' + (end !== cdYear + '-12-31' ? ' so far (data through ' + end + ')' : '') + ', ' + (missing > 0 ? missing + ' with no data. ' : 'all with data. ') +
-      'Travel days count for each country. Positions faster than ' + days.rule.flyoverKmh + ' km/h (in flight) do not count, and silences of up to ' + days.rule.bridgeDays + ' days between two records in the same country are filled in' + (bridged ? ' (' + bridged + ' this year)' : '') + '. Nights are where you were at 3 a.m. A guide, not tax advice: residency rules differ by country.';
+  // ---------- chart tooltips: any element with data-tip (first line bold, lines split by \n) ----------
+  // Hover with a mouse, tap on touch, Tab to focus with the keyboard; Escape, scrolling or a tap elsewhere hides it.
+  var tipEl = null, tipFor = null;
+  function tipShow(el) {
+    if (!tipEl) { tipEl = document.createElement('div'); tipEl.className = 'ctip'; tipEl.id = 'ctip'; tipEl.setAttribute('role', 'tooltip'); document.body.appendChild(tipEl); }
+    tipEl.innerHTML = el.getAttribute('data-tip').split('\n').map(function (l, i) { return i ? '<span>' + esc(l) + '</span>' : '<b>' + esc(l) + '</b>'; }).join('');
+    tipEl.hidden = false; tipFor = el; el.setAttribute('aria-describedby', 'ctip'); el.classList.add('tipping');
+    var r = el.getBoundingClientRect(), w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+    var x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8), y = r.top - h - 8;
+    if (y < 8) y = r.bottom + 8;
+    tipEl.style.left = (x + window.scrollX) + 'px'; tipEl.style.top = (y + window.scrollY) + 'px';
   }
+  function tipHide() { if (tipEl) tipEl.hidden = true; if (tipFor) { tipFor.removeAttribute('aria-describedby'); tipFor.classList.remove('tipping'); } tipFor = null; }
+  document.addEventListener('mouseover', function (e) { var el = e.target.closest && e.target.closest('[data-tip]'); if (el) { if (el !== tipFor) tipShow(el); } else if (tipFor) tipHide(); });
+  document.addEventListener('focusin', function (e) { var el = e.target.closest && e.target.closest('[data-tip]'); if (el) tipShow(el); });
+  document.addEventListener('focusout', function () { tipHide(); });
+  document.addEventListener('click', function (e) { var el = e.target.closest && e.target.closest('[data-tip]'); if (el) tipShow(el); else tipHide(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tipHide(); });
+  window.addEventListener('scroll', function () { if (tipFor) tipHide(); }, { passive: true });
 
   // ---------- statistics page ----------
   function statsPage() {
@@ -457,7 +445,6 @@
         var foot = $('[data-covfoot]'); if (!foot) { foot = document.createElement('p'); foot.className = 'hint'; foot.setAttribute('data-covfoot', ''); $('[data-note]').after(foot); }
         foot.textContent = 'Data coverage: ' + cov;
         var head, rows;
-        if (days) countryDays(meta, places, nights, days);
         if (g === 'year' || g === 'quarter' || g === 'month') {
           var keyOf = function (day) { return g === 'year' ? day.slice(0, 4) : g === 'month' ? day.slice(0, 7) : day.slice(0, 4) + ' Q' + (Math.floor((+day.slice(5, 7) - 1) / 3) + 1); };
           var label = function (k) { return g === 'month' ? MON[+k.slice(5, 7) - 1] + ' ' + k.slice(0, 4) : k; };
@@ -498,7 +485,7 @@
         $('[data-note]').textContent = 'Period ' + rangeTxt(b[0], b[1]) + '. ' + homesNote(meta);
       }
       // ---- My flight journey: a dashboard of flights over the same period
-      var FS = window.FlightStats, fj = $('[data-fj]'), fst = { chart: 'year', len: 'time', open: {} }, dots = null, airports = {}, cn = Object.assign({}, meta.countryNames || {});
+      var FS = window.FlightStats, fj = $('[data-fj]'), fst = { chart: 'year', len: 'time', cty: 'days', open: {} }, dots = null, airports = {}, cn = Object.assign({}, meta.countryNames || {});
       places.forEach(function (p) { cn[p[3]] = p[4]; });
       Promise.all([load('airports.json'), fetch(ROOT + 'assets/worlddots.json').then(function (r) { return r.json(); })]).then(function (x) { airports = x[0]; dots = x[1]; renderFlights(period.bounds()); }).catch(function (e) { fail(fj, e); });
       function renderFlights(b) {
@@ -507,39 +494,66 @@
         if (!s.flights) { fj.innerHTML = '<p class="hint">No flights recorded in this period.</p>'; return; }
         var card = function (cls, label, body) { return '<section class="ucard ' + cls + '"><h2>' + label + '</h2>' + body + '</section>'; };
         var seg = function (k, opts) { return '<span class="seg">' + opts.map(function (o) { return '<button type="button" data-' + k + '="' + o[0] + '" aria-pressed="' + (fst[k] === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</span>'; };
-        var list = function (cls, label, total, unit, rows, key, note, fmtv) {
+        var list = function (cls, label, total, unit, rows, key, note, fmtv, extra) {
           var open = fst.open[key], shown = open ? rows : rows.slice(0, 5);
-          return card(cls, label, '<div class="ubig">' + total + '<small>' + unit + '</small></div><p class="unote">' + (note || '') + '</p>' + FS.barsHtml(shown, { compact: key === 'cities' || key === 'countries', fmt: fmtv }) + (rows.length > 5 ? '<button type="button" class="viewall" data-all="' + key + '">' + (open ? 'Show less' : 'View all ' + rows.length + ' ›') + '</button>' : ''));
+          return card(cls, label, '<div class="ubig">' + total + '<small>' + unit + '</small></div><p class="unote">' + (note || '') + '</p>' + FS.barsHtml(shown, Object.assign({ compact: key === 'cities' || key === 'countries', fmt: fmtv }, extra || {})) + (rows.length > 5 ? '<button type="button" class="viewall" data-all="' + key + '">' + (open ? 'Show less' : 'View all ' + rows.length + ' ›') + '</button>' : '') + (extra && extra.foot || ''));
         };
+        var share = function (n, of) { return of ? Math.round(n / of * 100) + '%' : '0%'; };
+        var hrs = function (h) { return FS.hm(h) + ' gate to gate'; };
+        var dst = function (k) { return mi(k) + ' mi · ' + n0(k) + ' km'; };
+        // Per-route detail for the tooltips, over the same flights as the dashboard.
+        var rt = {};
+        flights.forEach(function (f) { var d = f[0].slice(0, 10); if (d < b[0] || d > b[1] || !f[10] || !f[11]) return; var k = f[10] + ' – ' + f[11], a = rt[k] || (rt[k] = { h: 0, km: 0, typ: 0 }); a.h += FS.hours(f); a.km += f[2]; a.typ += FS.typical(f); });
+        var apName = function (c) { var a = airports[c]; return a ? a[0] + (cn[a[1]] ? ', ' + cn[a[1]] : '') : ''; };
+        var arrivals = s.airportList.reduce(function (t, r) { return t + r[1]; }, 0), cityVisits = s.cityList.reduce(function (t, r) { return t + r[1]; }, 0);
         var fcard = function (label, f) {
           if (!f) return '';
           var A = airports[f[10]] || [f[3]], B = airports[f[11]] || [f[4]];
-          return '<div class="fcard"><div class="fh"><strong>' + label + '</strong><span>' + esc(f[8] || 'Flight') + ' · ' + fmt(f[0]) + '</span></div><div class="fr"><div><div class="code">' + esc(f[10] || '—') + '</div><div class="city">' + esc(A[0]) + '</div></div><div class="mid">— ' + FS.hm(FS.hours(f)) + (FS.estimated(f) ? '*' : '') + ' —<small>' + mi(f[2]) + ' mi · ' + n0(f[2]) + ' km</small></div><div><div class="code">' + esc(f[11] || '—') + '</div><div class="city">' + esc(B[0]) + '</div></div></div></div>';
+          return '<div class="fcard"><div class="fh"><strong>' + label + '</strong><span>' + esc(f[8] || 'Flight') + ' · ' + fmt(f[0]) + '</span></div><div class="fr"><div><div class="code">' + esc(f[10] || '—') + '</div><div class="city">' + esc(A[0]) + '</div></div><div class="mid">— ' + FS.hm(FS.hours(f)) + (FS.estimated(f) ? '*' : '') + ' —<small>' + (FS.estimated(f) ? 'typical for the distance' : 'gate to gate · typical ' + FS.hm(FS.typical(f))) + '</small><small>' + mi(f[2]) + ' mi · ' + n0(f[2]) + ' km</small></div><div><div class="code">' + esc(f[11] || '—') + '</div><div class="city">' + esc(B[0]) + '</div></div></div></div>';
         };
-        var marks = s.airportList.map(function (r) { var a = airports[r[0]]; return a ? [a[2], a[3], r[1]] : null; }).filter(Boolean);
+        var marks = s.airportList.map(function (r) { var a = airports[r[0]]; return a ? [a[2], a[3], r[1], r[0] + ' · ' + apName(r[0]) + '\n' + r[1] + (r[1] === 1 ? ' arrival' : ' arrivals') + ' (connections not counted)'] : null; }).filter(Boolean);
         var crop = cropFor(marks);
-        var chartRows = fst.chart === 'year' ? Object.keys(s.byYear).sort().map(function (k) { return ['’' + k.slice(2), s.byYear[k]]; })
-          : fst.chart === 'month' ? MON.map(function (m, i) { var n = 0; Object.keys(s.byMonth).forEach(function (k) { if (+k.slice(5, 7) === i + 1) n += s.byMonth[k]; }); return [m.slice(0, 1), n]; })
-          : FS.WD.map(function (w) { return [w.slice(0, 2), s.byWeekday[w] || 0]; });
+        var chartRows = FS.buckets(flights, b[0], b[1], fst.chart).map(function (k) {
+          var when = fst.chart === 'month' ? k.name + (Date.parse(b[1]) - Date.parse(b[0]) > 366 * 864e5 ? ' · all years in the period' : '') : k.name;
+          return [k.label, k.flights, when + '\n' + (k.flights ? k.flights + (k.flights === 1 ? ' flight' : ' flights') + ' · ' + share(k.flights, s.flights) + ' of the period\n' + hrs(k.hours) + '\n' + dst(k.km) + (k.top ? '\nMost flown: ' + k.top : '') : 'No flights')];
+        });
         var pct = function (n) { return Math.round(n / s.flights * 100) + '%'; };
+        var typeTip = function (name, k, note) { return name + '\n' + s.types[k] + (s.types[k] === 1 ? ' flight' : ' flights') + ' · ' + pct(s.types[k]) + ' of all flights' + (note ? ' (' + note + ')' : '') + '\n' + hrs(s.typeHours[k]) + '\n' + dst(s.typeKm[k]); };
+        // Countries: days with presence (data/days.json) or flights, one toggle; the 183-day line when the period is a year or less.
+        var ctySeg = days ? seg('cty', [['days', 'Days'], ['flights', 'Flights']]) : '';
+        var countriesCard = function () {
+          var periodDays = Math.round((Date.parse(b[1]) - Date.parse(b[0])) / 864e5) + 1;
+          if (fst.cty === 'days' && days) {
+            var acc = {};
+            days.days.forEach(function (r) { if (r[0] < b[0] || r[0] > b[1]) return; r[1].split(',').forEach(function (c) { var a = acc[c] || (acc[c] = { d: 0, n: 0, br: 0 }); a.d++; }); if (r[2]) r[2].split(',').forEach(function (c) { acc[c].br++; }); if (r[3] && acc[r[3]]) acc[r[3]].n++; });
+            var LINE = 183, line = periodDays <= 366;
+            var rows = Object.keys(acc).sort(function (x, y) { return acc[y].d - acc[x].d; }).map(function (c) {
+              var a = acc[c], nm = days.countries[c] || cn[c] || c;
+              return [esc(nm) + (line && a.d >= LINE ? ' <span class="tag">' + LINE + '+</span>' : ''), a.d, nm + '\n' + a.d + (a.d === 1 ? ' day' : ' days') + ' · ' + a.n + (a.n === 1 ? ' night' : ' nights') + '\n' + share(a.d, periodDays) + ' of the ' + n0(periodDays) + ' days in the period' + (a.br ? '\n' + a.br + ' filled in across a silence in the data' : '')];
+            });
+            return list('w12', 'Countries and territories' + ctySeg, rows.length, 'with presence', rows, 'countries', 'A day counts for every country you were in at any point that day' + (line ? '; the dashed line marks ' + LINE + ' days' : '') + '.', function (n) { return n + (n === 1 ? ' day' : ' days'); },
+              { html: true, max: line ? periodDays : 0, line: line ? LINE / periodDays : 0, foot: '<p class="unote cdnote">Travel days count for each country. Positions faster than ' + days.rule.flyoverKmh + ' km/h (in flight) do not count; silences of up to ' + days.rule.bridgeDays + ' days between two records in the same country are filled in. A guide, not tax advice: residency rules differ by country.</p>' });
+          }
+          return list('w12', 'Countries and territories' + ctySeg, s.countryList.length, 'visited', s.countryList.map(function (r) { return [r[0], r[1], r[0] + '\n' + r[1] + (r[1] === 1 ? ' flight starts' : ' flights start') + ' or end here · ' + pct(r[1]) + ' of all flights']; }), 'countries', 'Flights that start or end in each country', function (n) { return n + (n === 1 ? ' flight' : ' flights'); });
+        };
         var lf = fst.len === 'time' ? [s.longest, s.shortest] : [s.longestKm, s.shortestKm];
         fj.innerHTML = '<div class="ugrid">' +
           card('w8', 'Airports on the map', FS.worldSvg(dots, marks, { crop: crop }) + '<p class="usub">' + s.airportList.length + ' airports visited · ' + rangeTxt(b[0], b[1]) + '</p>') +
           '<div class="ustack">' + card('', 'Flights', '<div class="ubig">' + s.flights + '</div><p class="usub">' + s.connections + ' with a connection under 8 h</p>') + card('', 'Airports', '<div class="ubig">' + s.airportList.length + '</div><p class="usub">' + s.cityList.length + ' cities · ' + s.countryList.length + ' countries</p>') + '</div>' +
-          card('w6', 'Total flights' + seg('chart', [['year', 'Year'], ['month', 'Month'], ['day', 'Day']]), FS.columnsHtml(chartRows)) +
-          card('w6', 'Flight types', '<div class="urow"><div><div class="umed">' + s.types.domestic + '</div><span>domestic</span></div><span class="sep"></span><div><div class="umed">' + s.types.international + '</div><span>international</span></div><span class="sep"></span><div><div class="umed">' + s.types.longhaul + '</div><span>long haul</span></div></div><div style="margin-top:16px">' + FS.barsHtml([['Domestic', s.types.domestic], ['International', s.types.international], ['Long haul', s.types.longhaul]], { fmt: pct }) + '</div><p class="unote" style="margin-top:10px">Domestic: same country at both ends. Long haul: 6 hours or more.</p>') +
-          card('w3', 'Flight time', '<div class="ubig">' + s.hours.toFixed(1) + '<small>total hours</small></div><p class="usub"><span class="umed">' + FS.hm(s.avgHours) + '</span> average per flight · ' + (s.hours / 24).toFixed(1) + ' days in the air</p>') +
+          card('w6 uchart', 'Total flights' + seg('chart', [['year', 'Year'], ['month', 'Month'], ['day', 'Weekday']]), FS.columnsHtml(chartRows)) +
+          card('w6', 'Flight types', '<div class="urow"><div><div class="umed">' + s.types.domestic + '</div><span>domestic</span></div><span class="sep"></span><div><div class="umed">' + s.types.international + '</div><span>international</span></div><span class="sep"></span><div><div class="umed">' + s.types.longhaul + '</div><span>of them long haul</span></div></div><div style="margin-top:16px">' + FS.barsHtml([['Domestic', s.types.domestic, typeTip('Domestic', 'domestic', 'same country at both ends')], ['International', s.types.international, typeTip('International', 'international')], ['Long haul', s.types.longhaul, typeTip('Long haul', 'longhaul', '6 hours or more')]], { fmt: pct, max: s.flights, splitLast: true }) + '</div><p class="unote" style="margin-top:10px">Domestic and international add up to all flights. Long haul (6 hours or more, gate to gate) is counted within them.</p>') +
+          card('w3', 'Flight time', '<div class="ubig">' + s.hours.toFixed(1) + '<small>hours, gate to gate</small></div><p class="usub"><span class="umed">' + FS.hm(s.avgHours) + '</span> average per flight · ' + (s.hours / 24).toFixed(1) + ' days</p>') +
           card('w3', 'Flight distance', '<div class="ubig">' + mi(s.km) + '<small>miles</small></div><p class="usub">' + n0(s.km) + ' km · ' + n0(s.avgMiles) + ' mi average per flight</p><div class="equal">That’s equal to…<br><b>' + s.earths.toFixed(1) + '×</b>trips around the Earth</div>') +
-          card('w6', 'Flight length' + seg('len', [['time', 'Time'], ['dist', 'Distance']]), fcard('Longest flight', lf[0]) + fcard('Shortest flight', lf[1]) + '<p class="unote" style="margin-top:8px">Times come from GPS; * marks a typical time for the distance where GPS was clearly off.</p>') +
-          list('w4', 'Airports', s.airportList.length, 'total', s.airportList, 'airports', 'Connections under 8 hours count as one visit') +
-          list('w4', 'Routes', s.routeList.length, 'total', s.routeList, 'routes') +
-          list('w4', 'Cities', s.cityList.length, 'visited', s.cityList, 'cities', 'Connections under 8 hours count as one visit') +
-          list('w12', 'Countries and territories', s.countryList.length, 'visited', s.countryList, 'countries', 'Flights that start or end in each country', function (n) { return n + (n === 1 ? ' flight' : ' flights'); }) +
+          card('w6', 'Flight length' + seg('len', [['time', 'Time'], ['dist', 'Distance']]), fcard('Longest flight', lf[0]) + fcard('Shortest flight', lf[1]) + '<p class="unote" style="margin-top:8px">Times are gate to gate from GPS: they include taxiing, so they run longer than the time in the air and often a little longer than the schedule. “Typical” is a usual scheduled time for the distance; * marks a flight where GPS was clearly off and the typical time is used.</p>') +
+          list('w4', 'Airports', s.airportList.length, 'total', s.airportList.map(function (r) { return [r[0], r[1], r[0] + ' · ' + apName(r[0]) + '\n' + r[1] + (r[1] === 1 ? ' arrival' : ' arrivals') + ' · ' + share(r[1], arrivals) + ' of arrivals\nConnections under 8 hours not counted']; }), 'airports', 'Connections under 8 hours count as one visit') +
+          list('w4', 'Routes', s.routeList.length, 'total', s.routeList.map(function (r) { var a = rt[r[0]] || { h: 0, km: 0, typ: 0 }; return [r[0], r[1], r[0] + '\n' + r[1] + (r[1] === 1 ? ' flight' : ' flights') + ' · ' + pct(r[1]) + ' of all flights\nAverage ' + FS.hm(a.h / r[1]) + ' gate to gate (typical ' + FS.hm(a.typ / r[1]) + ')\n' + dst(a.km / r[1]) + ' each']; }), 'routes') +
+          list('w4', 'Cities', s.cityList.length, 'visited', s.cityList.map(function (r) { return [r[0], r[1], r[0] + '\n' + r[1] + (r[1] === 1 ? ' arrival' : ' arrivals') + ' · ' + share(r[1], cityVisits) + ' of arrivals']; }), 'cities', 'Connections under 8 hours count as one visit') +
+          countriesCard() +
           '</div>';
       }
       fj.addEventListener('click', function (e) {
         var t = e.target.closest('button'); if (!t) return;
-        if (t.dataset.chart) fst.chart = t.dataset.chart; else if (t.dataset.len) fst.len = t.dataset.len; else if (t.dataset.all) fst.open[t.dataset.all] = !fst.open[t.dataset.all]; else return;
+        if (t.dataset.chart) fst.chart = t.dataset.chart; else if (t.dataset.len) fst.len = t.dataset.len; else if (t.dataset.cty) fst.cty = t.dataset.cty; else if (t.dataset.all) fst.open[t.dataset.all] = !fst.open[t.dataset.all]; else return;
         renderFlights(period.bounds());
       });
       table.addEventListener('click', function (e) { var bt = e.target.closest('button[data-col]'); if (!bt) return; var c = +bt.dataset.col; sort.dir = sort.col === c ? -sort.dir : -1; sort.col = c; render(); });

@@ -300,7 +300,6 @@ function tripsPage() {
 function statsPage() {
   const body = `<section class="hero"><p class="eyebrow">Statistics</p><h1>Nights, trips and flights</h1>${periodBar}<p class="yirlink"><a href="../year/">Year in review ›</a></p></section>
 <div class="kpis" data-kpis></div>
-<section class="block cdays" data-cdays hidden><h2 class="sech">Days in each country</h2><p class="hint">Calendar year. A day counts for every country you were in at any point that day.</p><div class="chips" role="group" aria-label="Year" data-cyears></div><div data-cdlist></div><p class="hint" data-cdnote></p></section>
 <section class="fjourney"><h2 class="sech">My flight journey</h2><div data-fj><p class="hint">Loading flights…</p></div></section>
 <h2 class="sech" id="table">Table and CSV</h2>
 <div class="controls"><label>Group by <select data-group><option value="year" selected>Year</option><option value="quarter">Quarter</option><option value="month">Month</option><option value="country">Country</option><option value="city">City</option><option value="trip">Trip</option><option value="org">Purpose (${ORGS.map(o => esc(o.name)).join(', ')})</option></select></label>

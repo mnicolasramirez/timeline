@@ -6,11 +6,16 @@
 (function (root) {
   var MI = 1.609344, EARTH_MI = 24901, CONN_MS = 8 * 3600e3, LONG_HAUL_H = 6;
   var WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var WD_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  // GPS start/end sometimes swallow a layover or miss the taxi; when the GPS time is far from a typical
-  // block time for the distance (0.6 h + 800 km/h), the typical time is used instead.
+  // Flight times are gate to gate as GPS saw them: Google's flight segment starts when the plane starts moving
+  // (taxi, sometimes boarding) and ends after taxi-in, so it runs longer than the time in the air and usually a bit
+  // longer than the airline's schedule. typical() is a rough scheduled (block) time for the distance: 0.6 h + 800 km/h.
+  // GPS start/end sometimes swallow a layover or miss the taxi; when the GPS time is far from typical, typical is used.
   function estHours(f) { return 0.6 + f[2] / 800; }
+  function typical(f) { return estHours(f); }
   function gpsHours(f) { return Math.max(0, (Date.parse(f[1]) - Date.parse(f[0])) / 3600e3); }
   function hours(f) { var g = gpsHours(f), e = estHours(f); return g > e * 1.35 + 0.5 || g < e * 0.6 ? e : g; }
   function estimated(f) { return hours(f) !== gpsHours(f); }
@@ -20,11 +25,14 @@
   // from/to: YYYY-MM-DD bounds (inclusive). airports: code -> [city, cc, lat, lon]. countryNames: cc -> name.
   function compute(all, from, to, airports, countryNames) {
     var fl = all.filter(function (f) { var d = f[0].slice(0, 10); return d >= from && d <= to; });
-    var s = { flights: fl.length, hours: 0, km: 0, types: { domestic: 0, international: 0, longhaul: 0 }, airports: {}, cities: {}, routes: {}, countries: {}, byYear: {}, byMonth: {}, byWeekday: {}, longest: null, shortest: null, longestKm: null, shortestKm: null, connections: 0 };
+    // types: domestic + international = all flights; longhaul (6 h or more) is a subset of all flights, mostly international.
+    var s = { flights: fl.length, hours: 0, km: 0, types: { domestic: 0, international: 0, longhaul: 0 }, typeHours: { domestic: 0, international: 0, longhaul: 0 }, typeKm: { domestic: 0, international: 0, longhaul: 0 }, airports: {}, cities: {}, routes: {}, countries: {}, byYear: {}, byMonth: {}, byWeekday: {}, longest: null, shortest: null, longestKm: null, shortestKm: null, connections: 0 };
     fl.forEach(function (f, i) {
       var h = hours(f), nx = fl[i + 1];
       s.hours += h; s.km += f[2];
-      if (h >= LONG_HAUL_H) s.types.longhaul++; else if (f[5] && f[6] && f[5] === f[6]) s.types.domestic++; else s.types.international++;
+      var ty = f[5] && f[6] && f[5] === f[6] ? 'domestic' : 'international';
+      s.types[ty]++; s.typeHours[ty] += h; s.typeKm[ty] += f[2];
+      if (h >= LONG_HAUL_H) { s.types.longhaul++; s.typeHours.longhaul += h; s.typeKm.longhaul += f[2]; }
       var a = f[10] || '', b = f[11] || '';
       if (a && b) inc(s.routes, a + ' – ' + b);
       var conn = nx && b && nx[10] === b && Date.parse(nx[0]) - Date.parse(f[1]) < CONN_MS;
@@ -49,6 +57,22 @@
     s.airportList = sorted(s.airports); s.cityList = sorted(s.cities); s.routeList = sorted(s.routes); s.countryList = sorted(s.countries);
     return s;
   }
+  // Flights grouped for the Total flights chart. mode: 'year' (each year), 'month' (month of the year, all years
+  // in the period together) or 'day' (weekday). Returns [{key, label, name, flights, hours, km, top}] in display order,
+  // empty buckets included (flights 0), top = the most frequent route "AAA – BBB" or ''.
+  function buckets(all, from, to, mode) {
+    var fl = all.filter(function (f) { var d = f[0].slice(0, 10); return d >= from && d <= to; });
+    var keyOf = mode === 'year' ? function (f) { return f[0].slice(0, 4); } : mode === 'month' ? function (f) { return +f[0].slice(5, 7) - 1; } : function (f) { return (new Date(f[0].slice(0, 10) + 'T12:00:00Z').getUTCDay() + 6) % 7; };
+    var keys = mode === 'year' ? (function () { var o = {}; fl.forEach(function (f) { o[keyOf(f)] = 1; }); var ks = Object.keys(o).sort(); if (!ks.length) return []; var out = []; for (var y = +ks[0]; y <= +ks[ks.length - 1]; y++) out.push(String(y)); return out; })()
+      : mode === 'month' ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] : [0, 1, 2, 3, 4, 5, 6];
+    var acc = {}; keys.forEach(function (k) { acc[k] = { flights: 0, hours: 0, km: 0, routes: {} }; });
+    fl.forEach(function (f) { var a = acc[keyOf(f)]; if (!a) return; a.flights++; a.hours += hours(f); a.km += f[2]; if (f[10] && f[11]) inc(a.routes, f[10] + ' – ' + f[11]); });
+    return keys.map(function (k) {
+      var a = acc[k], top = sorted(a.routes)[0];
+      return { key: k, label: mode === 'year' ? '’' + String(k).slice(2) : mode === 'month' ? MON[k].slice(0, 1) : WD[k].slice(0, 2),
+        name: mode === 'year' ? String(k) : mode === 'month' ? MONTHS_LONG[k] : WD_LONG[k] + 's', flights: a.flights, hours: a.hours, km: a.km, top: top && top[1] > 1 ? top[0] + ' (' + top[1] + '×)' : '' };
+    });
+  }
   function hm(h) { var m = Math.round(h * 60); return Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm'; }
   function monthLabel(k) { return MON[+k.slice(5, 7) - 1] + ' ’' + k.slice(2, 4); }
 
@@ -63,27 +87,33 @@
     });
     var mk = (marks || []).map(function (m) {
       var x = (m[1] + 180) / st, y = (top - m[0]) / st, r = .38 + Math.min(.62, Math.sqrt(m[2] || 1) * .1);
-      return '<circle class="ws-hit" cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + r.toFixed(2) + '"/>';
+      return '<circle class="ws-hit" cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + r.toFixed(2) + '"' + (m[3] ? ' data-tip="' + esc(m[3]) + '" tabindex="0" aria-label="' + esc(m[3].replace(/\n/g, ' · ')) + '"' : '') + '/>';
     }).join('');
     // Crop to the longitudes the caller passes (the span of the airports), else the whole world.
     var vb = opts.crop ? [((opts.crop[0] + 180) / st), (top - 66) / st, (opts.crop[1] - opts.crop[0]) / st, (66 + 58) / st] : [0, 0, w, h];
     return '<svg class="worldsvg" viewBox="' + vb.join(' ') + '" role="img" aria-label="' + esc(opts.label || 'Map of visited airports') + '"><g class="ws-land">' + out.join('') + '</g><g>' + mk + '</g></svg>';
   }
-  // Rounded horizontal bars: rows = [[label, value]], fmt(value) optional.
+  // Rounded horizontal bars: rows = [[label, value, tip]], fmt(value) optional, tip = tooltip text (lines split by \n).
+  // All rows share one label column (--lw, the longest label), so the bars start and end aligned.
+  // opts.max: the value of a full bar (default: the largest value). opts.line: a dashed marker at that fraction of the bar.
+  // opts.splitLast: the last row is a subset of the others (set apart by a rule).
+  function tipAttrs(tip) { return tip ? ' data-tip="' + esc(tip) + '" tabindex="0" aria-label="' + esc(tip.replace(/\n/g, ' · ')) + '"' : ''; }
   function barsHtml(rows, opts) {
     opts = opts || {};
-    var max = rows.reduce(function (m, r) { return Math.max(m, r[1]); }, 1);
-    return '<ol class="fbars' + (opts.compact ? ' compact' : '') + '">' + rows.map(function (r) {
-      return '<li><span class="fb-l">' + (opts.html ? r[0] : esc(r[0])) + '</span><span class="fb-t"><i style="width:' + Math.max(3, r[1] / max * 100).toFixed(1) + '%"></i></span><span class="fb-v">' + (opts.fmt ? opts.fmt(r[1]) : r[1]) + '</span></li>';
+    var max = opts.max || rows.reduce(function (m, r) { return Math.max(m, r[1]); }, 1);
+    var lw = Math.min(16, Math.max(4, rows.reduce(function (m, r) { return Math.max(m, String(r[0]).replace(/<[^>]*>/g, '').length); }, 0)));
+    return '<ol class="fbars' + (opts.compact ? ' compact' : '') + '" style="--lw:' + (lw * 0.62 + 0.4).toFixed(1) + 'em">' + rows.map(function (r, i) {
+      return '<li' + (opts.splitLast && i === rows.length - 1 && rows.length > 1 ? ' class="sub"' : '') + tipAttrs(r[2]) + '><span class="fb-l">' + (opts.html ? r[0] : esc(r[0])) + '</span><span class="fb-t"><i style="width:' + (r[1] > 0 ? Math.max(3, Math.min(100, r[1] / max * 100)) : 0).toFixed(1) + '%"></i>' + (opts.line ? '<span class="fb-line" style="left:' + (opts.line * 100).toFixed(1) + '%"></span>' : '') + '</span><span class="fb-v">' + (opts.fmt ? opts.fmt(r[1]) : r[1]) + '</span></li>';
     }).join('') + '</ol>';
   }
-  // Vertical rounded bars (Year / Month / Day): rows = [[label, value]].
+  // Vertical rounded bars (Year / Month / Day): rows = [[label, value, tip]]. The value sits on top of each bar;
+  // an empty period has no bar at all (a stub would read as a small value). The chart fills its container's height.
   function columnsHtml(rows) {
     var max = rows.reduce(function (m, r) { return Math.max(m, r[1]); }, 1);
     var nice = max <= 5 ? 5 : max <= 10 ? 10 : max <= 20 ? 20 : max <= 50 ? 50 : Math.ceil(max / 50) * 50;
     return '<div class="fcols" style="--n:' + rows.length + '"><span class="fc-axis"><b>' + nice + '</b><b>' + (nice / 2) + '</b><b>0</b></span>' + rows.map(function (r) {
-      return '<span class="fc"><i style="height:' + (r[1] / nice * 100).toFixed(1) + '%" title="' + esc(r[0]) + ': ' + r[1] + '"></i><em>' + esc(r[0]) + '</em></span>';
+      return '<span class="fc' + (r[1] ? '' : ' empty') + '"' + tipAttrs(r[2]) + '><span class="fc-bar">' + (r[1] ? '<b class="fc-n">' + r[1] + '</b><i style="height:' + (r[1] / nice * 100).toFixed(1) + '%"></i>' : '') + '</span><em>' + esc(r[0]) + '</em></span>';
     }).join('') + '</div>';
   }
-  root.FlightStats = { esc: esc, compute: compute, hours: hours, estimated: estimated, hm: hm, worldSvg: worldSvg, barsHtml: barsHtml, columnsHtml: columnsHtml, monthLabel: monthLabel, WD: WD, MI: MI, EARTH_MI: EARTH_MI, LONG_HAUL_H: LONG_HAUL_H };
+  root.FlightStats = { esc: esc, compute: compute, buckets: buckets, typical: typical, tipAttrs: tipAttrs, hours: hours, estimated: estimated, hm: hm, worldSvg: worldSvg, barsHtml: barsHtml, columnsHtml: columnsHtml, monthLabel: monthLabel, WD: WD, MI: MI, EARTH_MI: EARTH_MI, LONG_HAUL_H: LONG_HAUL_H };
 })(typeof window !== 'undefined' ? window : globalThis);

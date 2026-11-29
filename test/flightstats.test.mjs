@@ -1,0 +1,60 @@
+// Flight journey statistics (site/src/flightstats.js): flight types, chart buckets, bars and columns.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+
+createRequire(import.meta.url)('../site/src/flightstats.js');
+const FS = globalThis.FlightStats;
+
+// f = [start, end, km, fromMetro, toMetro, fromCC, toCC, auto, flightNo, coords, fromCode, toCode]
+const F = (start, end, km, a, b, ca, cb) => [start, end, km, a, b, ca, cb, 0, '', null, a, b];
+const flights = [
+  F('2024-01-10T08:00:00+11:00', '2024-01-10T09:40:00+11:00', 700, 'MEL', 'SYD', 'AU', 'AU'),     // domestic, 1h40
+  F('2024-01-14T18:00:00+11:00', '2024-01-14T19:35:00+11:00', 700, 'SYD', 'MEL', 'AU', 'AU'),     // domestic
+  F('2024-03-02T10:00:00+11:00', '2024-03-02T15:00:00+13:00', 2600, 'MEL', 'WLG', 'AU', 'NZ'),    // international, 3h
+  F('2024-03-20T10:00:00+11:00', '2024-03-20T17:30:00+08:00', 6050, 'MEL', 'SIN', 'AU', 'SG'),    // international, 10h30: long haul
+  F('2025-06-01T09:00:00+08:00', '2025-06-01T20:00:00+10:00', 6050, 'SIN', 'MEL', 'SG', 'AU')];   // international, 9h: long haul
+
+test('domestic and international add up to every flight; long haul is a subset', () => {
+  const s = FS.compute(flights, '2024-01-01', '2025-12-31', {}, {});
+  assert.equal(s.types.domestic + s.types.international, s.flights);
+  assert.deepEqual(s.types, { domestic: 2, international: 3, longhaul: 2 });
+  assert.ok(s.typeHours.longhaul <= s.typeHours.international + s.typeHours.domestic);
+});
+
+test('a typical time for the distance sits beside the gate-to-gate GPS time', () => {
+  assert.equal(FS.typical(flights[3]).toFixed(2), (0.6 + 6050 / 800).toFixed(2));
+  assert.equal(FS.hm(FS.hours(flights[0])), '1h 40m');
+});
+
+test('chart buckets: every year in the span, every month and weekday, with hours, km and the top route', () => {
+  const y = FS.buckets(flights, '2024-01-01', '2025-12-31', 'year');
+  assert.deepEqual(y.map(b => [b.name, b.flights]), [['2024', 4], ['2025', 1]]);
+  const m = FS.buckets(flights, '2024-01-01', '2025-12-31', 'month');
+  assert.equal(m.length, 12);
+  assert.deepEqual([m[0].name, m[0].flights, m[0].km], ['January', 2, 1400]);
+  assert.equal(m[1].flights, 0);  // an empty month is kept, with no flights
+  const d = FS.buckets(flights, '2024-01-01', '2025-12-31', 'day');
+  assert.equal(d.length, 7);
+  assert.equal(d.reduce((t, b) => t + b.flights, 0), 5);
+  const twice = FS.buckets(flights.concat([F('2024-01-20T08:00:00+11:00', '2024-01-20T09:40:00+11:00', 700, 'MEL', 'SYD', 'AU', 'AU')]), '2024-01-01', '2024-12-31', 'month');
+  assert.equal(twice[0].top, 'MEL – SYD (2×)');
+});
+
+test('columns: an empty period has no bar, every bar carries its value and a tooltip', () => {
+  const html = FS.columnsHtml([['J', 2, 'January\n2 flights'], ['F', 0, 'February\nNo flights']]);
+  const cols = html.match(/<span class="fc( empty)?"[^]*?<em>/g);
+  assert.equal(cols.length, 2);
+  assert.match(cols[0], /<b class="fc-n">2<\/b><i /);
+  assert.match(cols[1], /^<span class="fc empty"/);
+  assert.doesNotMatch(cols[1], /<i /);
+  assert.match(html, /data-tip="January\n2 flights" tabindex="0"/);
+});
+
+test('bars share one label column, cap at the given maximum and can carry a dashed marker', () => {
+  const html = FS.barsHtml([['Domestic', 2, 'tip'], ['International', 3], ['Long haul', 2]], { max: 5, splitLast: true, line: 0.5 });
+  assert.match(html, /^<ol class="fbars" style="--lw:[\d.]+em">/);
+  assert.match(html, /<li class="sub"><span class="fb-l">Long haul/);
+  assert.match(html, /width:60\.0%/);  // 3 of 5
+  assert.equal((html.match(/class="fb-line" style="left:50\.0%"/g) || []).length, 3);
+});

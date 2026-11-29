@@ -236,18 +236,20 @@ code{font-size:.92em;background:var(--green-soft);padding:1px 5px;border-radius:
 .equal{background:var(--green-soft);border-radius:14px;padding:12px 16px;margin-top:14px;font-size:15px}
 .equal b{font:400 28px var(--serif);margin-right:6px}
 .fbars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.fbars li{display:grid;grid-template-columns:minmax(64px,auto) minmax(0,1fr) 36px;gap:10px;align-items:center;font-size:15px}
-.fbars.compact li{grid-template-columns:minmax(0,1fr) 36px;grid-template-rows:auto 10px;gap:4px 10px}
+.fbars li{display:grid;grid-template-columns:var(--lw,6em) minmax(0,1fr) minmax(36px,auto);gap:10px;align-items:center;font-size:15px}
+.fbars.compact li{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 10px;gap:4px 10px}
 .fbars.compact .fb-l{grid-column:1}.fbars.compact .fb-v{grid-column:2;grid-row:1}.fbars.compact .fb-t{grid-column:1/-1;grid-row:2}
 .fb-l{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fb-t{height:12px;background:var(--green-soft);border-radius:999px;overflow:hidden}
+.fb-t{position:relative;height:12px;background:var(--green-soft);border-radius:999px;overflow:hidden}
 .fb-t i{display:block;height:100%;background:var(--green);border-radius:999px}
-.fb-v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
-.fcols{display:grid;grid-template-columns:34px repeat(var(--n),minmax(0,1fr));gap:6px;height:170px;align-items:end;padding-top:6px}
+.fb-v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.fcols{display:grid;grid-template-columns:34px repeat(var(--n),minmax(0,1fr));gap:6px;height:170px;align-items:end;padding-top:18px}
 .fc-axis{display:flex;flex-direction:column;justify-content:space-between;height:calc(100% - 22px);font-size:11px;color:var(--muted);align-self:start}
 .fc-axis b{font-weight:400}
-.fc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
-.fc i{display:block;width:min(22px,70%);background:var(--green);border-radius:999px;min-height:3px}
+.fc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0;border-radius:8px;cursor:default}
+.fc-bar{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:0}
+.fc-n{font:600 12px/1 var(--sans);color:var(--muted);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.fc i{display:block;width:min(44px,72%);background:var(--green);border-radius:999px;min-height:4px}
 .fc em{font-style:normal;font-size:11px;color:var(--muted);white-space:nowrap}
 .worldsvg{width:100%;height:auto;display:block}
 .ws-land circle{fill:var(--line)}
@@ -401,13 +403,18 @@ body.sheet-open{overflow:hidden}
 @media (max-width:900px){.withviews{flex-wrap:nowrap}.period .withviews .chips{flex:1;min-width:0}}
 .coverage{margin:-6px 0 14px;color:#b87022}
 
-/* Days in each country (Statistics) */
-.cdays .chips{margin:8px 0 12px}
-.cdtable td.cdbar{position:relative;width:45%;min-width:120px}
-.cdtable .bar{display:block;height:10px;border-radius:5px;background:var(--green);opacity:.6}
-.cdtable tr.over .bar{opacity:1}
-.cdtable .line{position:absolute;top:4px;bottom:4px;width:0;border-left:2px dashed var(--muted,#888)}
-.cdtable th.cdbarh small{font-weight:400;color:var(--muted,#888)}
-.cdtable td small{color:var(--muted,#888)}
-@media (max-width:900px){.cdays .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}}
-@media (max-width:600px){.cdtable td.cdbar{min-width:80px;width:35%}}
+/* Flight charts: the Total flights chart fills its card; tooltips on every chart (hover, tap, keyboard) */
+.ucard.uchart{display:flex;flex-direction:column}
+.ucard.uchart .fcols{flex:1;height:auto;min-height:190px}
+.fc-axis{height:calc(100% - 17px);margin-top:0}
+.fc:hover i,.fc.tipping i,.fbars li:hover .fb-t i,.fbars li.tipping .fb-t i{filter:brightness(1.15)}
+[data-tip]:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.fbars li.sub{padding-top:10px;border-top:1px dashed var(--line)}
+.fb-line{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--ink);opacity:.55}
+.fcard .mid small{display:block}
+.cdnote{margin-top:10px}
+.ctip{position:absolute;z-index:1000;max-width:280px;padding:8px 11px;border-radius:10px;background:var(--ink);color:var(--paper);font:13px/1.45 var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none}
+.ctip b{display:block;font-weight:600;margin-bottom:2px}
+.ctip span{display:block;opacity:.85}
+.ctip[hidden]{display:none}
+.ws-hit{cursor:default}
