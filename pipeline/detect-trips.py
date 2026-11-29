@@ -70,7 +70,7 @@ def overlap(a0, a1, b0, b1):
 # ---------- automatic names ----------
 # First choice, a route: the cities where the nights were spent (GPS nights abroad or away in the home country),
 # in arrival order, without the home city of the trip's era and without repeating a city twice in a row:
-# "Atlanta > Chicago". Nights whose place is a hand-entered name (a hotel, a friend's home) are skipped.
+# "Tokyo > Singapore". Nights whose place is a hand-entered name (a hotel, a friend's home) are skipped.
 # With no such night (day trips, nights only inferred), from days.json when count-days.py has run:
 # one country -> the city with most distinct days there; several -> up to three countries in arrival order;
 # no presence data -> the date range (the build then keeps the suggested name instead).
