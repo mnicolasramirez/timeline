@@ -596,7 +596,10 @@ ${rows ? `<section class="block"><h2>Nights</h2><table class="data"><thead><tr><
 // ---------- write ----------
 fs.rmSync(out, { recursive: true, force: true });
 const put = (rel, content) => { const p = path.join(out, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, content); };
-const meta = { dataThrough: dataEnd, updatedOn: today, firstDate: history.dateRange.displayStart.slice(0, 10), bases: nightsData.eras.map(e => ({ base: e.base, start: e.start, end: e.end, home: e.home })), gap: GAP ? [GAP.from, GAP.to] : null,
+// The site's periods (All time, the year buttons) start at the oldest of the GPS records, a trip and a flight, so trips
+// and flights from your records before Google had data are inside "All time" and have their own years.
+const firstDate = [history.dateRange.displayStart.slice(0, 10), ...trips.map(t => t.leave), ...flights.map(f => f[0].slice(0, 10))].sort()[0];
+const meta = { dataThrough: dataEnd, updatedOn: today, firstDate, bases: nightsData.eras.map(e => ({ base: e.base, start: e.start, end: e.end, home: e.home })), gap: GAP ? [GAP.from, GAP.to] : null,
   gapNote: GAP ? GAP.note || '' : '', orgs: ORGS.map(o => o.name), orgWords: Object.fromEntries(ORGS.flatMap(o => (o.words || [o.name.toLowerCase()]).map(w => [w, o.name]))),
   aliases: CFG.placeAliases || {}, map: CFG.map || null, refreshHint: SITE.refreshHint || '', sinceView: SINCE, countryNames: CFG.countryNames || {}, answersFormat: ((CFG.formats || {}).prefix || 'timeline-trips') + '-review-answers' };
 put('data/meta.json', JSON.stringify(meta));
