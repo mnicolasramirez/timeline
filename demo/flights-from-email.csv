@@ -1,0 +1,18 @@
+date_local,flight_no,marketing_airline,operating_airline,from_iata,to_iata,sched_dep_local,sched_arr_local,aircraft,cabin,status,source_mailbox,source_sender,source_email_date,source_subject,confidence
+2022-11-10,EX 120,Example Air,,MEL,SYD,,,,,flown,Demo,bookings@example.com,2022-11-01,Your Example Air booking,high
+2022-11-12,EX 121,Example Air,,SYD,MEL,,,,,flown,Demo,bookings@example.com,2022-11-01,Your Example Air booking,high
+2023-03-14,EX 101,Example Air,Example Air,MEL,SYD,09:00,10:25,A320,Economy,flown,Demo,bookings@example.com,2023-03-01,Your Example Air booking,high
+2023-03-17,EX 108,Example Air,Example Air,SYD,MEL,11:00,12:30,A320,Economy,flown,Demo,bookings@example.com,2023-03-01,Your Example Air booking,high
+2023-07-01,EX 501,Example Air,Example Air,MEL,HND,10:00,17:30,,Economy,flown,Demo,bookings@example.com,2023-05-20,Your Example Air booking,high
+2023-07-09,EX 502,Example Air,Example Air,HND,MEL,10:00,21:30,,Economy,flown,Demo,bookings@example.com,2023-05-20,Your Example Air booking,high
+2024-02-05,EX 301,Example Air,,MEL,AKL,07:30,12:40,,,flown,Demo,bookings@example.com,2024-01-20,Your Example Air booking,high
+2024-02-06,EX 305,Example Air,,AKL,WLG,09:00,10:05,,,flown,Demo,bookings@example.com,2024-02-05,Your Example Air booking,medium
+2024-02-08,EX 302,Example Air,,AKL,MEL,12:00,13:40,,,flown,Demo,bookings@example.com,2024-01-20,Your Example Air booking,high
+2024-06-30,EX 410,Example Air,,MEL,WLG,13:00,18:10,,,flown,Demo,bookings@example.com,2024-06-01,Your Example Air booking,high
+2024-12-20,EX 400,Example Air,,WLG,MEL,07:00,08:50,,,changed,Demo,bookings@example.com,2024-12-10,Schedule change,high
+2024-12-20,EX 401,Example Air,,WLG,MEL,09:00,10:55,,,flown,Demo,bookings@example.com,2024-12-10,Schedule change,high
+2025-01-02,EX 403,Example Air,,MEL,WLG,10:00,15:10,,,cancelled,Demo,bookings@example.com,2024-12-30,Flight cancelled,high
+2025-01-02,EX 404,Example Air,,MEL,WLG,12:00,17:10,,,unknown,Demo,bookings@example.com,2024-12-30,Rebooked,medium
+2025-02-01,EX 777,Example Air,,WLG,AKL,08:00,09:00,,,unknown,Demo,bookings@example.com,2025-01-15,Your Example Air booking,low
+2025-03-05,EX 901,Example Air,,WLG,SIN,08:30,14:30,,,flown,Demo,bookings@example.com,2025-02-01,Your Example Air booking,high
+2025-03-09,EX 902,Example Air,,SIN,WLG,22:00,13:00,,,flown,Demo,bookings@example.com,2025-02-01,Your Example Air booking,high

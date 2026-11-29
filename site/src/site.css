@@ -418,3 +418,5 @@ body.sheet-open{overflow:hidden}
 .ctip span{display:block;opacity:.85}
 .ctip[hidden]{display:none}
 .ws-hit{cursor:default}
+/* Trip page flights: delay, note and other numbers from the booking emails */
+.flights .fl-extra{font-size:13px;color:var(--muted);margin-top:2px}

@@ -1,0 +1,3 @@
+date_local,flight_no,marketing_airline,operating_airline,from_iata,to_iata,sched_dep_local,sched_arr_local,aircraft,cabin,status,source_mailbox,source_sender,source_email_date,source_subject,confidence
+2023-03-14,PA 9101,Partner Air,Example Air,MEL,SYD,09:00,10:25,,,flown,Demo work,travel@example.org,2023-03-02,Itinerary,high
+2024-06-30,PA 9410,Partner Air,,MEL,WLG,15:00,20:10,,,changed,Demo work,travel@example.org,2024-06-02,Itinerary,medium

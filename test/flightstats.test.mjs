@@ -58,3 +58,28 @@ test('bars share one label column, cap at the given maximum and can carry a dash
   assert.match(html, /width:60\.0%/);  // 3 of 5
   assert.equal((html.match(/class="fb-line" style="left:50\.0%"/g) || []).length, 3);
 });
+
+// f[12]: what the booking emails add (site/build.mjs, flight register).
+test('a scheduled block time is the flight time; GPS is secondary and marked when it runs longer', () => {
+  const f = ['2025-03-05T10:30:00+13:00', '2025-03-05T16:30:00+08:00', 8500, 'Wellington', 'Singapore', 'NZ', 'SG', 0, 'EX 901', null, 'WLG', 'SIN', { b: 600, sd: '08:30', dl: 120, gl: 1 }];
+  assert.equal(FS.hm(FS.hours(f)), '10h 00m');
+  assert.equal(FS.estimated(f), false);
+  assert.equal(FS.durText(f), '10h 00m scheduled · GPS 11h 00m, with time on the ground');
+  assert.equal(FS.delayText(f), 'scheduled 08:30, departed 10:30');
+});
+
+test('a documented flight with no schedule uses the typical time and shows no clock time when untimed', () => {
+  const f = ['2022-11-10T12:00:00+11:00', '2022-11-10T13:33:00+11:00', 705, 'Melbourne', 'Sydney', 'AU', 'AU', 0, '', null, 'MEL', 'SYD', { doc: 1, nt: 1, air: 'Example Air' }];
+  assert.equal(FS.hours(f).toFixed(3), (0.6 + 705 / 800).toFixed(3));
+  assert.equal(FS.estimated(f), true);
+  assert.equal(FS.timeOf(f), '');
+  assert.equal(FS.label(f), 'Example Air');
+  assert.match(FS.durText(f), /typical for the distance · no GPS$/);
+});
+
+test('a flight straight back within 8 hours is a visit, not a connection', () => {
+  const day = [F('2024-05-06T07:00:00+10:00', '2024-05-06T08:30:00+10:00', 700, 'MEL', 'SYD', 'AU', 'AU'), F('2024-05-06T15:00:00+10:00', '2024-05-06T16:30:00+10:00', 700, 'SYD', 'MEL', 'AU', 'AU')];
+  const s = FS.compute(day, '2024-01-01', '2024-12-31', {}, {});
+  assert.equal(s.connections, 0);
+  assert.deepEqual(s.airportList.map(r => r[0]).sort(), ['MEL', 'SYD']);
+});

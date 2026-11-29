@@ -18,6 +18,7 @@ const fromCfg = p => path.resolve(path.dirname(CFG_PATH), p);
 const ORGS = (CFG.orgs || []).map(o => (typeof o === 'string' ? { name: o } : o));
 const CORR_KEY = (CFG.formats || {}).correctionKey || 'tripsCorrection';
 const W = (p, name) => { const c = { window: {} }; vm.runInNewContext(fs.readFileSync(p, 'utf8'), c); return c.window[name]; };
+const FS = W(path.join(here, 'src/flightstats.js'), 'FlightStats'); // flight times, shared with the Statistics page
 
 const history = W(path.join(assets, 'history.js'), 'TIMELINE_HISTORY');
 const detail = W(path.join(assets, 'detail.js'), 'TIMELINE_DETAIL');
@@ -37,6 +38,9 @@ const exportDir = path.join(work, 'export');
 // Named places: placeID -> {name, category, confidence, ...} from pipeline/places-merge.py. Optional.
 const resolvedPath = path.join(work, 'places-resolved.json');
 const resolved = fs.existsSync(resolvedPath) ? J(resolvedPath) : {};
+// Flight register from your booking emails (pipeline/import-flights.py). Optional.
+const registerPath = path.join(work, 'flight-register.json');
+const REG = fs.existsSync(registerPath) ? J(registerPath) : null;
 
 // ---------- helpers ----------
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -94,6 +98,8 @@ for (const v of top) if (v.semanticType === 'Home' && namedIdx[v.placeID] != nul
 // Per-visit corrections (visit-name-overrides.json): they win over Google and calendar names for that visit only.
 const overridesPath = path.join(work, 'visit-name-overrides.json');
 const overrides = fs.existsSync(overridesPath) ? (J(overridesPath).visits || {}) : {};
+// Night names from the flight corrections ("nightNames": {morning date: name}): the visits of that night take the name.
+for (const [d, name] of Object.entries(REG?.nightNames || {})) for (const id of nightsData.nights.find(n => n.date === d)?.sourceIds || []) overrides[id] = { name, category: 'lodging' };
 // Per-place corrections: a Google place renamed for every visit to it.
 for (const [pid, o] of Object.entries((fs.existsSync(overridesPath) ? J(overridesPath).places : null) || {})) { if (!o.name) continue; if (namedIdx[pid] != null) named[namedIdx[pid]] = [o.name, o.category || 'other', 'h']; else { namedIdx[pid] = named.length; named.push([o.name, o.category || 'other', 'h']); } }
 const visitNamed = {};
@@ -163,6 +169,8 @@ for (const m of movements) {
   }
 }
 flights.sort((a, b) => a[0].localeCompare(b[0]));
+// GPS flights you ruled out (flight corrections "dropGps": [{start: "YYYY-MM-DDTHH:MM"}]): off the site, kept in the raw data.
+for (const x of REG?.dropGps || []) { const i = flights.findIndex(f => f[0].startsWith(x.start)); if (i >= 0) flights.splice(i, 1); else console.log('dropGps: no GPS flight starts at ' + x.start); }
 // Airport codes: documented flights carry IATA codes and flight numbers
 // ("XX 123 2026-01-15 AAA-BBB"); GPS flights map each endpoint to the nearest airport in the config's airports file.
 // f[10], f[11] = from/to code ('' when no airport within 60 km).
@@ -177,7 +185,112 @@ for (const f of flights) {
   const doc = docFlights.find(x => near(x.date) && (x.from === a || x.to === b) && (x.date === day || (x.from === a && x.to === b)));
   if (doc) { a = doc.from; b = doc.to; if (!f[8]) f[8] = doc.no; doc.used = 1; }
   if (!a) unmatchedAirports.add(f[3]); if (!b) unmatchedAirports.add(f[4]);
-  f.push(a, b);
+  f.push(a, b, 0);
+}
+// ---------- flight register (your booking emails, pipeline/import-flights.py) ----------
+// Each GPS flight is matched to one register row: departure date within one day, both GPS endpoints within 75 km of
+// the row's airports, the closest scheduled departure first. The row's airports and flight number win (another number
+// already on the flight becomes an alias). f[12] carries what the register adds, or 0:
+//   b  scheduled block time in minutes (gate to gate): the main duration when known
+//   sd scheduled departure, local "HH:MM"; dl minutes late (GPS start minus scheduled departure) when 60 or more
+//   gl 1 when the GPS segment runs over an hour longer than the schedule (ground waits, a connection): GPS is marked
+//   al codeshare or replaced numbers; air airline name for a flight with no number; n a note from your corrections
+//   doc 1 for a flown row with no GPS flight, added as a documented flight timed by the schedule; nt 1 when untimed
+// Rows with status "unknown" are used only when a GPS flight confirms them.
+// A GPS segment that runs from the first leg's origin to a connecting leg's destination is two flights merged at the
+// connection: the GPS flight becomes the first leg (its end moved to the connection airport, GPS marked) and the
+// connecting leg is added as a documented flight. A flown row on a route that already has a flight within a day is a
+// duplicate or a rebooking and is not added; those rows are listed in the build log.
+const REG_KM = 75, REG_KM_LOOSE = 400, DELAY_MIN = 60, LONGER_MIN = 60, CONN_H = 8;
+const normNo = s => { const m = /^([A-Z0-9]{2}) ?0*(\d{1,4})$/.exec(String(s || '').toUpperCase().trim()); return m ? m[1] + ' ' + m[2] : String(s || ''); };
+const regRows = (REG?.rows || []).filter(r => AIR[r.from] && AIR[r.to]);
+const regStats = { gps: flights.length, matched: 0, numbered: 0, aliased: 0, recoded: [], split: [], documented: [], duplicates: [], unmatchedUnknown: 0 };
+if (regRows.length) {
+  const fStart = f => [f[9][0], f[9][1]], fEnd = f => [f[9][2], f[9][3]];
+  const minsApart = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) / 60e3;
+  const cand = [];
+  flights.forEach((f, i) => {
+    const day = f[0].slice(0, 10);
+    regRows.forEach((r, j) => {
+      const dd = Math.abs(D(r.date) - D(day)) / 86400e3; if (dd > 1) return;
+      const da = km(fStart(f), AIR[r.from]), db = km(fEnd(f), AIR[r.to]);
+      const dt = r.dep ? minsApart(f[0], r.dep) : dd * 1440 + 720;
+      if (da <= REG_KM && db <= REG_KM) cand.push([dt, i, j]);
+      // GPS that starts or ends late (one end up to 400 km off): flown rows only, with a scheduled departure within
+      // 2 hours, and after every match with both ends in place.
+      else if (r.status === 'flown' && Math.min(da, db) <= REG_KM && Math.max(da, db) <= REG_KM_LOOSE && r.dep && dt <= 120) cand.push([dt + 1e6, i, j]);
+    });
+  });
+  cand.sort((a, b) => a[0] - b[0]);
+  const usedF = new Set(), usedR = new Set();
+  const setEnd = (f, k, code) => { // k 0 = departure, 1 = arrival; moves a GPS endpoint far from the row's airport to it
+    const a = AIR[code];
+    if (f[10 + k] !== code) { if (f[10 + k]) regStats.recoded.push(f[0].slice(0, 10) + ' ' + f[10 + k] + '→' + code); f[10 + k] = code; }
+    if (km([f[9][2 * k], f[9][2 * k + 1]], a) > 30) { f[3 + k] = a[2]; f[5 + k] = a[3]; f[9][2 * k] = a[0]; f[9][2 * k + 1] = a[1]; f[2] = +km(fStart(f), fEnd(f)).toFixed(1); }
+  };
+  const merge = (i, j, toCode) => {
+    usedF.add(i); usedR.add(j);
+    const f = flights[i], r = regRows[j], x = {};
+    regStats.matched++;
+    if (r.no) { if (f[8] && normNo(f[8]) !== r.no) x.al = [f[8]]; if (!f[8]) regStats.numbered++; f[8] = r.no; } else if (r.airline) x.air = r.airline;
+    if (r.aliases) x.al = [...new Set([...(x.al || []), ...r.aliases])];
+    if (x.al) regStats.aliased++;
+    setEnd(f, 0, r.from); setEnd(f, 1, toCode || r.to);
+    if (r.block) { x.b = r.block; if (minsApart(f[1], f[0]) - r.block > LONGER_MIN) x.gl = 1; }
+    if (r.dep) { x.sd = r.depLocal; const late = Math.round((Date.parse(f[0]) - Date.parse(r.dep)) / 60e3); if (late >= DELAY_MIN) x.dl = late; }
+    if (r.note) x.n = r.note;
+    f[12] = Object.keys(x).length ? x : 0;
+  };
+  for (const [, i, j] of cand) if (!usedF.has(i) && !usedR.has(j)) merge(i, j);
+  // Two legs merged at a connection.
+  const docRow = (r, extra) => {
+    const A = AIR[r.from], B = AIR[r.to], x = Object.assign({ doc: 1 }, extra);
+    if (r.no) { if (r.aliases) x.al = r.aliases; } else if (r.airline) x.air = r.airline;
+    if (r.block) x.b = r.block;
+    if (r.dep) x.sd = r.depLocal; else x.nt = 1;
+    if (r.note) x.n = r.note;
+    const start = r.dep || r.noon, f = [start, r.arr || r.arrEst, r.km, A[2], B[2], A[3], B[3], 0, r.no, [A[0], A[1], B[0], B[1]], r.from, r.to, x];
+    const day = start.slice(0, 10); modes[day] ??= {}; modes[day].air = +((modes[day].air || 0) + r.km).toFixed(2);
+    return f;
+  };
+  const added = [];
+  flights.forEach((f, i) => {
+    if (usedF.has(i)) return;
+    const day = f[0].slice(0, 10);
+    for (const [j, r1] of regRows.entries()) {
+      if (usedR.has(j) || Math.abs(D(r1.date) - D(day)) > 86400e3 || km(fStart(f), AIR[r1.from]) > REG_KM || !r1.dep) continue;
+      const k = regRows.findIndex((r2, k) => !usedR.has(k) && k !== j && r2.from === r1.to && r2.dep && Date.parse(r2.dep) > Date.parse(r1.dep) && Date.parse(r2.dep) - Date.parse(r1.arr || r1.arrEst) < CONN_H * 3600e3 && km(fEnd(f), AIR[r2.to]) <= REG_KM);
+      if (k < 0) continue;
+      merge(i, j, r1.to); flights[i][12] = Object.assign(flights[i][12] || {}, { gl: 1 });
+      usedR.add(k);
+      // The connecting leg keeps its schedule only if it leaves after the first leg could have landed (GPS start plus
+      // the first leg's block time); otherwise (a delay or a rebooking) it is placed at the GPS arrival, untimed.
+      const r2 = regRows[k], leg = docRow(r2, { cx: 1 });
+      if (Date.parse(r2.dep) < Date.parse(f[0]) + ((r1.block || 60 * FS.typical([0, 0, r1.km])) - 15) * 60e3) {
+        leg[0] = leg[1] = f[1]; delete leg[12].sd; leg[12].nt = 1;
+        leg[12].n = 'The scheduled time does not fit the GPS times (a delay or a rebooking)';
+      }
+      added.push(leg);
+      regStats.split.push(day + ' ' + r1.from + '-' + r1.to + '-' + regRows[k].to);
+      break;
+    }
+  });
+  regStats.unmatchedGps = flights.filter((f, i) => !usedF.has(i));
+  regRows.forEach((r, j) => {
+    if (usedR.has(j)) return;
+    if (r.status !== 'flown') { regStats.unmatchedUnknown++; return; }
+    const dup = [...flights, ...added].find(f => Math.abs(D(f[0].slice(0, 10)) - D(r.date)) <= 86400e3 && km(fStart(f), AIR[r.from]) <= REG_KM && km(fEnd(f), AIR[r.to]) <= REG_KM);
+    if (dup) { regStats.duplicates.push(r.date + ' ' + r.from + '-' + r.to + ' ' + (r.no || r.airline) + ' (flown ' + dup[0].slice(0, 16) + (dup[8] ? ' ' + dup[8] : '') + ')'); return; }
+    added.push(docRow(r));
+  });
+  for (const f of added) { flights.push(f); regStats.documented.push(f); }
+  flights.sort((a, b) => a[0].localeCompare(b[0]));
+  console.log('Flight register: ' + regStats.matched + ' of ' + regStats.gps + ' GPS flights matched (' + regStats.numbered + ' numbers filled, ' + regStats.recoded.length + ' airport codes corrected, ' + regStats.aliased + ' with aliases, ' + regStats.split.length + ' split at a connection); ' + regStats.documented.length + ' documented flights added; ' + regStats.unmatchedUnknown + ' unconfirmed rows not used.');
+  console.log('Airport codes corrected: ' + (regStats.recoded.join(', ') || 'none'));
+  console.log('Split at a connection: ' + (regStats.split.join(', ') || 'none'));
+  console.log('GPS flights with no register row: ' + (regStats.unmatchedGps.map(f => f[0].slice(0, 10) + ' ' + (f[10] || f[3]) + '-' + (f[11] || f[4])).join(', ') || 'none'));
+  console.log('Documented flights added: ' + regStats.documented.map(f => f[0].slice(0, 10) + ' ' + f[10] + '-' + f[11] + (f[8] ? ' ' + f[8] : '')).join(', '));
+  console.log('Flown rows not added (a flight on that route within a day): ' + (regStats.duplicates.join('; ') || 'none'));
 }
 const airportsOut = Object.fromEntries(Object.entries(AIR).map(([c, a]) => [c, [a[2], a[3], a[0], a[1]]]));
 
@@ -192,13 +305,13 @@ function shortName(title, homeCity, nl) {
   return keep.join(', ') + (cities.length > keep.length ? ' +' + (cities.length - keep.length) : '');
 }
 // Airport route: AAA–BBB–CCC–AAA from the trip's flights (codes in f[10], f[11]).
-// A stop is a connection (lower-case in the string) when the next flight leaves the same airport within 8 hours.
+// A stop is a connection (lower-case in the string) when the next flight leaves the same airport within 8 hours for another airport.
 function routeOf(fl) {
   const out = [];
   fl.forEach((f, i) => {
     const a = f[10] || '?', b = f[11] || '?', nx = fl[i + 1];
     if (!out.length || out[out.length - 1].toUpperCase() !== a) out.push(a);
-    const conn = nx && nx[10] === b && Date.parse(nx[0]) - Date.parse(f[1]) < 8 * 3600e3;
+    const conn = nx && nx[10] === b && nx[11] !== a && Date.parse(nx[0]) - Date.parse(f[1]) < 8 * 3600e3; // a flight straight back is a visit, not a connection
     out.push(conn ? b.toLowerCase() : b);
   });
   return out.length >= 2 && !out.every(x => x === '?') ? out.join('–') : '';
@@ -237,6 +350,26 @@ for (const k of combined.filter(k => k.tier === 1 && k.status !== 'cancelled')) 
   const n = Math.max(0, Math.round((D(k.end) - D(k.start)) / 86400e3));
   trips.push({ id: 'doc-' + k.start, slug: 'doc-' + k.start, title: k.place, leave: k.start, back: k.end, nights: n, org: ORG(k.org), purpose: k.purpose !== 'unknown' ? k.purpose : '',
     status: 'documented', countries: String(k.country || '').split(' > '), areas: [], km: 0, flights: 0, note: '', links: [], nightsList: [], flightRows: [], documented: [k], historical: true });
+}
+// Documented flights from the register (f[12].doc) outside every trip: a run of them that leaves home and comes back
+// within 21 days becomes a documented trip, its nights counted from the flight dates. A one-way run stays a flight only.
+const cityHome = (f, k) => f[3 + k] === eraOn(f[0].slice(0, 10)).base;
+const orphans = flights.filter(f => f[12]?.doc && !trips.some(t => f[0].slice(0, 10) >= t.leave && f[0].slice(0, 10) <= t.back));
+const oneWay = [];
+for (let i = 0; i < orphans.length;) {
+  const g = [orphans[i++]];
+  while (i < orphans.length && !cityHome(g[g.length - 1], 1) && D(orphans[i][0]) - D(g[g.length - 1][0]) <= 21 * 86400e3) g.push(orphans[i++]);
+  if (!cityHome(g[0], 0) || !cityHome(g[g.length - 1], 1)) { oneWay.push(...g); continue; }
+  const leave = g[0][0].slice(0, 10), back = g[g.length - 1][0].slice(0, 10), home = eraOn(leave).base;
+  const cities = [...new Set(g.map(f => f[4]).filter(c => c !== home))], cn = Object.assign(Object.fromEntries(Object.values(geo).map(x => [x.countryCode, x.countryName])), CFG.countryNames || {});
+  trips.push({ id: 'flights-' + leave, slug: 'flights-' + leave, title: cities.join(' > ') || g[0][4], leave, back, nights: Math.round((D(back) - D(leave)) / 86400e3), org: '', purpose: '',
+    status: 'documented', countries: [...new Set(g.slice(0, -1).map(f => f[6]).filter(Boolean))].map(c => cn[c] || c), areas: [], km: 0, flights: 0, note: '', links: [], nightsList: [], flightRows: [], documented: [], historical: true, fromFlights: true });
+}
+if (oneWay.length) console.log('Documented flights with no trip (the other leg is not in your records): ' + oneWay.map(f => f[0].slice(0, 10) + ' ' + f[10] + '-' + f[11]).join(', '));
+// Documented trips list the flights on their dates too.
+for (const t of trips.filter(t => t.historical)) {
+  t.flightRows = flights.filter(f => f[0].slice(0, 10) >= t.leave && f[0].slice(0, 10) <= t.back);
+  t.flights = t.flightRows.length; t.km = +t.flightRows.reduce((a, f) => a + f[2], 0).toFixed(0); t.route = routeOf(t.flightRows);
 }
 trips.sort((a, b) => b.leave.localeCompare(a.leave));
 // text: notes and documented records (lodging, flights, places), searchable but not displayed.
@@ -442,15 +575,16 @@ function tripPage(t) {
     const ev = new Date(D(n.date).getTime() - 86400e3).toISOString().slice(0, 10);
     return `<tr><td>${range(ev, n.date)}</td><td>${esc(n.area || '—')}${n.stay ? `<small class="stay">${esc(n.stay)}</small>` : ''}</td><td>${CATN[n.category] || n.category}${n.inferred ? ` <span class="inf" title="Inferred; ${n.confidence} confidence">${n.tentative ? 'counted, pending your review' : 'inferred'}</span>` : ''}</td></tr>`;
   }).join('');
-  const fl = t.flightRows.map(f => `<li><strong>${esc(f[3])} → ${esc(f[4])}</strong><span>${fmt(f[0])}${f[8] ? ' · ' + esc(f[8]) : ''} · ${n0(f[2] / 1.609344)} mi <small>${n0(f[2])} km</small>${f[7] ? ' · detected' : ''}</span></li>`).join('');
+  const fl = t.flightRows.map(f => { const extra = [FS.delayText(f), f[12]?.n, f[12]?.al ? 'also sold as ' + f[12].al.join(', ') : ''].filter(Boolean).join(' · ');
+    return `<li><strong>${esc(f[3])} → ${esc(f[4])}</strong><span>${fmt(f[0])}${FS.label(f) ? ' · ' + esc(FS.label(f)) : ''} · ${esc(FS.durText(f))} · ${n0(f[2] / 1.609344)} mi <small>${n0(f[2])} km</small>${f[7] ? ' · detected' : ''}${f[12]?.doc ? ' · documented' : ''}</span>${extra ? `<small class="fl-extra">${esc(extra)}</small>` : ''}</li>`; }).join('');
   const links = t.links.map(l => `<li><a href="${esc(l.url)}" rel="noreferrer">${esc(l.label)} ↗</a></li>`).join('');
   const hasMap = !t.historical;
   const body = `<p class="back"><a href="../">← All trips</a></p>
 <section class="trip-head"><div class="trip-top">${tag(t)}${orgTag(t.org)}</div><h1>${esc(t.title)}</h1>
-<p class="lede">${range(t.leave, t.back)} · ${t.nights} ${t.nights === 1 ? 'night' : 'nights'}${t.countries.length ? ' · ' + esc(t.countries.join(', ')) : ''}</p>
+<p class="lede">${range(t.leave, t.back)} · ${t.nights ? t.nights + ' ' + (t.nights === 1 ? 'night' : 'nights') : 'day trip'}${t.countries.length ? ' · ' + esc(t.countries.join(', ')) : ''}</p>
 ${t.purpose ? `<p class="purpose">${esc(t.purpose)}</p>` : ''}
 ${t.status === 'proposed' ? '<p class="hint">Proposed name from your records. Confirm it on the <a href="../../review/">Review</a> page.</p>' : ''}
-${t.historical ? '<p class="hint">Documented in your records; Google had too few records for this period to place the nights.</p>' : ''}</section>
+${t.historical ? `<p class="hint">Documented in your records; Google had too few records for this period to place the nights${t.flightRows.some(f => f[12]?.doc) ? ', so they are counted from the dates of your trips and booking emails, not GPS' : ''}.</p>` : ''}</section>
 <div class="${hasMap ? 'trip-body' : 'side narrow'}">${hasMap ? `<div class="map-box"><div id="map" class="map" data-trip='${esc(JSON.stringify(tripMapData(t)))}' aria-label="Trip map"></div><p class="map-hint">Click the map to zoom with the scroll wheel.</p></div>` : ''}
 <div class="side">${t.historical ? '' : `<section class="block"><h2>Day by day</h2><p class="hint dbd-hint">Open a day to see its stops${hasMap ? ' and highlight it on the map' : ''}.</p><div class="dbd" data-dbd='${esc(JSON.stringify(dbdData(t)))}'><p class="hint">Loading the days…</p></div></section>`}
 ${t.note ? `<section class="block"><h2>Notes</h2>${t.note.split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('')}${links ? `<ul class="links">${links}</ul>` : ''}</section>` : ''}

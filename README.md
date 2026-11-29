@@ -82,6 +82,7 @@ your data folder/              (TRIPS_HOME, never in git)
 | Trips (your confirmed and dismissed trips are kept; see `site-answers.json`) | `detect-trips.py` | `trips-detected.json`, `trips-reconcile.json` |
 | Export | `export-archive.py` | `export/timeline-<date>.json`, `export/trips-archive-<date>.json` |
 | Review workbook | `build-excel.py` (needs `openpyxl`) | `<date>-trips-revision.xlsx`, `review-items.json` |
+| Flights from your emails (only with config `flights`) | `import-flights.py` | `flight-register.json` |
 | Site | `site/build.mjs` | the data folder's `public/` |
 
 ## Your own archive
@@ -104,6 +105,7 @@ Edit `trips.config.json`. Relative paths in it are read from the folder the conf
 | `site` | `title`, `brand` (the word before "/ trips"), the text about your records, `searchExamples`, `refreshHtml` and `refreshHint`. Optional: `iconDir` (your own `icon.svg` and `icon-180/192/512.png`), `sinceView` (a built-in saved view, `{"name", "from"}`), `homeBasesHtml` and `gapsHtml` (replace the generated About texts), `metroExample`, `searchPlaceholder`, `tripsPlaceholder`, `journalPlaceholder`. |
 | `countryNames` | Country names for airport codes whose country has no visit in your data (`{"XX": "Name"}`). |
 | `airports` | Path to your airports file (same shape as [`demo/airports.json`](demo/airports.json)). The build prints any flight endpoint with no airport within 60 km. |
+| `flights` | Optional flight register from your own records (booking and boarding-pass emails exported to CSV): `register` (CSV files), `aliases` (CSV files used only for codeshare numbers) and `corrections` (a JSON file of your decisions). See [Flight register](#flight-register). Without it, flights come from GPS and documented trips only. |
 | `placeAliases`, `metroMerges` | Extra search aliases ("welly" → Wellington), and areas GeoNames splits that should read as one city. |
 | `map` | Default map view: `center`, `zoom`. |
 | `tripNames` | `auto`: how unconfirmed trips are named. `"off"` (default) keeps the suggested name (the documented trip's name, otherwise the main city and country); `"gps"` uses the automatic name for trips with no documented match; `"unconfirmed"` for every unconfirmed trip. Automatic name: the route of cities where you spent the nights, in arrival order, without your home city ("Tokyo > Singapore"; cards show the three with most nights and "+N"). With no such night: the city with most days in one country, or up to three countries in arrival order; with nothing to name, the suggested name stays. Cities GeoNames names differently from you (a suburb for the city, a town for a beach) can be joined with `metroMerges`. A name you confirmed always wins. |
@@ -139,6 +141,19 @@ For the review workbook, install `openpyxl` once: `python3 -m venv ~/trips-data/
 Your answers go back in with `TRIPS_HOME=~/trips-data bash pipeline/refresh.sh --answers ~/Downloads/<answers file>` (the JSON from the site's Review page, or the filled workbook). Confirmed nights, trips and movement groups are applied; everything answered "no", and every free-text note, is listed in `review-pending.md` for you to apply by hand.
 
 Optional inputs in a work folder, carried to the next one: `calendar-travel-events.json` (calendar flights and hotels, used for doubtful nights and calendar stops), `visit-name-overrides.json` (your own names for a visit or a Google place), `places-resolved.json` (named places; see `pipeline/places-*.py`, which can ask Google Places for names by place ID with `GOOGLE_PLACES_API_KEY`; it is a paid API with a free tier).
+
+### Flight register
+
+GPS knows when a flight segment starts and ends, not which flight it was, and its segment often includes taxiing, waits on the ground or a connection. If you have your flights in a CSV (for example extracted from booking and boarding-pass emails), the config's `flights` key adds them. Columns, with a header row: `date_local, flight_no, marketing_airline, operating_airline, from_iata, to_iata, sched_dep_local, sched_arr_local, aircraft, status` (other columns are ignored and never copied); `status` is `flown`, `unknown`, `changed` or `cancelled`. The demo has an example: [`demo/flights-from-email.csv`](demo/flights-from-email.csv).
+
+- Every airport code must be in your airports file; time zones come from the GeoNames city nearest each airport.
+- Each GPS flight is matched to one row: departure date within a day, both GPS ends within 75 km of the row's airports, closest scheduled departure first. The row's flight number and airports win; a different number already on the flight is kept as an alias.
+- The scheduled gate-to-gate time becomes the flight's time on the site, with the GPS time beside it, marked when GPS ran over an hour longer. A GPS start an hour or more after the schedule shows as "scheduled 08:30, departed 10:30".
+- A GPS segment from one leg's origin to a connecting leg's destination is split into the two legs.
+- `flown` rows with no GPS flight become documented flights in their trip (counts, distance, routes; nights do not change). A round trip from home with no trip around it becomes a documented trip, its nights counted from the flight dates. A `flown` row on a route that already has a flight within a day is taken as a duplicate or rebooking and only listed in the build log.
+- `unknown` rows count only when a GPS flight confirms them; `changed` and `cancelled` rows are never loaded.
+- `aliases` files add another airline's number to a row with the same date, route and scheduled departure (a codeshare).
+- `corrections` ([example](demo/flight-corrections.json)): `set` changes fields of the one row a `match` finds, `add` adds rows, `dropGps` takes GPS flights off the site by start time (`"YYYY-MM-DDTHH:MM"`, the raw data keeps them), `nightNames` names the stay of a night by its morning date. A `note` field is shown next to the flight.
 
 ### 4. Deploy behind Cloudflare Access
 

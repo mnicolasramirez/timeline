@@ -300,7 +300,8 @@
         if (c.from && (day < c.from || day > c.to)) return false;
         if (c.orgs.length && !orgHit(idx.tripsOn(day), c.orgs)) return false;
         if (c.places.length && !groupsHit(c, function (p) { return p.level === 'country' ? (f[5] === p.code || f[6] === p.code) : (f[3] === p.value || f[4] === p.value); })) return false;
-        var txt = norm(f[3] + ' ' + f[4] + ' ' + (f[8] || '') + ' ' + String(f[8] || '').replace(/\s+/g, '')).split(' ');
+        var x = f[12] || {}, nos = [f[8] || ''].concat(x.al || []);
+        var txt = norm(f[3] + ' ' + f[4] + ' ' + (f[10] || '') + ' ' + (f[11] || '') + ' ' + (x.air || '') + ' ' + nos.join(' ') + ' ' + nos.map(function (n) { return n.replace(/\s+/g, ''); }).join(' ')).split(' ');
         return c.kws.every(function (k) { return txt.some(function (w) { return wordMatch(k, w); }); });
       }).reverse();
     }

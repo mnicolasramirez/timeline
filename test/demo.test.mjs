@@ -172,3 +172,47 @@ test('the demo archive counts days per country and names the GPS-only trip autom
   const built = J(path.join(pub, 'data', 'trips.json')).find(t => t.leave === '2023-10-20');
   assert.equal(built.title, 'Geelong');                                 // tripNames.auto = "gps" in the example config
 });
+
+// ---------- flight register from booking emails (pipeline/import-flights.py + site/build.mjs) ----------
+test('the flight register fills numbers, schedules, delays and codeshares, and never loads changed or cancelled rows', () => {
+  const fl = J(path.join(pub, 'data', 'flights.json'));
+  const by = no => fl.find(f => f[8] === no);
+  const moving = fl.find(f => f[0].startsWith('2024-06-30'));
+  assert.equal(moving[8], 'EX 410');                                   // GPS had no number
+  assert.deepEqual([moving[12].b, moving[12].sd, moving[12].n], [190, '13:00', 'Moving day']);
+  assert.deepEqual(by('EX 101')[12].al, ['PA 9101']);                   // same departure: a codeshare
+  assert.ok(!fl.some(f => (f[12].al || []).includes('PA 9410')));       // another departure time: a rebooking, not a codeshare
+  assert.equal(by('EX 501')[12].gl, 1);                                 // GPS 10h30 for an 8h30 schedule: marked
+  assert.equal(by('EX 901')[12].dl, 120);                               // left two hours late
+  assert.equal(by('EX 404')[12].b, 190);                                // an "unknown" row that GPS confirms
+  for (const no of ['EX 400', 'EX 403', 'EX 777']) assert.ok(!by(no), no + ' should not be loaded'); // changed, cancelled, unconfirmed
+  // Nothing from the emails themselves reaches the work folder or the site.
+  for (const p of [path.join(work, 'flight-register.json'), path.join(pub, 'data', 'flights.json')]) {
+    const s = fs.readFileSync(p, 'utf8');
+    for (const w of ['bookings@example.com', 'Your Example Air booking', 'Economy']) assert.ok(!s.includes(w), w + ' in ' + p);
+  }
+});
+
+test('flights in the emails but not in GPS are documented flights; the trip and its nights stay as they were', () => {
+  const fl = J(path.join(pub, 'data', 'flights.json'));
+  const day = fl.filter(f => f[0].startsWith('2024-02-06'));
+  assert.deepEqual(day.map(f => [f[8], f[10], f[11], f[12].doc]), [['EX 305', 'AKL', 'WLG', 1], ['EX 306', 'WLG', 'AKL', 1]]);
+  const t = J(path.join(pub, 'data', 'trips.json')).find(x => x.id === 'trip-2024-02-05');
+  assert.deepEqual([t.flights, t.nights], [4, 3]);
+  const page = fs.readFileSync(path.join(pub, 'trips', 'trip-2024-02-05', 'index.html'), 'utf8');
+  assert.match(page, /EX 306 · 1h 05m scheduled · no GPS/);
+  assert.match(page, /From the boarding pass/);
+});
+
+test('a round trip from the emails before the GPS data becomes a documented trip, nights from the flight dates', () => {
+  const t = J(path.join(pub, 'data', 'trips.json')).find(x => x.id === 'flights-2022-11-10');
+  assert.deepEqual([t.title, t.status, t.flights, t.nights, t.route], ['Sydney', 'documented', 2, 2, 'MEL–SYD–MEL']);
+  const page = fs.readFileSync(path.join(pub, 'trips', 'flights-2022-11-10', 'index.html'), 'utf8');
+  assert.match(page, /counted from the dates of your trips and booking emails, not GPS/);
+  assert.match(page, /about 1h 29m, typical for the distance · no GPS/);
+});
+
+test('a night named in the flight corrections shows that name', () => {
+  const page = fs.readFileSync(path.join(pub, 'trips', 'trip-2023-07-01', 'index.html'), 'utf8');
+  assert.match(page, /Hotel near Shinjuku \(renamed\)/);
+});

@@ -37,6 +37,11 @@
   },
   "map": { "center": [-30, 150], "zoom": 3 },
   "airports": "demo/airports.json",
+  "flights": {
+    "register": ["demo/flights-from-email.csv"],
+    "aliases": ["demo/flights-other-mailbox.csv"],
+    "corrections": "demo/flight-corrections.json"
+  },
   "review": {
     "labels": { "base": "Casa", "domestic": "En el país, fuera de la ciudad", "returnEs": "volviste a casa", "returnEn": "came back home" },
     "possibleTrips": {}

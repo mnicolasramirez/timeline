@@ -157,9 +157,15 @@ else
   say "  Review workbook                             skipped (openpyxl is not installed; see the README)"; XLSX=""
 fi
 
+if [ -n "$($H config flights.register)" ]; then
+  run "Flights from your emails"   $PY "$P/import-flights.py" "$W" "$REF"
+  grep -E '^[0-9]+ register rows usable|^Flown row with an airport missing|^Correction matches' "$LOG" | tail -3 | sed 's/^/    /'
+else rm -f "$W/flight-register.json"
+fi
 ANS="$W/site-answers.json"
 [ -e "$ANS" ] || ANS=$(ls "$W"/answers-*.json 2>/dev/null | sort | tail -1)
 run "Building the site"            node "$REPO/site/build.mjs" "$W" "$W/assets-refreshed" ${ANS:+"$ANS"}
+grep -E '^Flight register:|^Flown rows not added|^Documented flights with no trip' "$LOG" | tail -3 | sed 's/^/    /'
 
 # --- 4. Preview ---------------------------------------------------------------
 if [ "$PREVIEW" = 1 ]; then

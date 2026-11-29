@@ -12,6 +12,10 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function n0(x) { return Math.round(x || 0).toLocaleString('en-US'); }
   function fmt(d) { var x = new Date(d.slice(0, 10) + 'T12:00:00Z'); return MON[x.getUTCMonth()] + ' ' + x.getUTCDate() + ', ' + x.getUTCFullYear(); }
+  // Flight rows (data/flights.json): local departure time ('' for a documented flight with no time) and its number,
+  // or the airline when the number is unknown. f[12] is described in flightstats.js.
+  function ftime(f) { return f[12] && f[12].nt ? '' : f[0].slice(11, 16); }
+  function flabel(f) { return f[8] || (f[12] && f[12].air) || ''; }
   function fmtShort(d) { var x = new Date(d.slice(0, 10) + 'T12:00:00Z'); return MON[x.getUTCMonth()] + ' ' + x.getUTCDate(); }
   function rangeTxt(a, b) { return a === b ? fmt(a) : (a.slice(0, 4) === b.slice(0, 4) ? fmtShort(a) + ' – ' + fmt(b) : fmt(a) + ' – ' + fmt(b)); }
   function spanTxt(a, b) { return a === b ? fmt(a) : a.slice(0, 7) === b.slice(0, 7) ? fmtShort(a) + '–' + (+b.slice(8, 10)) + ', ' + b.slice(0, 4) : rangeTxt(a, b); }
@@ -509,7 +513,7 @@
         var fcard = function (label, f) {
           if (!f) return '';
           var A = airports[f[10]] || [f[3]], B = airports[f[11]] || [f[4]];
-          return '<div class="fcard"><div class="fh"><strong>' + label + '</strong><span>' + esc(f[8] || 'Flight') + ' · ' + fmt(f[0]) + '</span></div><div class="fr"><div><div class="code">' + esc(f[10] || '—') + '</div><div class="city">' + esc(A[0]) + '</div></div><div class="mid">— ' + FS.hm(FS.hours(f)) + (FS.estimated(f) ? '*' : '') + ' —<small>' + (FS.estimated(f) ? 'typical for the distance' : 'gate to gate · typical ' + FS.hm(FS.typical(f))) + '</small><small>' + mi(f[2]) + ' mi · ' + n0(f[2]) + ' km</small></div><div><div class="code">' + esc(f[11] || '—') + '</div><div class="city">' + esc(B[0]) + '</div></div></div></div>';
+          return '<div class="fcard"><div class="fh"><strong>' + label + '</strong><span>' + esc(FS.label(f) || 'Flight') + ' · ' + fmt(f[0]) + '</span></div><div class="fr"><div><div class="code">' + esc(f[10] || '—') + '</div><div class="city">' + esc(A[0]) + '</div></div><div class="mid">— ' + FS.hm(FS.hours(f)) + (FS.estimated(f) ? '*' : '') + ' —<small>' + (FS.scheduled(f) ? 'scheduled, gate to gate · ' + esc(FS.gpsText(f)) : FS.info(f).doc ? 'typical for the distance · no GPS' : FS.estimated(f) ? 'typical for the distance' : 'gate to gate by GPS · typical ' + FS.hm(FS.typical(f))) + '</small>' + (FS.delayText(f) ? '<small>' + esc(FS.delayText(f)) + '</small>' : '') + '<small>' + mi(f[2]) + ' mi · ' + n0(f[2]) + ' km</small></div><div><div class="code">' + esc(f[11] || '—') + '</div><div class="city">' + esc(B[0]) + '</div></div></div></div>';
         };
         var marks = s.airportList.map(function (r) { var a = airports[r[0]]; return a ? [a[2], a[3], r[1], r[0] + ' · ' + apName(r[0]) + '\n' + r[1] + (r[1] === 1 ? ' arrival' : ' arrivals') + ' (connections not counted)'] : null; }).filter(Boolean);
         var crop = cropFor(marks);
@@ -544,7 +548,7 @@
           card('w6', 'Flight types', '<div class="urow"><div><div class="umed">' + s.types.domestic + '</div><span>domestic</span></div><span class="sep"></span><div><div class="umed">' + s.types.international + '</div><span>international</span></div><span class="sep"></span><div><div class="umed">' + s.types.longhaul + '</div><span>of them long haul</span></div></div><div style="margin-top:16px">' + FS.barsHtml([['Domestic', s.types.domestic, typeTip('Domestic', 'domestic', 'same country at both ends')], ['International', s.types.international, typeTip('International', 'international')], ['Long haul', s.types.longhaul, typeTip('Long haul', 'longhaul', '6 hours or more')]], { fmt: pct, max: s.flights, splitLast: true }) + '</div><p class="unote" style="margin-top:10px">Domestic and international add up to all flights. Long haul (6 hours or more, gate to gate) is counted within them.</p>') +
           card('w3', 'Flight time', '<div class="ubig">' + s.hours.toFixed(1) + '<small>hours</small></div><p class="usub">Gate to gate · <span class="umed">' + FS.hm(s.avgHours) + '</span> average per flight · ' + (s.hours / 24).toFixed(1) + ' days</p>') +
           card('w3', 'Flight distance', '<div class="ubig">' + mi(s.km) + '<small>miles</small></div><p class="usub">' + n0(s.km) + ' km · ' + n0(s.avgMiles) + ' mi average per flight</p><div class="equal">That’s equal to…<br><b>' + s.earths.toFixed(1) + '×</b>trips around the Earth</div>') +
-          card('w6', 'Flight length' + seg('len', [['time', 'Time'], ['dist', 'Distance']]), fcard('Longest flight', lf[0]) + fcard('Shortest flight', lf[1]) + '<p class="unote" style="margin-top:8px">Times are gate to gate from GPS: they include taxiing, so they run longer than the time in the air and often a little longer than the schedule. “Typical” is a usual scheduled time for the distance; * marks a flight where GPS was clearly off and the typical time is used.</p>') +
+          card('w6', 'Flight length' + seg('len', [['time', 'Time'], ['dist', 'Distance']]), fcard('Longest flight', lf[0]) + fcard('Shortest flight', lf[1]) + '<p class="unote" style="margin-top:8px">Times are the airline’s scheduled gate-to-gate time when the flight is in your booking emails, with the GPS time beside it (GPS segments can include taxiing, waits on the ground or a connection). Without a schedule the GPS time is used. “Typical” is a usual scheduled time for the distance; * marks a flight where GPS was clearly off or missing and the typical time is used.</p>') +
           list('w4', 'Airports', s.airportList.length, 'total', s.airportList.map(function (r) { return [r[0], r[1], r[0] + ' · ' + apName(r[0]) + '\n' + r[1] + (r[1] === 1 ? ' arrival' : ' arrivals') + ' · ' + share(r[1], arrivals) + ' of arrivals\nConnections under 8 hours not counted']; }), 'airports', 'Connections under 8 hours count as one visit') +
           list('w4', 'Routes', s.routeList.length, 'total', s.routeList.map(function (r) { var a = rt[r[0]] || { h: 0, km: 0, typ: 0 }; return [r[0], r[1], r[0] + '\n' + r[1] + (r[1] === 1 ? ' flight' : ' flights') + ' · ' + pct(r[1]) + ' of all flights\nAverage ' + FS.hm(a.h / r[1]) + ' gate to gate (typical ' + FS.hm(a.typ / r[1]) + ')\n' + dst(a.km / r[1]) + ' each']; }), 'routes') +
           list('w4', 'Cities', s.cityList.length, 'visited', s.cityList.map(function (r) { return [r[0], r[1], r[0] + '\n' + r[1] + (r[1] === 1 ? ' arrival' : ' arrivals') + ' · ' + share(r[1], cityVisits) + ' of arrivals']; }), 'cities', 'Connections under 8 hours count as one visit') +
@@ -563,7 +567,7 @@
         var rows = current.rows.map(function (r) { var o = []; r.forEach(function (x, i) { if (D[i]) o.push(Math.round(x / MI), Math.round(x)); else o.push(x); }); return o; });
         csv([head].concat(rows), 'trips-' + grp.value + '-' + b[0] + '-to-' + b[1] + '.csv');
       });
-      $('[data-flightcsv]').addEventListener('click', function () { var b = period.bounds(); csv([['Departure', 'Arrival', 'From', 'To', 'From country', 'To country', 'Miles', 'Km', 'Flight', 'Detected automatically']].concat(flights.filter(function (f) { return inR(f[0].slice(0, 10), b); }).map(function (f) { return [f[0], f[1], f[3], f[4], f[5], f[6], Math.round(f[2] / MI), f[2], f[8], f[7] ? 'yes' : '']; })), 'flights-' + b[0] + '-to-' + b[1] + '.csv'); });
+      $('[data-flightcsv]').addEventListener('click', function () { var b = period.bounds(); csv([['Departure', 'Arrival', 'From', 'To', 'From country', 'To country', 'Miles', 'Km', 'Flight', 'Detected automatically', 'From airport', 'To airport', 'Scheduled departure', 'Scheduled minutes', 'Minutes late', 'GPS minutes', 'Documented, no GPS', 'Other numbers']].concat(flights.filter(function (f) { return inR(f[0].slice(0, 10), b); }).map(function (f) { var x = FS.info(f); return [x.nt ? f[0].slice(0, 10) : f[0], x.doc ? '' : f[1], f[3], f[4], f[5], f[6], Math.round(f[2] / MI), f[2], FS.label(f), f[7] ? 'yes' : '', f[10] || '', f[11] || '', x.sd || '', x.b || '', x.dl || '', x.doc ? '' : Math.round(FS.gpsHours(f) * 60), x.doc ? 'yes' : '', (x.al || []).join(' ')]; })), 'flights-' + b[0] + '-to-' + b[1] + '.csv'); });
       render();
     }).catch(function (e) { fail($('[data-table]'), e); });
   }
@@ -642,7 +646,7 @@
     var nn = ctx.nightBy[addDays(day, 1)], trip = ctx.trips.find(function (t) { return t.leave <= day && t.back > day; });
     var night = nn ? CATS[nn[1]] + (nn[2] >= 0 && nn[1] !== 'B' ? ' · ' + ctx.places[nn[2]][1] : '') : '';
     return '<article class="day" id="d-' + day + '"><header><h3>' + (link ? '<a href="' + link + '">' + fmt(day) + '</a>' : fmt(day)) + '</h3>' + (trip ? '<a class="tag doc" href="' + ROOT + 'trips/' + trip.id + '/" title="' + esc(trip.title) + '">' + esc(tripLabel(trip)) + '</a>' : '') + (night ? '<span class="night">Night: ' + esc(night) + '</span>' : '') + '</header>' +
-      (fl.length ? '<ul class="dayfl">' + fl.map(function (f) { return '<li>✈ ' + hl(f[3]) + ' → ' + hl(f[4]) + ' · ' + f[0].slice(11, 16) + (f[8] ? ' · ' + hl(f[8]) : '') + '</li>'; }).join('') + '</ul>' : '') +
+      (fl.length ? '<ul class="dayfl">' + fl.map(function (f) { return '<li>✈ ' + hl(f[3]) + ' → ' + hl(f[4]) + (ftime(f) ? ' · ' + ftime(f) : '') + (flabel(f) ? ' · ' + hl(flabel(f)) : '') + '</li>'; }).join('') + '</ul>' : '') +
       (ctx.mapKey ? '<div class="daygrid"><div>' + stopsHtml(stops, hl) + '</div><div class="daymap" data-daymap="' + ctx.mapKey + '" aria-label="Map of the day"></div></div>' : stopsHtml(stops, hl)) + '</article>';
   }
   function focusDay(day) {
@@ -669,7 +673,7 @@
   function tripCardHtml(t, href, note) {
     var tag = t.status === 'confirmed' ? '<span class="tag ok">Confirmed</span>' : t.status === 'documented' ? '<span class="tag doc">Documented</span>' : '<span class="tag">Unconfirmed</span>';
     var where = t.purpose || (t.areas.length ? t.areas.join(' · ') : t.countries.join(', '));
-    return '<a class="card trip" href="' + href + '"><div class="trip-top">' + tag + (t.org ? '<span class="org">' + esc(t.org) + '</span>' : '') + '</div>' + tripNameHtml(t) + '<p class="when">' + rangeTxt(t.leave, t.back) + ' · ' + t.nights + (t.nights === 1 ? ' night' : ' nights') + '</p><p class="where">' + esc(where) + '</p>' + (t.flights ? '<p class="meta">' + t.flights + (t.flights === 1 ? ' flight' : ' flights') + ' · ' + dist(t.km) + '</p>' : '') + (note ? '<p class="meta visited">' + note + '</p>' : '') + '</a>';
+    return '<a class="card trip" href="' + href + '"><div class="trip-top">' + tag + (t.org ? '<span class="org">' + esc(t.org) + '</span>' : '') + '</div>' + tripNameHtml(t) + '<p class="when">' + rangeTxt(t.leave, t.back) + ' · ' + (t.nights ? t.nights + (t.nights === 1 ? ' night' : ' nights') : 'day trip') + '</p><p class="where">' + esc(where) + '</p>' + (t.flights ? '<p class="meta">' + t.flights + (t.flights === 1 ? ' flight' : ' flights') + ' · ' + dist(t.km) + '</p>' : '') + (note ? '<p class="meta visited">' + note + '</p>' : '') + '</a>';
   }
   // Places visited on a trip whose names match the query words (shown on the card, highlighted).
   function visitedNote(idx, t, kws) {
@@ -687,7 +691,7 @@
   }
   function flightLi(f, kws) {
     var hl = function (s) { return kws.length ? TS.highlight(s, kws) : esc(s); }, day = f[0].slice(0, 10);
-    return '<li><strong>' + hl(f[3]) + ' → ' + hl(f[4]) + '</strong><span><a href="' + ROOT + 'journal/#m=' + day.slice(0, 7) + '&d=' + day + '">' + fmt(day) + '</a> · ' + f[0].slice(11, 16) + (f[8] ? ' · ' + hl(f[8]) : '') + ' · ' + dist(f[2]) + (f[7] ? ' · detected' : '') + '</span></li>';
+    return '<li><strong>' + hl(f[3]) + ' → ' + hl(f[4]) + '</strong><span><a href="' + ROOT + 'journal/#m=' + day.slice(0, 7) + '&d=' + day + '">' + fmt(day) + '</a>' + (ftime(f) ? ' · ' + ftime(f) : '') + (flabel(f) ? ' · ' + hl(flabel(f)) : '') + ' · ' + dist(f[2]) + (f[7] ? ' · detected' : '') + (f[12] && f[12].doc ? ' · documented' : '') + '</span></li>';
   }
   function searchData() {
     return Promise.all([load('meta.json'), load('places.json'), load('visits.json'), load('nights.json'), load('flights.json'), load('trips.json'), loadNamed(), loadCalendar()]).then(function (d) {
@@ -873,7 +877,7 @@
         var nn = cfg.nights[addDays(day, 1)];
         var syn = fl.length ? '✈ ' + fl.map(function (f) { return f[3] + ' → ' + f[4]; }).join(', ') : cities.slice(0, 3).join(' · ');
         return '<details class="dday" data-day="' + day + '"><summary><span class="dn">Day ' + (i + 1) + '</span><span class="dd">' + wday(day) + ', ' + fmtShort(day) + '</span><span class="ds">' + esc(syn || 'No records') + '</span></summary><div class="dbody">' +
-          (fl.length ? '<ul class="dayfl">' + fl.map(function (f) { return '<li>✈ ' + esc(f[3]) + ' → ' + esc(f[4]) + ' · ' + f[0].slice(11, 16) + (f[8] ? ' · ' + esc(f[8]) : '') + ' · ' + dist(f[2]) + '</li>'; }).join('') + '</ul>' : '') +
+          (fl.length ? '<ul class="dayfl">' + fl.map(function (f) { return '<li>✈ ' + esc(f[3]) + ' → ' + esc(f[4]) + (ftime(f) ? ' · ' + ftime(f) : '') + (flabel(f) ? ' · ' + esc(flabel(f)) : '') + ' · ' + dist(f[2]) + '</li>'; }).join('') + '</ul>' : '') +
           (stopsHtml(st, esc) || '<p class="hint">No stops recorded.</p>') +
           (nn ? '<p class="dnight">Night: ' + (nn[1] ? '<strong>' + esc(nn[1]) + '</strong>' + (nn[0] ? ' · ' + esc(nn[0]) : '') : esc(nn[0] || '—')) + (nn[3] ? ' <span class="inf">' + esc(nn[3]) + '</span>' : '') + '</p>' : '') +
           '<p class="dlinks"><a href="' + ROOT + 'journal/#m=' + day.slice(0, 7) + '&d=' + day + '">Open in the Journal</a>' + (map ? ' · <button type="button" class="linkbtn" data-showmap>Show on map</button>' : '') + '</p></div></details>';

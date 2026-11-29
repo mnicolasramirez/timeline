@@ -1,8 +1,10 @@
 'use strict';
 /* Flight journey statistics: flights, airports, routes, distances and times, in the style of airline apps' yearly summaries.
    Pure functions over data/flights.json rows:
-   f = [start, end, km, fromMetro, toMetro, fromCC, toCC, auto, flightNo, [lat,lon,lat,lon], fromCode, toCode]
-   A connection (arrival followed by a departure from the same airport within 8 hours) is not a visit. */
+   f = [start, end, km, fromMetro, toMetro, fromCC, toCC, auto, flightNo, [lat,lon,lat,lon], fromCode, toCode, info]
+   info (0 when absent) comes from your booking emails: b scheduled block minutes, sd scheduled departure "HH:MM",
+   dl minutes late, gl GPS segment longer than the flight, al other numbers, air airline, doc no GPS, nt no time.
+   A connection (arrival followed by a departure from the same airport within 8 hours, to somewhere else) is not a visit. */
 (function (root) {
   var MI = 1.609344, EARTH_MI = 24901, CONN_MS = 8 * 3600e3, LONG_HAUL_H = 6;
   var WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -14,11 +16,27 @@
   // (taxi, sometimes boarding) and ends after taxi-in, so it runs longer than the time in the air and usually a bit
   // longer than the airline's schedule. typical() is a rough scheduled (block) time for the distance: 0.6 h + 800 km/h.
   // GPS start/end sometimes swallow a layover or miss the taxi; when the GPS time is far from typical, typical is used.
+  // With a scheduled block time from your booking emails (info.b), that is the flight's time and GPS is secondary.
+  // A documented flight (info.doc: in your emails, not in GPS) without a schedule uses the typical time.
   function estHours(f) { return 0.6 + f[2] / 800; }
   function typical(f) { return estHours(f); }
+  function info(f) { return (f && f[12]) || {}; }
   function gpsHours(f) { return Math.max(0, (Date.parse(f[1]) - Date.parse(f[0])) / 3600e3); }
-  function hours(f) { var g = gpsHours(f), e = estHours(f); return g > e * 1.35 + 0.5 || g < e * 0.6 ? e : g; }
-  function estimated(f) { return hours(f) !== gpsHours(f); }
+  function hours(f) { var x = info(f); if (x.b) return x.b / 60; var g = gpsHours(f), e = estHours(f); if (x.doc) return e; return g > e * 1.35 + 0.5 || g < e * 0.6 ? e : g; }
+  function estimated(f) { var x = info(f); if (x.b) return false; if (x.doc) return true; return hours(f) !== gpsHours(f); }
+  function scheduled(f) { return !!info(f).b; }
+  function label(f) { return f[8] || info(f).air || ''; }
+  function timeOf(f) { return info(f).nt ? '' : f[0].slice(11, 16); }
+  // "scheduled 07:43, departed 10:53" when GPS left an hour or more after the schedule.
+  function delayText(f) { var x = info(f); return x.dl && x.sd ? 'scheduled ' + x.sd + ', departed ' + f[0].slice(11, 16) : ''; }
+  function gpsText(f) { var x = info(f); return x.doc ? 'no GPS' : 'GPS ' + hm(gpsHours(f)) + (x.gl ? ', with time on the ground' : ''); }
+  // One line: the main time, then GPS as secondary.
+  function durText(f) {
+    var x = info(f);
+    if (x.b) return hm(x.b / 60) + ' scheduled · ' + gpsText(f);
+    if (x.doc) return 'about ' + hm(hours(f)) + ', typical for the distance · no GPS';
+    return hm(hours(f)) + (estimated(f) ? ', typical for the distance (GPS was off)' : ' gate to gate by GPS');
+  }
   function inc(o, k, n) { o[k] = (o[k] || 0) + (n || 1); }
   function sorted(o) { return Object.keys(o).map(function (k) { return [k, o[k]]; }).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); }); }
 
@@ -35,7 +53,7 @@
       if (h >= LONG_HAUL_H) { s.types.longhaul++; s.typeHours.longhaul += h; s.typeKm.longhaul += f[2]; }
       var a = f[10] || '', b = f[11] || '';
       if (a && b) inc(s.routes, a + ' – ' + b);
-      var conn = nx && b && nx[10] === b && Date.parse(nx[0]) - Date.parse(f[1]) < CONN_MS;
+      var conn = nx && b && nx[10] === b && nx[11] !== a && Date.parse(nx[0]) - Date.parse(f[1]) < CONN_MS; // straight back: a visit
       if (conn) s.connections++;
       else if (b) { inc(s.airports, b); var ap = airports[b]; inc(s.cities, ap ? ap[0] + ', ' + ap[1] : f[4]); }
       var touched = {}; if (f[5]) touched[f[5]] = 1; if (f[6]) touched[f[6]] = 1;
@@ -115,5 +133,6 @@
       return '<span class="fc' + (r[1] ? '' : ' empty') + '"' + tipAttrs(r[2]) + '><span class="fc-bar">' + (r[1] ? '<b class="fc-n">' + r[1] + '</b><i style="height:' + (r[1] / nice * 100).toFixed(1) + '%"></i>' : '') + '</span><em>' + esc(r[0]) + '</em></span>';
     }).join('') + '</div>';
   }
-  root.FlightStats = { esc: esc, compute: compute, buckets: buckets, typical: typical, tipAttrs: tipAttrs, hours: hours, estimated: estimated, hm: hm, worldSvg: worldSvg, barsHtml: barsHtml, columnsHtml: columnsHtml, monthLabel: monthLabel, WD: WD, MI: MI, EARTH_MI: EARTH_MI, LONG_HAUL_H: LONG_HAUL_H };
+  root.FlightStats = { esc: esc, compute: compute, buckets: buckets, typical: typical, tipAttrs: tipAttrs, hours: hours, estimated: estimated, hm: hm,
+    gpsHours: gpsHours, scheduled: scheduled, label: label, timeOf: timeOf, delayText: delayText, gpsText: gpsText, durText: durText, info: info, worldSvg: worldSvg, barsHtml: barsHtml, columnsHtml: columnsHtml, monthLabel: monthLabel, WD: WD, MI: MI, EARTH_MI: EARTH_MI, LONG_HAUL_H: LONG_HAUL_H };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,11 @@
+{
+  "_about": "The demo person's decisions on their flight register: \"set\" changes fields of the one row that matches, \"add\" adds a row (same column names), \"dropGps\" takes GPS flights off the site by start time, \"nightNames\" names the stay of a night (morning date). \"note\" is shown on the site; \"why\" is for the record only.",
+  "set": [
+    { "match": { "date_local": "2024-06-30", "flight_no": "EX 410" }, "set": { "note": "Moving day" }, "why": "the move to Wellington" }
+  ],
+  "add": [
+    { "date_local": "2024-02-06", "flight_no": "EX 306", "operating_airline": "Example Air", "from_iata": "WLG", "to_iata": "AKL", "sched_dep_local": "17:00", "sched_arr_local": "18:05", "status": "flown", "note": "From the boarding pass", "why": "no email for the way back" }
+  ],
+  "dropGps": [],
+  "nightNames": { "2023-07-02": "Hotel near Shinjuku (renamed)" }
+}
