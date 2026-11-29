@@ -50,13 +50,18 @@ def main(args):
     orphan_reviews=set(state['reviews'])-new_movement_ids
     if orphan_reviews: raise ValueError('Saved reviews need explicit reconciliation: '+str(sorted(orphan_reviews)))
     old_visits={v['id']:v for v in old['visits']}; replacements=[]; tail_dropped=[]
+    # Google re-segments the last hours of an export (open visit, last flight, last path) in the next one.
+    # A removed row counts as tail when it starts on the old export's last day or ends within 24 h of its
+    # last timestamp; anything with a saved review or place name still needs manual reconciliation.
+    last_end=max((r['endTime'] for r in before),key=ms) if before else None
     for h in removed:
         row=oldhash[h]
         candidates=[(nh,r) for nh,r in newhash.items() if nh in added and 'visit' in r and 'visit' in row and r['startTime']==row['startTime'] and r['visit']['topCandidate']['placeID']==row['visit']['topCandidate']['placeID']]
         if len(candidates)!=1:
             tail_day=max(r['endTime'] for r in before)[:10]
+            in_tail=row['startTime'][:10]>=tail_day or ms(row['endTime'])>=ms(last_end)-24*3600*1000
             rid=('google-visit-' if 'visit' in row else 'google-activity-')+h[:20]
-            if row['startTime'][:10]>=tail_day and rid not in state['reviews'] and rid not in state.get('placeNames',{}):
+            if in_tail and rid not in state['reviews'] and rid not in state.get('placeNames',{}):
                 tail_dropped.append({'id':rid,'start':row['startTime'],'kind':[k for k in ('visit','activity','timelinePath') if k in row][0]}); continue
             raise ValueError('Removed source row needs manual reconciliation: '+h)
         nh,nr=candidates[0]; oldid='google-visit-'+h[:20]; newid='google-visit-'+nh[:20]
