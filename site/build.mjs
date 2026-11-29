@@ -371,6 +371,40 @@ for (const t of trips.filter(t => t.historical)) {
   t.flightRows = flights.filter(f => f[0].slice(0, 10) >= t.leave && f[0].slice(0, 10) <= t.back);
   t.flights = t.flightRows.length; t.km = +t.flightRows.reduce((a, f) => a + f[2], 0).toFixed(0); t.route = routeOf(t.flightRows);
 }
+// Nights from your records: a documented trip (no GPS for its dates) places its nights by its flights. The night after
+// a day is in the city where that day's last flight landed (or the last flight before it), and in the air when that
+// flight lands the next day. Only nights GPS has nothing for (no row, unknown, no data) are filled, so they show on the
+// map, in Statistics and on the trip page; they are marked as from your records (n[5] = 2).
+{
+  const addDay = (d, k = 1) => new Date(D(d).getTime() + k * 864e5).toISOString().slice(0, 10);
+  const byDate = Object.fromEntries(nights.map((n, i) => [n[0], i]));
+  const cname = Object.fromEntries(Object.values(geo).map(x => [x.countryCode, x.countryName]));
+  const homeCC = base => (CFG.homes || []).find(h => h.name === base)?.country || '';
+  const placeOf = code => {
+    const a = AIR[code]; let i = places.findIndex(p => p[1] === a[2] && p[3] === a[3]);
+    if (i < 0) { i = places.length; places.push([a[2], a[2], '', a[3], (CFG.countryNames || {})[a[3]] || cname[a[3]] || a[3], a[0], a[1]]); }
+    return i;
+  };
+  let filled = 0;
+  for (const t of trips.filter(t => t.historical && t.flightRows.length && !t.nightsList.length)) {
+    for (let d = addDay(t.leave); d <= t.back; d = addDay(d)) {
+      const eve = addDay(d, -1), last = t.flightRows.filter(f => f[0].slice(0, 10) <= eve).pop();
+      if (!last || !AIR[last[11]]) continue;
+      const landed = last[12]?.nt ? last[0].slice(0, 10) : last[1].slice(0, 10), era = eraOn(d);
+      const air = landed > eve, city = AIR[last[11]][2];
+      if (!air && city === era.base) continue; // back home
+      const cat = air ? 'transit_away' : last[6] === homeCC(era.base) ? 'domestic' : 'foreign';
+      const i = byDate[d];
+      if (i != null && !['U', 'N'].includes(nights[i][1])) continue; // GPS (or an inference) already places this night
+      const row = [d, CAT[cat], air ? -1 : placeOf(last[11]), eraIdx(era.base), 0, 2];
+      if (i != null) nights[i] = row; else nights.push(row);
+      t.nightsList.push({ date: d, category: cat, area: air ? '' : city, stay: '', inferred: false, fromRecords: true });
+      filled++;
+    }
+  }
+  nights.sort((a, b) => a[0].localeCompare(b[0]));
+  if (filled) console.log('Nights from your records (documented trips, placed by their flights): ' + filled);
+}
 trips.sort((a, b) => b.leave.localeCompare(a.leave));
 // text: notes and documented records (lodging, flights, places), searchable but not displayed.
 const recText = t => [t.note, ...(t.documented || []).flatMap(d => [d.place, d.purpose, d.lodging, d.flights, d.notes])].filter(x => x && x !== 'unknown').join(' ').replace(/\s+/g, ' ').slice(0, 2000);
@@ -573,7 +607,7 @@ function dbdData(t) {
 function tripPage(t) {
   const rows = t.nightsList.map(n => {
     const ev = new Date(D(n.date).getTime() - 86400e3).toISOString().slice(0, 10);
-    return `<tr><td>${range(ev, n.date)}</td><td>${esc(n.area || '—')}${n.stay ? `<small class="stay">${esc(n.stay)}</small>` : ''}</td><td>${CATN[n.category] || n.category}${n.inferred ? ` <span class="inf" title="Inferred; ${n.confidence} confidence">${n.tentative ? 'counted, pending your review' : 'inferred'}</span>` : ''}</td></tr>`;
+    return `<tr><td>${range(ev, n.date)}</td><td>${esc(n.area || '—')}${n.stay ? `<small class="stay">${esc(n.stay)}</small>` : ''}</td><td>${CATN[n.category] || n.category}${n.inferred ? ` <span class="inf" title="Inferred; ${n.confidence} confidence">${n.tentative ? 'counted, pending your review' : 'inferred'}</span>` : ''}${n.fromRecords ? ' <span class="inf" title="Placed by the flights in your records; no GPS for this night">from your records</span>' : ''}</td></tr>`;
   }).join('');
   const fl = t.flightRows.map(f => { const extra = [FS.delayText(f), f[12]?.n, f[12]?.al ? 'also sold as ' + f[12].al.join(', ') : ''].filter(Boolean).join(' · ');
     return `<li><strong>${esc(f[3])} → ${esc(f[4])}</strong><span>${fmt(f[0])}${FS.label(f) ? ' · ' + esc(FS.label(f)) : ''} · ${esc(FS.durText(f))} · ${n0(f[2] / 1.609344)} mi <small>${n0(f[2])} km</small>${f[7] ? ' · detected' : ''}${f[12]?.doc ? ' · documented' : ''}</span>${extra ? `<small class="fl-extra">${esc(extra)}</small>` : ''}</li>`; }).join('');
