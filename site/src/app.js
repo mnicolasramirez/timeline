@@ -397,10 +397,42 @@
     }).catch(function (e) { fail($('[data-list]'), e); });
   }
 
+  // ---------- days in each country (calendar year, with the 183-day line) ----------
+  // From data/days.json (pipeline/count-days.py). Independent of the period chips: residency counts by calendar year.
+  var cdYear = null;
+  function countryDays(meta, places, nights, days) {
+    var box = $('[data-cdays]'); if (!box || !days.days.length) return;
+    box.hidden = false;
+    var years = {}; days.days.forEach(function (r) { years[r[0].slice(0, 4)] = 1; });
+    var ys = Object.keys(years).sort().reverse(); if (!cdYear || !years[cdYear]) cdYear = ys[0];
+    var chips = $('[data-cyears]');
+    chips.innerHTML = ys.map(function (y) { return '<button type="button" data-y="' + y + '" aria-pressed="' + (y === cdYear) + '">' + y + '</button>'; }).join('');
+    chips.onclick = function (e) { var b = e.target.closest('[data-y]'); if (!b) return; cdYear = b.getAttribute('data-y'); countryDays(meta, places, nights, days); };
+    var acc = {}, bridged = 0, present = 0, last = '';
+    days.days.forEach(function (r) {
+      if (r[0].slice(0, 4) !== cdYear) return;
+      present++; if (r[0] > last) last = r[0];
+      r[1].split(',').forEach(function (c) { var a = acc[c] || (acc[c] = { d: 0, b: 0, n: 0 }); a.d++; });
+      if (r[2]) { bridged++; r[2].split(',').forEach(function (c) { acc[c].b++; }); }
+      if (r[3] && acc[r[3]]) acc[r[3]].n++;
+    });
+    var end = cdYear === (meta.dataThrough || '').slice(0, 4) ? meta.dataThrough : cdYear + '-12-31';
+    var total = Math.round((Date.parse(end) - Date.parse(cdYear + '-01-01')) / 864e5) + 1, LINE = 183;
+    var rows = Object.keys(acc).sort(function (x, y) { return acc[y].d - acc[x].d; });
+    var max = Math.max(LINE, total);
+    $('[data-cdlist]').innerHTML = '<table class="data cdtable"><thead><tr><th>Country</th><th class="cdbarh">Days <small>· line at ' + LINE + '</small></th><th>Days</th><th>Nights</th></tr></thead><tbody>' + rows.map(function (c) {
+      var a = acc[c], over = a.d >= LINE;
+      return '<tr' + (over ? ' class="over"' : '') + '><td>' + esc(days.countries[c] || c) + (over ? ' <span class="tag">' + LINE + '+</span>' : '') + '</td><td class="cdbar"><span class="bar" style="width:' + (a.d / max * 100).toFixed(1) + '%"></span><span class="line" style="left:' + (LINE / max * 100).toFixed(1) + '%"></span></td><td>' + a.d + (a.b ? ' <small title="filled in across a silence in the data">incl. ' + a.b + ' bridged</small>' : '') + '</td><td>' + a.n + '</td></tr>';
+    }).join('') + '</tbody></table>';
+    var missing = total - present;
+    $('[data-cdnote]').textContent = cdYear + ': ' + total + ' days' + (end !== cdYear + '-12-31' ? ' so far (data through ' + end + ')' : '') + ', ' + (missing > 0 ? missing + ' with no data. ' : 'all with data. ') +
+      'Travel days count for each country. Positions faster than ' + days.rule.flyoverKmh + ' km/h (in flight) do not count, and silences of up to ' + days.rule.bridgeDays + ' days between two records in the same country are filled in' + (bridged ? ' (' + bridged + ' this year)' : '') + '. Nights are where you were at 3 a.m. A guide, not tax advice: residency rules differ by country.';
+  }
+
   // ---------- statistics page ----------
   function statsPage() {
-    Promise.all([load('meta.json'), load('places.json'), load('nights.json'), load('trips.json'), load('flights.json'), load('modes.json')]).then(function (d) {
-      var meta = d[0], places = d[1], nights = d[2], trips = d[3], flights = d[4], modes = d[5];
+    Promise.all([load('meta.json'), load('places.json'), load('nights.json'), load('trips.json'), load('flights.json'), load('modes.json'), load('days.json').catch(function () { return null; })]).then(function (d) {
+      var meta = d[0], places = d[1], nights = d[2], trips = d[3], flights = d[4], modes = d[5], days = d[6];
       var grp = $('[data-group]'), table = $('[data-table]'), sort = { col: null, dir: -1 }, current = { head: [], rows: [] };
       var h = hashGet(); if (h.g) grp.value = h.g;
       var period = Period($('[data-period]'), meta, yearsOf(meta), render, 'last12', { get: function () { return { group: grp.value }; }, set: function (x) { if (x.group) grp.value = x.group; } });
@@ -425,6 +457,7 @@
         var foot = $('[data-covfoot]'); if (!foot) { foot = document.createElement('p'); foot.className = 'hint'; foot.setAttribute('data-covfoot', ''); $('[data-note]').after(foot); }
         foot.textContent = 'Data coverage: ' + cov;
         var head, rows;
+        if (days) countryDays(meta, places, nights, days);
         if (g === 'year' || g === 'quarter' || g === 'month') {
           var keyOf = function (day) { return g === 'year' ? day.slice(0, 4) : g === 'month' ? day.slice(0, 7) : day.slice(0, 4) + ' Q' + (Math.floor((+day.slice(5, 7) - 1) / 3) + 1); };
           var label = function (k) { return g === 'month' ? MON[+k.slice(5, 7) - 1] + ' ' + k.slice(0, 4) : k; };
@@ -440,6 +473,12 @@
           ns.forEach(function (n) { if (!AWAY[n[1]] || n[2] < 0) return; var pl = places[n[2]], k = g === 'country' ? pl[4] : pl[1] + ', ' + pl[4]; var a = acc2[k] || (acc2[k] = { n: 0, first: n[0], last: n[0], F: 0 }); a.n++; if (n[1] === 'F') a.F++; if (n[0] < a.first) a.first = n[0]; if (n[0] > a.last) a.last = n[0]; });
           head = [g === 'country' ? 'Country' : 'City', 'Nights away', 'Abroad', 'First night', 'Last night'];
           rows = Object.keys(acc2).map(function (k) { var a = acc2[k]; return [k, a.n, a.F, a.first, a.last]; }).sort(function (x, y) { return y[1] - x[1]; });
+          if (g === 'country' && days) {  // days with presence in the period, beside nights
+            var dc = {}; days.days.forEach(function (r) { if (!inR(r[0], b)) return; r[1].split(',').forEach(function (c) { var nm = days.countries[c] || c; dc[nm] = (dc[nm] || 0) + 1; }); });
+            head.splice(1, 0, 'Days');
+            Object.keys(dc).forEach(function (k) { if (!acc2[k]) rows.push([k, 0, 0, '', '']); });
+            rows = rows.map(function (r) { return [r[0], dc[r[0]] || 0].concat(r.slice(1)); }).sort(function (x, y) { return y[1] - x[1]; });
+          }
         } else if (g === 'trip') {
           head = ['Trip', 'Leave', 'Back', 'Nights', 'For', 'Status', 'Flights', 'Air'];
           rows = ts.map(function (t) { return [t.title, t.leave, t.back, t.nights, t.org || '—', t.status, t.flights, t.km]; });

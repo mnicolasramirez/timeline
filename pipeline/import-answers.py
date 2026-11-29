@@ -5,7 +5,7 @@ Both use the same row IDs: night:YYYY-MM-DD, trip-…, conflict:start:end, confi
 
 What is applied automatically:
   night ✓     -> night-overrides.json (the proposed place and type become a confirmed night)
-  trip ✓      -> site-answers.json trips[id] = confirmed, with the suggested name and "for"
+  trip ✓      -> site-answers.json trips[id] = confirmed, with the suggested name, "for" and its dates (locked)
   conflict ✓  -> when GPS shows every night at home: known-trip-corrections.json marks the documented trip cancelled
   group ✓     -> state-rev6.json reviews for every movement in the group (the proposal in the workbook)
   movement    -> state-rev6.json review per the workbook's "Respuesta propia" (Vuelo, Auto, Caminando, Excluir)
@@ -113,7 +113,9 @@ for a in answers:
         applied.append('Night %s confirmed: %s' % (i['date'], i['place']))
     elif kind == 'trips':
         name = i['name']
-        site['trips'][i['id']] = {**site['trips'].get(i['id'], {}), 'status': 'confirmed', 'name': name, 'org': i['org'] or '', **({'notes': a['what']} if a['what'] else {})}
+        # leave/back lock the trip: later refreshes keep these dates and drop overlapping detections (detect-trips.py)
+        site['trips'][i['id']] = {**site['trips'].get(i['id'], {}), 'status': 'confirmed', 'name': name, 'org': i['org'] or '',
+                                  'leave': i['leave'], 'back': i['back'], **({'notes': a['what']} if a['what'] else {})}
         applied.append('Trip %s confirmed: %s' % (i['leave'], name))
     elif kind == 'conflicts':
         if i['whole']:

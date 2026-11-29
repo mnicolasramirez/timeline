@@ -68,3 +68,96 @@ test('the site is built with the config and no personal defaults', () => {
   const exports = fs.readdirSync(path.join(pub, 'export'));
   assert.ok(exports.some(f => f.startsWith('timeline-')) && exports.some(f => f.startsWith('trips-archive-')));
 });
+
+// ---------- re-runs respect the owner's answers (pipeline/detect-trips.py) ----------
+// A copy of the demo work folder; the original stays untouched for the other tests.
+function workCopy() {
+  const dir = fs.mkdtempSync(path.join(home, 'rerun-'));
+  fs.cpSync(work, dir, { recursive: true });
+  return dir;
+}
+function detect(dir) {
+  execFileSync('python3', ['-I', path.join(repo, 'pipeline', 'detect-trips.py'), dir, path.join(dir, 'assets-refreshed')],
+    { env: { ...process.env, TRIPS_CONFIG: path.join(repo, 'trips.example.json') }, stdio: 'pipe' });
+  return { trips: J(path.join(dir, 'trips-detected.json')), rec: J(path.join(dir, 'trips-reconcile.json')), answers: J(path.join(dir, 'site-answers.json')) };
+}
+function setNight(dir, d, fields) {
+  const p = path.join(dir, 'nights.json'), n = J(p);
+  Object.assign(n.nights.find(x => x.date === d), fields);
+  fs.writeFileSync(p, JSON.stringify(n));
+}
+
+test('a confirmed trip keeps its dates and name when a new export moves its edges', () => {
+  const dir = workCopy();
+  // An answer saved before answers carried dates: the first run fills them in from its own detection.
+  fs.writeFileSync(path.join(dir, 'site-answers.json'), JSON.stringify({ trips: { 'trip-2024-02-05': { status: 'confirmed', name: 'Auckland work week', org: 'Example Co.' } } }));
+  let r = detect(dir);
+  assert.deepEqual([r.answers.trips['trip-2024-02-05'].leave, r.answers.trips['trip-2024-02-05'].back], ['2024-02-05', '2024-02-08']);
+  // Next export: GPS now puts the night of 4–5 Feb in Auckland too, so a fresh detection would start a day earlier.
+  setNight(dir, '2024-02-05', { category: 'foreign', country: 'NZ', area: 'Auckland' });
+  r = detect(dir);
+  const t = r.trips.filter(x => x.leave <= '2024-02-08' && x.back >= '2024-02-04');
+  assert.equal(t.length, 1);
+  assert.equal(t[0].id, 'trip-2024-02-05');
+  assert.deepEqual([t[0].leave, t[0].back, t[0].locked], ['2024-02-05', '2024-02-08', true]);
+  assert.deepEqual(r.rec.dropped.map(x => x.detected), [['2024-02-04', '2024-02-08']]);
+  // The build shows the confirmed name, not a suggestion.
+  const out = path.join(dir, 'public');
+  execFileSync('node', [path.join(repo, 'site', 'build.mjs'), dir, path.join(dir, 'assets-refreshed'), path.join(dir, 'site-answers.json')],
+    { env: { ...process.env, TRIPS_CONFIG: path.join(repo, 'trips.example.json'), TRIPS_OUT: out }, stdio: 'pipe' });
+  const built = J(path.join(out, 'data', 'trips.json')).find(x => x.id === 'trip-2024-02-05');
+  assert.equal(built.title, 'Auckland work week');
+  assert.equal(built.status, 'confirmed');
+});
+
+test('a period answered "not a trip" stays dismissed, and untouched trips are re-detected', () => {
+  const dir = workCopy();
+  fs.writeFileSync(path.join(dir, 'site-answers.json'), JSON.stringify({ trips: { 'trip-2023-10-20': { status: 'not-a-trip', leave: '2023-10-20', back: '2023-10-22' } } }));
+  setNight(dir, '2023-10-20', { category: 'domestic', country: 'AU', area: 'Torquay' }); // the run now starts a night earlier
+  const r = detect(dir);
+  assert.ok(!r.trips.some(x => x.leave <= '2023-10-22' && x.back >= '2023-10-19'));
+  assert.equal(r.rec.dropped[0].reason, 'inside a period answered "not a trip"');
+  assert.ok(r.trips.some(x => x.id === 'trip-2023-07-01' && !x.locked)); // nobody answered it: plain re-detection
+});
+
+// ---------- days in each country (pipeline/count-days.py) ----------
+test('days in country: travel days count twice, flyovers and short stops do not, silences are bridged', () => {
+  const dir = fs.mkdtempSync(path.join(home, 'days-')), assets = path.join(dir, 'assets');
+  fs.mkdirSync(path.join(assets, 'paths'), { recursive: true });
+  const geo = { 2158177: { cityName: 'Melbourne', countryCode: 'AU', countryName: 'Australia', lat: -37.814, lon: 144.963 },
+    1880252: { cityName: 'Singapore', countryCode: 'SG', countryName: 'Singapore', lat: 1.29, lon: 103.85 } };
+  const V = (id, start, end, cityId) => ({ id, start, end, startMs: Date.parse(start), endMs: Date.parse(end), cityId: String(cityId) });
+  const visits = [
+    V('v1', '2025-03-05T06:00:00.000+11:00', '2025-03-05T09:00:00.000+11:00', 2158177),  // morning in Melbourne
+    V('v2', '2025-03-05T20:00:00.000+08:00', '2025-03-05T23:00:00.000+08:00', 1880252),  // evening in Singapore
+    V('v3', '2025-03-06T10:00:00.000+08:00', '2025-03-06T10:30:00.000+08:00', 1880252),  // 30 minutes: country yes, city no
+    V('v4', '2025-03-10T10:00:00.000+08:00', '2025-03-10T12:00:00.000+08:00', 1880252),
+    V('v5', '2025-03-14T10:00:00.000+08:00', '2025-03-14T12:00:00.000+08:00', 1880252)]; // 11–13 Mar: silence, bridged
+  fs.writeFileSync(path.join(assets, 'geography.js'), 'window.TIMELINE_GEOGRAPHY=' + JSON.stringify(geo) + ';');
+  fs.writeFileSync(path.join(assets, 'detail.js'), 'window.TIMELINE_DETAIL=' + JSON.stringify({ visits }) + ';');
+  fs.writeFileSync(path.join(assets, 'movements.json'), JSON.stringify({ records: [] }));
+  const t0 = Date.parse('2025-03-07T00:00:00Z');
+  fs.writeFileSync(path.join(assets, 'paths', '2025.json'), JSON.stringify([{ points: [
+    [-37.81, 144.96, t0],                 // Melbourne
+    [0.92, 104.46, t0 + 4 * 3600e3],      // over Indonesia, ~1,300 km/h from Melbourne, ~800 km/h to Singapore: a flyover
+    [1.29, 103.85, t0 + 4 * 3600e3 + 300e3]] }])); // Singapore, five minutes later
+  fs.writeFileSync(path.join(dir, 'nights.json'), JSON.stringify({ nights: [] }));
+  execFileSync('python3', ['-I', path.join(repo, 'pipeline', 'count-days.py'), dir, assets, path.join(repo, 'demo', 'geonames')], { stdio: 'pipe' });
+  const d = J(path.join(dir, 'days.json')).days;
+  assert.deepEqual(d['2025-03-05'].c, ['AU', 'SG']);
+  assert.deepEqual(Object.keys(d['2025-03-05'].cities).sort(), ['1880252', '2158177']);
+  assert.deepEqual(d['2025-03-06'], { c: ['SG'], cities: {} });
+  assert.ok(!d['2025-03-07'].c.includes('ID'));
+  assert.deepEqual(d['2025-03-12'], { c: ['SG'], b: ['SG'], cities: {} });
+});
+
+test('the demo archive counts days per country and names the GPS-only trip automatically', () => {
+  const days = J(path.join(pub, 'data', 'days.json'));
+  const y = yr => days.days.filter(r => r[0].startsWith(yr));
+  assert.ok(y('2024').some(r => r[1] === 'AU') && y('2024').some(r => r[1] === 'NZ')); // the move year has both
+  const byLeave = Object.fromEntries(trips.map(t => [t.leave, t]));
+  assert.equal(byLeave['2023-10-20'].autoName, 'Geelong');            // one country: the city with most days
+  assert.equal(byLeave['2023-07-01'].autoName, 'Tokyo');
+  const built = J(path.join(pub, 'data', 'trips.json')).find(t => t.leave === '2023-10-20');
+  assert.equal(built.title, 'Geelong');                                 // tripNames.auto = "gps" in the example config
+});

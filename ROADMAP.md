@@ -8,10 +8,9 @@ Ideas, roughly in order. Nothing here is promised.
 
 ## Correctness
 
-- **Home country per era.** Trip names and country lists leave out the country of the current home, also for trips taken while living elsewhere. They should use the home of the trip's own dates.
+- **Home country per era.** Trip names and country lists leave out the country of the current home, also for trips taken while living elsewhere. They should use the home of the trip's own dates. (The automatic names already do.)
 - **Doubtful-night review for every era**, not only the current home's years.
 - **Several data gaps in Statistics.** All gaps are applied to the nights; only the first is described on the Statistics page.
-- **Re-runs that respect corrections everywhere**: a `touched` flag on trips and dismissed periods in the review answers, so a new export can never replace a trip you confirmed or renamed.
 
 ## More data in
 
@@ -20,7 +19,7 @@ Ideas, roughly in order. Nothing here is promised.
 
 ## More to see
 
-- **Days in each country** beside nights, for residency questions.
-- **Better trip names**: one country → the city with most days; several → up to three countries in arrival order.
 - **Questions in plain language** answered by a language model that may only call the existing search as read-only tools (stops, nights, trips, flights), behind the same Access check.
+- **Transport mode per segment** from speed, heading changes and stops, with a confidence per leg, instead of the single "fast long segment = flight" rule; low-confidence legs go to Review.
+- **Year rings**: each day as trip, home, out and about or no data, and hours split between home, other places, moving and no data.
 - **Offline maps** (vector tiles from R2) and an English review workbook.

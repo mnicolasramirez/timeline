@@ -144,6 +144,7 @@ run "Naming places"                $PY "$P/metro-names.py" "$W/assets-refreshed"
 run "Documented trips"             $PY "$P/combine-known-trips.py" "$W"
 run "Doubtful nights"              $PY "$P/night-context.py" "$W/assets-refreshed" "$W/nights.json" "$W/night-context.json"
 run "Inferring doubtful nights"    $PY "$P/infer-nights.py" "$W"
+run "Days in each country"         $PY "$P/count-days.py" "$W" "$W/assets-refreshed" "$REF"
 run "Finding trips"                $PY "$P/detect-trips.py" "$W" "$W/assets-refreshed"
 run "Export files"                 $PY "$P/export-archive.py" "$W" "$W/assets-refreshed" "$SRC" "$SQLITE" "$W/export"
 

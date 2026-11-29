@@ -78,7 +78,8 @@ your data folder/              (TRIPS_HOME, never in git)
 | Name places | `metro-names.py` | `metro-names.json` (nearest city of 250k+ within 40 km) |
 | Documented trips | `combine-known-trips.py` | `known-trips-combined.json` |
 | Doubtful nights | `night-context.py`, `infer-nights.py` | `night-inferences.json`, `trip-conflicts.json` |
-| Trips | `detect-trips.py` | `trips-detected.json` |
+| Days in each country | `count-days.py` | `days.json` |
+| Trips (your confirmed and dismissed trips are kept; see `site-answers.json`) | `detect-trips.py` | `trips-detected.json`, `trips-reconcile.json` |
 | Export | `export-archive.py` | `export/timeline-<date>.json`, `export/trips-archive-<date>.json` |
 | Review workbook | `build-excel.py` (needs `openpyxl`) | `<date>-trips-revision.xlsx`, `review-items.json` |
 | Site | `site/build.mjs` | the data folder's `public/` |
@@ -105,6 +106,7 @@ Edit `trips.config.json`. Relative paths in it are read from the folder the conf
 | `airports` | Path to your airports file (same shape as [`demo/airports.json`](demo/airports.json)). The build prints any flight endpoint with no airport within 60 km. |
 | `placeAliases`, `metroMerges` | Extra search aliases ("welly" → Wellington), and areas GeoNames splits that should read as one city. |
 | `map` | Default map view: `center`, `zoom`. |
+| `tripNames` | `auto`: how unconfirmed trips are named. `"off"` (default) keeps the suggested name (the documented trip's name, otherwise the main city and country); `"gps"` uses the automatic name for trips with no documented match; `"unconfirmed"` for every unconfirmed trip. Automatic name: one country → the city with most days there; several → up to three countries in arrival order; with no city or country to name, the suggested name stays. A name you confirmed always wins. |
 | `review` | Workbook wording for home (`labels`), Spanish country names (`countryNamesEs`; English names otherwise), possible trips to check against GPS (`possibleTrips`). `reviewFrom` (top level) moves the start of the doubtful-night review; it defaults to the current home's start. |
 | `owner`, `formats` | The name written into saved corrections; the export's correction key and file format names. |
 | `paths` | `geonames`, `downloads`, `out` and an optional `savedDb`. Defaults: `reference/`, `~/Downloads`, `public/`. |

@@ -41,6 +41,7 @@
     "labels": { "base": "Casa", "domestic": "En el país, fuera de la ciudad", "returnEs": "volviste a casa", "returnEn": "came back home" },
     "possibleTrips": {}
   },
+  "tripNames": { "auto": "gps" },
   "formats": { "prefix": "timeline-trips", "correctionKey": "tripsCorrection", "reviewedLabel": "reviewed by Riley" },
   "places": { "extraStopWords": ["example"] },
   "paths": {

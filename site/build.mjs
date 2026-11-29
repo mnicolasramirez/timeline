@@ -204,6 +204,11 @@ function routeOf(fl) {
   return out.length >= 2 && !out.every(x => x === '?') ? out.join('–') : '';
 }
 const confirmedRecon = recon.trips || [];
+// Automatic names (config tripNames.auto): "off" keeps the suggested name; "gps" uses the automatic name
+// (pipeline/detect-trips.py autoName) for trips with no documented match; "unconfirmed" for every unconfirmed trip.
+// A name the owner confirmed always wins. A date-range fallback is not used: the card already shows the dates.
+const AUTO = (CFG.tripNames || {}).auto || 'off';
+const autoTitle = t => !t.autoName || t.autoNameFrom === 'dates' || AUTO === 'off' ? t.suggestedName : AUTO === 'unconfirmed' || (AUTO === 'gps' && t.matchConfidence === 'low') ? t.autoName : t.suggestedName;
 const nightsByDate = Object.fromEntries(nightsData.nights.map(n => [n.date, n]));
 const infByDate = Object.fromEntries(inferences.map(r => [r.date, r]));
 const ORG = o => (o || '').replace(/^Personal\/other$/, 'Personal');
@@ -211,7 +216,7 @@ const trips = detected.map(t => {
   const ans = answers.trips?.[t.id];
   if (ans && ans.status === 'not-a-trip') return null;
   const rc = confirmedRecon.find(c => c.start >= t.leave && c.start <= t.back);
-  const title = ans?.name || (rc ? rc.title : t.suggestedName);
+  const title = ans?.name || (rc ? rc.title : autoTitle(t));
   const nl = t.nightDates.map(d => {
     const n = nightsByDate[d] || {}, i = infByDate[d], v = (n.sourceIds || []).map(id => visitById[id]).find(Boolean);
     const inferred = ['unknown', 'transit'].includes(n.category) && i;
@@ -295,6 +300,7 @@ function tripsPage() {
 function statsPage() {
   const body = `<section class="hero"><p class="eyebrow">Statistics</p><h1>Nights, trips and flights</h1>${periodBar}<p class="yirlink"><a href="../year/">Year in review ›</a></p></section>
 <div class="kpis" data-kpis></div>
+<section class="block cdays" data-cdays hidden><h2 class="sech">Days in each country</h2><p class="hint">Calendar year. A day counts for every country you were in at any point that day.</p><div class="chips" role="group" aria-label="Year" data-cyears></div><div data-cdlist></div><p class="hint" data-cdnote></p></section>
 <section class="fjourney"><h2 class="sech">My flight journey</h2><div data-fj><p class="hint">Loading flights…</p></div></section>
 <h2 class="sech" id="table">Table and CSV</h2>
 <div class="controls"><label>Group by <select data-group><option value="year" selected>Year</option><option value="quarter">Quarter</option><option value="month">Month</option><option value="country">Country</option><option value="city">City</option><option value="trip">Trip</option><option value="org">Purpose (${ORGS.map(o => esc(o.name)).join(', ')})</option></select></label>
@@ -469,6 +475,14 @@ put('data/nights.json', JSON.stringify(nights));
 put('data/flights.json', JSON.stringify(flights));
 put('data/modes.json', JSON.stringify(modes));
 put('data/trips.json', JSON.stringify(tripsData));
+// Days in each country (pipeline/count-days.py): [date, "AA,BB", "AA" (bridged), "AA" (country of that 03:00 night)],
+// only dates with presence. The night's country comes from nights.json, so home nights without a named place count too.
+const daysPath = path.join(work, 'days.json');
+if (fs.existsSync(daysPath)) {
+  const dj = J(daysPath);
+  const nightCc = Object.fromEntries(nightsData.nights.filter(n => n.country && !['unknown', 'transit', 'no_data'].includes(n.category)).map(n => [n.date, n.country]));
+  put('data/days.json', JSON.stringify({ countries: dj.countries, rule: dj.rule, days: Object.entries(dj.days).map(([d, x]) => [d, x.c.join(','), (x.b || []).join(','), nightCc[d] || '']) }));
+}
 put('data/airports.json', JSON.stringify(airportsOut));
 for (const f of fs.readdirSync(path.join(assets, 'paths'))) {
   const ps = J(path.join(assets, 'paths', f)).map(p => [Math.round(p.startMs / 1000), p.points.filter((_, i) => i % 2 === 0).map(q => [q[0], q[1]])]);

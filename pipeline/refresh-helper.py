@@ -87,6 +87,15 @@ def summary(work, prev):
     print('  New trips:       %d' % len(new_trips))
     for t in sorted(new_trips, key=lambda t: t['leave'])[-8:]:
         print('                   · %s → %s  %s' % (t['leave'], t['back'], t['suggestedName']))
+    rc = work / 'trips-reconcile.json'
+    if rc.exists():
+        r = json.loads(rc.read_text())
+        print('  Your trips:      %d confirmed kept as you confirmed them%s' % (len(r['kept']), ', %d dismissed periods kept' % len(r['dismissed']) if r['dismissed'] else ''))
+        for x in r['dropped'][:8]:
+            if x['detected'] != x['keptDates']:
+                print('                   · GPS now reads %s → %s; kept %s → %s (%s)' % (x['detected'][0], x['detected'][1], x['keptDates'][0], x['keptDates'][1], x['reason']))
+        if r['orphanAnswers']:
+            print('  Answers with no trip to attach to: %s (see trips-reconcile.json)' % ', '.join(r['orphanAnswers'][:5]))
     print('  Doubtful nights: %d in total, %d new' % (len(inf), len(new_inf)))
     resolved = work / 'places-resolved.json'
     if resolved.exists():
