@@ -79,7 +79,7 @@ function workCopy() {
 function detect(dir) {
   execFileSync('python3', ['-I', path.join(repo, 'pipeline', 'detect-trips.py'), dir, path.join(dir, 'assets-refreshed')],
     { env: { ...process.env, TRIPS_CONFIG: path.join(repo, 'trips.example.json') }, stdio: 'pipe' });
-  return { trips: J(path.join(dir, 'trips-detected.json')), rec: J(path.join(dir, 'trips-reconcile.json')), answers: J(path.join(dir, 'site-answers.json')) };
+  return { trips: J(path.join(dir, 'trips-detected.json')), rec: J(path.join(dir, 'trips-reconcile.json')), answers: fs.existsSync(path.join(dir, 'site-answers.json')) ? J(path.join(dir, 'site-answers.json')) : null };
 }
 function setNight(dir, d, fields) {
   const p = path.join(dir, 'nights.json'), n = J(p);
@@ -149,6 +149,17 @@ test('days in country: travel days count twice, flyovers and short stops do not,
   assert.deepEqual(d['2025-03-06'], { c: ['SG'], cities: {} });
   assert.ok(!d['2025-03-07'].c.includes('ID'));
   assert.deepEqual(d['2025-03-12'], { c: ['SG'], b: ['SG'], cities: {} });
+});
+
+test('automatic names follow the route of nights, in order, with suburbs joined to their city', () => {
+  const dir = workCopy();
+  setNight(dir, '2023-07-03', { area: 'Hotel Example' });                 // a hand-entered place name: skipped
+  setNight(dir, '2023-07-05', { area: 'Singapore', country: 'SG' });
+  setNight(dir, '2023-07-06', { area: 'Singapore', country: 'SG' });
+  setNight(dir, '2023-07-07', { area: 'Asakusa', country: 'JP' });        // a Tokyo area: reads as Tokyo
+  const t = detect(dir).trips.find(x => x.leave === '2023-07-01');
+  assert.equal(t.autoName, 'Tokyo > Singapore > Tokyo');
+  assert.equal(t.autoNameFrom, 'route');
 });
 
 test('the demo archive counts days per country and names the GPS-only trip automatically', () => {

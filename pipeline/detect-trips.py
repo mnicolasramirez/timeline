@@ -67,10 +67,14 @@ if cur:
 def overlap(a0, a1, b0, b1):
     return max(0, (min(a1, b1) - max(a0, b0)).days + 1)
 
-# ---------- automatic names (from days.json, when count-days.py has run) ----------
-# One country -> the city with most distinct days there; several -> up to three countries in arrival order;
-# no presence data -> the date range. The home country of the trip's era is left out unless it is the only one,
-# and then the home city is left out instead. (Rule described by Dawarich's trip namer; reimplemented.)
+# ---------- automatic names ----------
+# First choice, a route: the cities where the nights were spent (GPS nights abroad or away in the home country),
+# in arrival order, without the home city of the trip's era and without repeating a city twice in a row:
+# "Atlanta > Chicago". Nights whose place is a hand-entered name (a hotel, a friend's home) are skipped.
+# With no such night (day trips, nights only inferred), from days.json when count-days.py has run:
+# one country -> the city with most distinct days there; several -> up to three countries in arrival order;
+# no presence data -> the date range (the build then keeps the suggested name instead).
+# The fallback follows the description of Dawarich's trip namer; reimplemented.
 days_p = work / 'days.json'
 DAYS = json.loads(days_p.read_text()) if days_p.exists() else None
 ERAS = json.loads((work / 'nights.json').read_text()).get('eras', [])
@@ -86,9 +90,23 @@ def date_range(a, b):
     return '%d–%d %s %d' % (a.day, b.day, MONTHS[a.month - 1], a.year)
 
 
-def auto_name(leave, back):
+def route_name(t, home_city):
+    out = []
+    for n in t:
+        if n['cat'] not in ('foreign', 'domestic') or n.get('inferred'):
+            continue
+        city = metro.get((n.get('area'), n.get('country', '')))
+        if city and city != home_city and (not out or out[-1] != city):
+            out.append(city)
+    return ' > '.join(out)
+
+
+def auto_name(leave, back, t=()):
     era = next((e for e in ERAS if e['start'] <= leave.isoformat() <= e['end']), ERAS[-1] if ERAS else {})
     home_cc, home_city = era.get('homeCountry', HOME_CC), era.get('base', '')
+    r = route_name(t, home_city)
+    if r:
+        return r, 'route'
     if not DAYS:
         return date_range(leave, back), 'dates'
     order, city_days = [], Counter()
@@ -144,7 +162,7 @@ def summarize(t, leave=None, back=None, tid=None):
                 'matchConfidence': conf, 'matchedSources': [k.get('source', '') for k in best],
                 'purpose': ' + '.join(dict.fromkeys(k.get('purpose', '') for k in best if k.get('purpose'))),
                 'documented': [{k2: k.get(k2, '') for k2 in ('start', 'end', 'place', 'purpose', 'org', 'lodging', 'flights', 'notes', 'confidence', 'source')} for k in best],
-                **dict(zip(('autoName', 'autoNameFrom'), auto_name(leave, back))), 'nightDates': [n['date'] for n in t]})
+                **dict(zip(('autoName', 'autoNameFrom'), auto_name(leave, back, t))), 'nightDates': [n['date'] for n in t]})
 
 
 
