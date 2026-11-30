@@ -83,3 +83,41 @@ test('a flight straight back within 8 hours is a visit, not a connection', () =>
   assert.equal(s.connections, 0);
   assert.deepEqual(s.airportList.map(r => r[0]).sort(), ['MEL', 'SYD']);
 });
+
+test('airlines come from the flight number, named from your emails; flights without one are "unknown"', () => {
+  const fl = [F('2024-01-10T08:00:00+11:00', '2024-01-10T09:40:00+11:00', 700, 'MEL', 'SYD', 'AU', 'AU'), F('2024-01-14T18:00:00+11:00', '2024-01-14T19:35:00+11:00', 700, 'SYD', 'MEL', 'AU', 'AU'), F('2024-02-01T08:00:00+11:00', '2024-02-01T09:40:00+11:00', 700, 'MEL', 'SYD', 'AU', 'AU')];
+  fl[0][8] = 'EX 101'; fl[1][8] = 'ZZ 9'; fl[2][12] = { air: 'Other Air' };
+  const s = FS.compute(fl, '2024-01-01', '2024-12-31', {}, {}, { EX: 'Example Air' });
+  assert.deepEqual(s.airlineList, [['Example Air', 1], ['Other Air', 1], ['ZZ', 1]]);
+  assert.equal(FS.airline(F('2024-01-01T00:00:00Z', '2024-01-01T01:00:00Z', 1, 'A', 'B'), {}), '');
+  assert.ok(s.airlineHours['Example Air'] > 1.5);
+});
+
+test('connections: the wait at each airport, with the schedule when GPS ran on past the landing', () => {
+  const a = F('2024-05-06T07:00:00+10:00', '2024-05-06T08:30:00+10:00', 700, 'MEL', 'SYD', 'AU', 'AU');
+  const b = F('2024-05-06T10:30:00+10:00', '2024-05-06T14:00:00+12:00', 2200, 'SYD', 'AKL', 'AU', 'NZ');
+  let s = FS.compute([a, b], '2024-01-01', '2024-12-31', {}, {});
+  assert.equal(s.connections, 1);
+  assert.deepEqual(s.connAirportList, [['SYD', 1]]);
+  assert.equal(s.layovers[0].min, 120);
+  assert.equal(s.layoverMedian, 120);
+  // GPS kept running through the connection: landing = departure + 90 scheduled minutes, so the wait is 2 h again.
+  const a2 = a.slice(); a2[1] = '2024-05-06T14:00:00+12:00'; a2[12] = { b: 90, gl: 1 };
+  s = FS.compute([a2, b], '2024-01-01', '2024-12-31', {}, {});
+  assert.equal(s.layovers[0].min, 120);
+  // An untimed leg: a connection, but no wait.
+  const b2 = b.slice(); b2[12] = { doc: 1, nt: 1 };
+  s = FS.compute([a, b2], '2024-01-01', '2024-12-31', {}, {});
+  assert.equal(s.connections, 1); assert.equal(s.layovers.length, 0);
+});
+
+test('new airports: first time in all your flights, connections included, per period and per year', () => {
+  const s = FS.compute(flights, '2025-01-01', '2025-12-31', {}, {});
+  assert.deepEqual(s.newAirports, []); // SIN and MEL were first seen in 2024
+  const all = FS.compute(flights, '2024-01-01', '2025-12-31', {}, {});
+  assert.deepEqual(all.newAirports, ['MEL', 'SYD', 'WLG', 'SIN']);
+  assert.equal(all.newRoutes, 5);
+  const ys = FS.buckets(flights, '2024-01-01', '2025-12-31', 'year');
+  assert.deepEqual(ys.map(y => y.newAirports.length), [4, 0]);
+  assert.equal(all.firstSeen.airports.SIN, '2024-03-20');
+});

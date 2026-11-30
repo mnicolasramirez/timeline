@@ -216,3 +216,9 @@ test('a night named in the flight corrections shows that name', () => {
   const page = fs.readFileSync(path.join(pub, 'trips', 'trip-2023-07-01', 'index.html'), 'utf8');
   assert.match(page, /Hotel near Shinjuku \(renamed\)/);
 });
+
+test('airline names by code come from the booking emails, never their senders or subjects', () => {
+  const meta = J(path.join(pub, 'data', 'meta.json'));
+  assert.equal(meta.airlines.EX, 'Example Air');
+  assert.ok(!JSON.stringify(meta.airlines).includes('@'));
+});

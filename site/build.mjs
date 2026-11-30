@@ -633,9 +633,16 @@ const put = (rel, content) => { const p = path.join(out, rel); fs.mkdirSync(path
 // The site's periods (All time, the year buttons) start at the oldest of the GPS records, a trip and a flight, so trips
 // and flights from your records before Google had data are inside "All time" and have their own years.
 const firstDate = [history.dateRange.displayStart.slice(0, 10), ...trips.map(t => t.leave), ...flights.map(f => f[0].slice(0, 10))].sort()[0];
+// Airline names by flight-number code ("CM" -> the name in your booking emails), the name you booked (marketing
+// airline) most often written for that code; codes not in your emails stay as codes on the site.
+const airlineNames = (() => {
+  const votes = {};
+  for (const r of REG?.rows || []) { const c = /^([A-Z0-9]{2}) /.exec(r.no || '')?.[1], n = (r.brand || r.airline || '').trim(); if (c && n) (votes[c] ??= {})[n] = (votes[c][n] || 0) + 1; }
+  return Object.fromEntries(Object.entries(votes).map(([c, v]) => [c, Object.entries(v).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0]]));
+})();
 const meta = { dataThrough: dataEnd, updatedOn: today, firstDate, bases: nightsData.eras.map(e => ({ base: e.base, start: e.start, end: e.end, home: e.home })), gap: GAP ? [GAP.from, GAP.to] : null,
   gapNote: GAP ? GAP.note || '' : '', orgs: ORGS.map(o => o.name), orgWords: Object.fromEntries(ORGS.flatMap(o => (o.words || [o.name.toLowerCase()]).map(w => [w, o.name]))),
-  aliases: CFG.placeAliases || {}, map: CFG.map || null, refreshHint: SITE.refreshHint || '', sinceView: SINCE, countryNames: CFG.countryNames || {}, answersFormat: ((CFG.formats || {}).prefix || 'timeline-trips') + '-review-answers' };
+  aliases: CFG.placeAliases || {}, map: CFG.map || null, refreshHint: SITE.refreshHint || '', sinceView: SINCE, countryNames: CFG.countryNames || {}, airlines: airlineNames, answersFormat: ((CFG.formats || {}).prefix || 'timeline-trips') + '-review-answers' };
 put('data/meta.json', JSON.stringify(meta));
 put('data/places.json', JSON.stringify(places));
 put('data/visits.json', JSON.stringify(visits));

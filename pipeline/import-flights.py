@@ -134,6 +134,7 @@ def main():
                 print('Flown row with an airport missing from the airports file: %s %s %s-%s' % (r['date_local'], r['flight_no'], a or '?', b or '?'))
             continue
         row = {'date': r['date_local'][:10], 'no': norm_no(r['flight_no']), 'airline': r['operating_airline'] or r['marketing_airline'],
+               'brand': r['marketing_airline'] or r['operating_airline'],
                'from': a, 'to': b, 'status': st, 'aircraft': r['aircraft'], 'src': r['src']}
         if r.get('note'):
             row['note'] = r['note']

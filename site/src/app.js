@@ -494,13 +494,13 @@
       Promise.all([load('airports.json'), fetch(ROOT + 'assets/worlddots.json').then(function (r) { return r.json(); })]).then(function (x) { airports = x[0]; dots = x[1]; renderFlights(period.bounds()); }).catch(function (e) { fail(fj, e); });
       function renderFlights(b) {
         if (!FS || !dots) return;
-        var s = FS.compute(flights, b[0], b[1], airports, cn), mi = function (k) { return n0(k / MI); };
+        var s = FS.compute(flights, b[0], b[1], airports, cn, meta.airlines || {}), mi = function (k) { return n0(k / MI); };
         if (!s.flights) { fj.innerHTML = '<p class="hint">No flights recorded in this period.</p>'; return; }
         var card = function (cls, label, body) { return '<section class="ucard ' + cls + '"><h2>' + label + '</h2>' + body + '</section>'; };
         var seg = function (k, opts) { return '<span class="seg">' + opts.map(function (o) { return '<button type="button" data-' + k + '="' + o[0] + '" aria-pressed="' + (fst[k] === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</span>'; };
         var list = function (cls, label, total, unit, rows, key, note, fmtv, extra) {
           var open = fst.open[key], shown = open ? rows : rows.slice(0, 5);
-          return card(cls, label, '<div class="ubig">' + total + '<small>' + unit + '</small></div><p class="unote">' + (note || '') + '</p>' + FS.barsHtml(shown, Object.assign({ compact: key === 'cities' || key === 'countries', fmt: fmtv }, extra || {})) + (rows.length > 5 ? '<button type="button" class="viewall" data-all="' + key + '">' + (open ? 'Show less' : 'View all ' + rows.length + ' ›') + '</button>' : '') + (extra && extra.foot || ''));
+          return card(cls, label, '<div class="ubig">' + total + '<small>' + unit + '</small></div><p class="unote">' + (note || '') + '</p>' + FS.barsHtml(shown, Object.assign({ compact: key === 'cities' || key === 'countries' || key === 'airlines', fmt: fmtv }, extra || {})) + (rows.length > 5 ? '<button type="button" class="viewall" data-all="' + key + '">' + (open ? 'Show less' : 'View all ' + rows.length + ' ›') + '</button>' : '') + (extra && extra.foot || ''));
         };
         var share = function (n, of) { return of ? Math.round(n / of * 100) + '%' : '0%'; };
         var hrs = function (h) { return FS.hm(h) + ' gate to gate'; };
@@ -517,9 +517,13 @@
         };
         var marks = s.airportList.map(function (r) { var a = airports[r[0]]; return a ? [a[2], a[3], r[1], r[0] + ' · ' + apName(r[0]) + '\n' + r[1] + (r[1] === 1 ? ' arrival' : ' arrivals') + ' (connections not counted)'] : null; }).filter(Boolean);
         var crop = cropFor(marks);
+        var codes = function (cs) { return cs.slice(0, 8).join(', ') + (cs.length > 8 ? ' +' + (cs.length - 8) : ''); };
+        var firstAt = function (c) { var d = s.firstSeen.airports[c]; return d ? '\nFirst flight here: ' + fmt(d) + (showNew && s.newAirports.indexOf(c) >= 0 ? ' (new in this period)' : '') : ''; };
+        // 'New' only means something when the period starts after your first flight.
+        var showNew = b[0] > Object.keys(s.firstSeen.airports).reduce(function (m, c) { var d = s.firstSeen.airports[c]; return d < m ? d : m; }, '9999');
         var chartRows = FS.buckets(flights, b[0], b[1], fst.chart).map(function (k) {
           var when = fst.chart === 'month' ? k.name + (Date.parse(b[1]) - Date.parse(b[0]) > 366 * 864e5 ? ' · all years in the period' : '') : k.name;
-          return [k.label, k.flights, when + '\n' + (k.flights ? k.flights + (k.flights === 1 ? ' flight' : ' flights') + ' · ' + share(k.flights, s.flights) + ' of the period\n' + hrs(k.hours) + '\n' + dst(k.km) + (k.top ? '\nMost flown: ' + k.top : '') : 'No flights')];
+          return [k.label, k.flights, when + '\n' + (k.flights ? k.flights + (k.flights === 1 ? ' flight' : ' flights') + ' · ' + share(k.flights, s.flights) + ' of the period\n' + hrs(k.hours) + '\n' + dst(k.km) + (k.top ? '\nMost flown: ' + k.top : '') : 'No flights') + (fst.chart === 'year' && k.newAirports.length ? '\nFirst time at ' + k.newAirports.length + (k.newAirports.length === 1 ? ' airport: ' : ' airports: ') + codes(k.newAirports) : '')];
         });
         var pct = function (n) { return Math.round(n / s.flights * 100) + '%'; };
         var typeTip = function (name, k, note) { return name + '\n' + s.types[k] + (s.types[k] === 1 ? ' flight' : ' flights') + ' · ' + pct(s.types[k]) + ' of all flights' + (note ? ' (' + note + ')' : '') + '\n' + hrs(s.typeHours[k]) + '\n' + dst(s.typeKm[k]); };
@@ -540,18 +544,32 @@
           }
           return list('w12', 'Countries and territories' + ctySeg, s.countryList.length, 'visited', s.countryList.map(function (r) { return [r[0], r[1], r[0] + '\n' + r[1] + (r[1] === 1 ? ' flight starts' : ' flights start') + ' or end here · ' + pct(r[1]) + ' of all flights']; }), 'countries', 'Flights that start or end in each country', function (n) { return n + (n === 1 ? ' flight' : ' flights'); });
         };
+        // Airlines: from each flight number's code, named from your booking emails.
+        var airlinesCard = function () {
+          var known = s.airlineList.filter(function (r) { return r[0] !== FS.UNKNOWN_AIRLINE; }).length;
+          return list('w6', 'Airlines', known, known === 1 ? 'airline' : 'airlines', s.airlineList.map(function (r) { return [r[0], r[1], r[0] + '\n' + r[1] + (r[1] === 1 ? ' flight' : ' flights') + ' · ' + pct(r[1]) + ' of all flights\n' + hrs(s.airlineHours[r[0]]) + '\n' + dst(s.airlineKm[r[0]])]; }), 'airlines', 'From the flight number; names as written in your booking emails', function (n) { return n + (n === 1 ? ' flight' : ' flights'); });
+        };
+        // Connections: an arrival followed within 8 hours by a departure from the same airport to somewhere else.
+        var connectionsCard = function () {
+          var by = {}; s.layovers.forEach(function (l) { (by[l.ap] = by[l.ap] || []).push(l.min); });
+          var ll = s.longestLayover, h = function (m) { return FS.hm(m / 60); };
+          var note = s.layovers.length ? 'Typical wait ' + h(s.layoverMedian) + ' · longest ' + h(ll.min) + ' in ' + ll.ap + ' (' + fmt(ll.day) + ')' : s.connections ? 'Wait times unknown' : 'No connections in this period';
+          return list('w6', 'Connections', s.connections, s.connections === 1 ? 'connection' : 'connections', s.connAirportList.map(function (r) { var w = by[r[0]] || []; return [r[0], r[1], r[0] + ' · ' + apName(r[0]) + '\n' + r[1] + (r[1] === 1 ? ' connection' : ' connections') + (w.length ? '\nTypical wait ' + h(FS.median(w)) + ' · longest ' + h(Math.max.apply(null, w)) : '')]; }), 'connairports', note, function (n) { return n + (n === 1 ? ' connection' : ' connections'); },
+            { foot: '<p class="unote" style="margin-top:8px">A connection is a landing followed within 8 hours by a departure from the same airport to somewhere else. Waits run from landing to the next departure: GPS times, or the schedule from your booking emails when GPS ran on past the landing.</p>' });
+        };
         var lf = fst.len === 'time' ? [s.longest, s.shortest] : [s.longestKm, s.shortestKm];
         fj.innerHTML = '<div class="ugrid">' +
           card('w8', 'Airports on the map', FS.worldSvg(dots, marks, { crop: crop }) + '<p class="usub">' + s.airportList.length + ' airports visited · ' + rangeTxt(b[0], b[1]) + '</p>') +
-          '<div class="ustack">' + card('', 'Flights', '<div class="ubig">' + s.flights + '</div><p class="usub">' + s.connections + ' with a connection under 8 h</p>') + card('', 'Airports', '<div class="ubig">' + s.airportList.length + '</div><p class="usub">' + s.cityList.length + ' cities · ' + s.countryList.length + ' countries</p>') + '</div>' +
+          '<div class="ustack">' + card('', 'Flights', '<div class="ubig">' + s.flights + '</div><p class="usub">' + s.connections + ' with a connection under 8 h</p>') + card('', 'Airports', '<div class="ubig">' + s.airportList.length + '</div><p class="usub">' + s.cityList.length + ' cities · ' + s.countryList.length + ' countries</p>' + (showNew && s.newAirports.length ? '<p class="usub"' + FS.tipAttrs('First time at ' + s.newAirports.length + (s.newAirports.length === 1 ? ' airport' : ' airports') + ' in this period, connections included:\n' + codes(s.newAirports) + '\n' + s.newRoutes + ' new ' + (s.newRoutes === 1 ? 'route' : 'routes')) + '>' + s.newAirports.length + ' new · ' + s.newRoutes + ' new ' + (s.newRoutes === 1 ? 'route' : 'routes') + '</p>' : '')) + '</div>' +
           card('w6 uchart', 'Total flights' + seg('chart', [['year', 'Year'], ['month', 'Month'], ['day', 'Weekday']]), FS.columnsHtml(chartRows)) +
           card('w6', 'Flight types', '<div class="urow"><div><div class="umed">' + s.types.domestic + '</div><span>domestic</span></div><span class="sep"></span><div><div class="umed">' + s.types.international + '</div><span>international</span></div><span class="sep"></span><div><div class="umed">' + s.types.longhaul + '</div><span>of them long haul</span></div></div><div style="margin-top:16px">' + FS.barsHtml([['Domestic', s.types.domestic, typeTip('Domestic', 'domestic', 'same country at both ends')], ['International', s.types.international, typeTip('International', 'international')], ['Long haul', s.types.longhaul, typeTip('Long haul', 'longhaul', '6 hours or more')]], { fmt: pct, max: s.flights, splitLast: true }) + '</div><p class="unote" style="margin-top:10px">Domestic and international add up to all flights. Long haul (6 hours or more, gate to gate) is counted within them.</p>') +
           card('w3', 'Flight time', '<div class="ubig">' + s.hours.toFixed(1) + '<small>hours</small></div><p class="usub">Gate to gate · <span class="umed">' + FS.hm(s.avgHours) + '</span> average per flight · ' + (s.hours / 24).toFixed(1) + ' days</p>') +
           card('w3', 'Flight distance', '<div class="ubig">' + mi(s.km) + '<small>miles</small></div><p class="usub">' + n0(s.km) + ' km · ' + n0(s.avgMiles) + ' mi average per flight</p><div class="equal">That’s equal to…<br><b>' + s.earths.toFixed(1) + '×</b>trips around the Earth</div>') +
           card('w6', 'Flight length' + seg('len', [['time', 'Time'], ['dist', 'Distance']]), fcard('Longest flight', lf[0]) + fcard('Shortest flight', lf[1]) + '<p class="unote" style="margin-top:8px">Times are the airline’s scheduled gate-to-gate time when the flight is in your booking emails, with the GPS time beside it (GPS segments can include taxiing, waits on the ground or a connection). Without a schedule the GPS time is used. “Typical” is a usual scheduled time for the distance; * marks a flight where GPS was clearly off or missing and the typical time is used.</p>') +
-          list('w4', 'Airports', s.airportList.length, 'total', s.airportList.map(function (r) { return [r[0], r[1], r[0] + ' · ' + apName(r[0]) + '\n' + r[1] + (r[1] === 1 ? ' arrival' : ' arrivals') + ' · ' + share(r[1], arrivals) + ' of arrivals\nConnections under 8 hours not counted']; }), 'airports', 'Connections under 8 hours count as one visit') +
+          list('w4', 'Airports', s.airportList.length, 'total', s.airportList.map(function (r) { return [r[0], r[1], r[0] + ' · ' + apName(r[0]) + '\n' + r[1] + (r[1] === 1 ? ' arrival' : ' arrivals') + ' · ' + share(r[1], arrivals) + ' of arrivals\nConnections under 8 hours not counted' + firstAt(r[0])]; }), 'airports', 'Connections under 8 hours count as one visit') +
           list('w4', 'Routes', s.routeList.length, 'total', s.routeList.map(function (r) { var a = rt[r[0]] || { h: 0, km: 0, typ: 0 }; return [r[0], r[1], r[0] + '\n' + r[1] + (r[1] === 1 ? ' flight' : ' flights') + ' · ' + pct(r[1]) + ' of all flights\nAverage ' + FS.hm(a.h / r[1]) + ' gate to gate (typical ' + FS.hm(a.typ / r[1]) + ')\n' + dst(a.km / r[1]) + ' each']; }), 'routes') +
           list('w4', 'Cities', s.cityList.length, 'visited', s.cityList.map(function (r) { return [r[0], r[1], r[0] + '\n' + r[1] + (r[1] === 1 ? ' arrival' : ' arrivals') + ' · ' + share(r[1], cityVisits) + ' of arrivals']; }), 'cities', 'Connections under 8 hours count as one visit') +
+          airlinesCard() + connectionsCard() +
           countriesCard() +
           '</div>';
       }
